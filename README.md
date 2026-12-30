@@ -1,37 +1,67 @@
-# Fortnite EAC Reverse Engineering & Cheat Architecture Research
+# Fortnite EAC-EOS Reversal & Cheat Architecture Research
 
-Research repository for reverse engineering Easy Anti-Cheat (EAC) behavior in Fortnite, documenting cheat/spoofer architecture, external vs. internal approaches, and emulator-related research.
+Knowledge base and tooling workspace for reverse engineering Easy Anti-Cheat (EAC-EOS) as deployed with Fortnite, plus architecture notes for external cheats, internal cheats, emulation targets, and HWID spoofers.
 
-## Scope
+The corpus is pinned mostly to the **Dec 2026 Fortnite EAC-EOS build** (`EasyAntiCheat_EOS.sys`, ~46 MiB; `EasyAntiCheat_EOS.exe`; CDN blob `easyanticheat_x64.eac`). Build-specific facts are tagged where the source docs tag them: `[byte]`, `[observed]`, `[inf]`, `[ext]`. Re-verify against the live binary before relying on any offset or handler.
 
-- EAC components, driver/device interfaces, and communication paths
-- External cheat architecture (read-only memory access, overlay/input)
-- Internal cheat architecture (module injection, hooking, runtime interaction)
-- Emulator / execution-environment research
-- Kernel/user-mode spoofing and detection-surface documentation
-- Offsets, symbols, and versioned analysis notes
+## Start here
 
-## Repository layout
+1. [`docs/eac/13_fortnite_eac_detections_digest.md`](docs/eac/13_fortnite_eac_detections_digest.md) — end-to-end mental model: launcher/service/driver/game pipeline, detection rings, enforcement, ban timing.
+2. [`docs/eac/03_ioctl_surface.md`](docs/eac/03_ioctl_surface.md) — pinned IOCTL surface, device object, per-EPROCESS authorization, `0x22E0xx` handler bank.
+3. [`docs/eac/06_ioctl_handlers_full_walk.md`](docs/eac/06_ioctl_handlers_full_walk.md) — handler-level walk.
+4. [`docs/eac/01_driver_load_and_init.md`](docs/eac/01_driver_load_and_init.md) — service registration, `DriverEntry`, callback order, early self-checks.
+5. [`docs/eac/10_cheat_architectures.md`](docs/eac/10_cheat_architectures.md) — kernel, hypervisor, SMM, UEFI, DMA, kmbox, GPU cheat tiers and EAC detection surface per layer.
+6. [`docs/eac/08_hwid_fingerprinting.md`](docs/eac/08_hwid_fingerprinting.md) — HWID collection machinery, composite model, spoofer surface.
+7. [`docs/eac/09_cleaner_ban_traces.md`](docs/eac/09_cleaner_ban_traces.md) — on-disk, registry, service, and event-log traces.
+8. [`docs/eac/15_vexora_stack.md`](docs/eac/15_vexora_stack.md) — mapping the research to a concrete external/kernel-broker design.
+
+## Repository map
 
 ```
-/docs          Research notes and architecture documents
-/offsets       Versioned offset and symbol tables
-/src           Proof-of-concept and tooling source
-/tools         Analysis, dumping, and automation scripts
-/notes         Raw findings, experiment logs, and references
+docs/
+  CONNECT_GITHUB.md                 repo connection and push auth notes
+  eac/
+    README.md                       index of the EAC research bundle
+    01_driver_load_and_init.md
+    02_physical_memory_paths.md
+    03_ioctl_surface.md
+    04_kernel_module_integrity.md
+    05_historical_bypass_surface_kernel.md
+    06_ioctl_handlers_full_walk.md
+    07_ban_taxonomy.md
+    08_hwid_fingerprinting.md
+    09_cleaner_ban_traces.md
+    10_cheat_architectures.md
+    11_egirl_live_eac_traces.md
+    12_egirl_traces_complete.md
+    13_fortnite_eac_detections_digest.md
+    14_kernel_refs_matrix.md
+    15_vexora_stack.md
+  ARCHITECTURE.md                   external/internal/emulator/spoofer notes
+  SPOOFING.md                       HWID spoofer design and detection surfaces
+  OFFSETS.md                        offset pipeline and source-artifact notes
+offsets/
+  rob_run_*                         prior ROB RUN IL2CPP tables, pipeline examples only
+tools/
+  il2cpp/                           JS dump/parse/resolve scripts (reference pipeline)
+notes/
+  README.md                         raw findings and experiment log format
 ```
 
-## Roadmap
+## Existing artifact provenance
 
-1. Inventory EAC processes, services, drivers, and device objects
-2. Document user-mode ↔ kernel-mode communication and IOCTL surfaces
-3. Build a repeatable offset/schema extraction pipeline
-4. Document external memory-access and overlay components
-5. Document internal module and hooking concepts
-6. Document input / mouse path research
-7. Document detection surfaces and mitigation testing in controlled environments
-8. Publish versioned offset tables and build notes
+The codebase that is imported under `offsets/` and `tools/il2cpp/` came from a prior IL2CPP target labelled **ROB RUN**, not Fortnite. It is included as a working pipeline example for `script.json` → metadata/methods → field resolution → offsets. Do **not** treat those values as Fortnite offsets. See [`docs/OFFSETS.md`](docs/OFFSETS.md).
+
+## Research method
+
+- **Static:** IDA/Ghidra on `EasyAntiCheat_EOS.sys`; start from imports, `DriverEntry`, device creation, dispatch table, callback registration, and hash-resolved `ntoskrnl` imports.
+- **Dynamic:** WinDbg kernel debugging, WinObj, DeviceTree, Process Monitor, API Monitor, ETW, pool tags, and driver load/unload traces.
+- **Differential:** compare pinned build hashes across Fortnite releases; track handler RVAs, IOCTL code ranges, and service/device names.
+- **Behavioral:** inspect user-mode service/launcher binaries, named pipes (`EACP`), named sections (`Global\EasyAntiCheat_EOSBin`), TPM attestation, and telemetry.
+- **Offset pipeline:** dump the target's IL2CPP metadata/script JSON, resolve field RVAs, normalize to a versioned table, and record the build identifier/hash alongside it.
 
 ## Status
 
-Initial scaffold. Research artifacts from the existing `vxwork/` directory can be imported once the repository is connected.
+- Remote: `https://github.com/RobbieAU111/fortnite-ac-reversal.git`
+- Working tree: populated locally, pending first commit/push from this machine.
+- Next research passes: validate current-build IOCTL/handler table, import Fortnite IL2CPP dump pipeline, and document the external broker contract in `src/`.
