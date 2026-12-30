@@ -1,36 +1,91 @@
 # Hypervisor reference
 
-Architecture reference for hypervisors (Intel VT-x / AMD-V) as they relate to the EAC research corpus — virtualization concepts, how a hypervisor is built, and which timing/CPUID/feature signals a detector watches. `[ext]`/`[inf]` — general virtualization knowledge.
+Implementation-oriented reference for hypervisors (Intel VT-x / AMD-V): virtualization concepts, the VMX/SVM lifecycle, EPT, and detection signals. `[ext]`/`[inf]` — general virtualization knowledge.
 
 ## 1. Hardware virtualization basics
 
 - **Intel VT-x (VMX):**
   - `VMXON` enables VMX operation; `VMXOFF` leaves it.
-  - A **VMCS** (Virtual Machine Control Structure) holds guest/host state and execution controls, accessed via `VMPTRLD`/`VMREAD`/`VMWRITE`.
-  - `VMXON`/`VMLAUNCH`/`VMRESUME`/`VMEXIT` transitions between host and guest; exit reasons (e.g. CPUID, MSR, I/O, EPT violation) are read from the VMCS.
+  - A **VMCS** (Virtual Machine Control Structure) holds guest/host state and execution controls, accessed via `VMPTRLD`/`VMREAD`/`VMWRITE`/`VMCLEAR`.
+  - `VMLAUNCH`/`VMRESUME` enter the guest; `#VMEXIT` returns to host; exit reasons (CPUID, MSR, I/O, EPT violation) are read from the VMCS.
 - **AMD SVM:**
-  - `VMRUN` executes a guest; **VMCB** (Virtual Machine Control Block) holds state and intercepts.
+  - `VMRUN` executes a guest; **VMCB** holds state and intercepts.
   - `#VMEXIT` with an exit code; intercepts configurable per instruction/event.
 - **EPT / NPT:** second-level address translation maps guest-physical to host-physical; enables memory hiding, access filtering, and hooking at the translation layer.
 
-## 2. Building a hypervisor
+## 2. Building a minimal Intel hypervisor
 
-A minimal Type-2 hypervisor (running under Windows) typically does:
+### VMX capability checks
 
-1. Verify VT-x/SVM support (`CPUID`, MSR `IA32_FEATURE_CONTROL`).
-2. Enable VMXON/SVM on each CPU and allocate a VMCS/VMCB per core.
-3. Configure guest/host state, entry/exit controls, and intercepts.
-4. Install the `#VMEXIT` handler; handle CPUID, MSR, and EPT-violation exits.
-5. Support multi-core (per-CPU VMCS) and nested-guest behavior if needed.
-6. Cleanly tear down on unload.
+```c
+// CPUID.1:ECX.VMX[bit 5], IA32_FEATURE_CONTROL MSR[0x3A]
+if (!(cpuid(1).ecx & (1 << 5))) return "no VMX";
+UINT64 fctl = __readmsr(0x3A);
+if (!(fctl & 1)) { /* VMX disabled in BIOS */ return "VMX off"; }
+if (!(fctl & 4) && ring0) { __writemsr(0x3A, fctl | 4); } // enable VMXON outside SMX
+```
 
-`Hyper-V`/`Windows Hypervisor Platform` and QEMU/KVM are the reference implementations to study.
+### Per-CPU VMX region setup
+
+1. Allocate a 4 KiB-aligned `VMXON` region per CPU.
+2. Allocate a 4 KiB-aligned VMCS per CPU and `VMPTRLD` it.
+3. `VMCLEAR` + `VMPTRLD` before first launch.
+4. Write host state (CR0/CR3/CR4, segment selectors, GDTR/IDTR, RSP, RIP) via `VMWRITE`.
+5. Configure execution controls:
+   - `CPU_BASED_*` — intercept CPUID, MSR, `INVD`, etc.
+   - `VM_EXIT_*` — 64-bit host, save/restore state.
+   - `PIN_BASED_*` — external interrupt handling if desired.
+6. Set `EPTP` (extended-page-table pointer) for EPT-based operation, or disable EPT (`EPT disabled` + identity `PROCBASED` controls) for a simpler first version.
+7. `VMLAUNCH` on the first entry, `VMRESUME` thereafter.
+
+### VM-exit handler
+
+```c
+VOID VmExitHandler(VOID) {
+    UINT64 reason = VmRead(VMCS_EXIT_REASON) & 0xFFFF;
+    switch (reason) {
+    case EXIT_REASON_CPUID:
+        HandleCpuid();            // passthrough or filter leaves
+        break;
+    case EXIT_REASON_MSR_READ:
+    case EXIT_REASON_MSR_WRITE:
+        HandleMsr();
+        break;
+    case EXIT_REASON_EPT_VIOLATION:
+        HandleEptViolation();
+        break;
+    default:
+        break;
+    }
+    __vmx_vmresume(); // or VMRESUME asm
+}
+```
+
+### Multi-core
+
+- Per-CPU: VMXON region, VMCS, EPT root, host stack, exit stack.
+- Initialize via `KeSetSystemAffinityThread` / `KeIpiGenericCall` so each core executes VMXON on itself.
+- Keep per-CPU state in an indexed array (`KeGetCurrentProcessorNumberEx`).
+
+### Teardown
+
+- `VMXOFF` per core, free VMCS/VMXON/EPT pages, restore any patched MSRs/callbacks.
+- Order matters: detach hooks before disabling VMX, and unload only after all cores are off.
 
 ## 3. Extended Page Tables
 
 - EPT maps guest physical → host physical in 4 levels (PML4E → PDPTE → PDE → PTE), with per-entry read/write/execute permissions.
 - Uses: memory hiding (remapping pages), access filtering (EPT violations on read/execute), and split-TLB/EPTP tricks.
 - Correctness concerns: TLB invalidation (`INVEPT`/`INVVPID`), page-walk consistency, and handling EPT violations without crashing the guest.
+
+### Minimal EPT setup
+
+1. Allocate 4 EPT page tables (PML4, PDPT, PD, PT), 4 KiB aligned, zeroed.
+2. Fill entries with the `EPT_PRESENT|EPT_RW|EPT_EXEC` bits for each guest-physical range you map.
+3. Set the VMCS `EPTP` field to `(PML4_phys | (EPT_WALK_LENGTH - 1) << 3 | WB)`, with `EPTP` memory type = write-back.
+4. On `EPT_VIOLATION`, read `GUEST_PHYSICAL_ADDRESS` from the VMCS, decide whether to remap, then `INVEPT`.
+
+For a first working hypervisor, start with **EPT disabled** and identity `PROCBASED` mapping; add EPT once exits and re-entry are stable.
 
 ## 4. Detection signals a detector watches
 
