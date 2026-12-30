@@ -64,6 +64,7 @@ Follow [`34`](34_eac_reversal_master_playbook.md) + [`41`](41_reversal_research_
 | 57 | flag workbook | 0x10–0x1D |
 | 58 | this index | Read everything |
 | 59 | driver_session_lifecycle | Transient .sys load/unload |
+| 60 | driver_load_traces_and_forensics | Registry, EVTX, ErrRpt, DFIR |
 
 ---
 

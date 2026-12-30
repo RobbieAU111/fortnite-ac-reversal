@@ -538,6 +538,8 @@ Even without persistent `Services\EasyAntiCheat_EOSSys`:
 | Pool / crash dumps | Driver code fragment if bugchecked during session |
 | DriverStore | If an INF ever staged EAC-related packages |
 
+**Full driver load trace guide:** [`60_driver_load_traces_and_forensics.md`](60_driver_load_traces_and_forensics.md) · script [`../../tools/Audit-DriverLoadTraces.ps1`](../../tools/Audit-DriverLoadTraces.ps1).
+
 ---
 
 ## 20. Telemetry field glossary (client half) `[byte]`
@@ -619,7 +621,9 @@ Full narrative: [`09_cleaner_ban_traces.md`](09_cleaner_ban_traces.md) Parts 2�
 
 ## 25. Quick audit (read-only PowerShell)
 
-Run on a research host to see **what is present now** (does not delete):
+**Driver-focused audit:** [`60_driver_load_traces_and_forensics.md`](60_driver_load_traces_and_forensics.md) · `.\tools\Audit-DriverLoadTraces.ps1`
+
+General presence check (does not delete):
 
 ```powershell
 $candidates = @(

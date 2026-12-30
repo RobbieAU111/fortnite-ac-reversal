@@ -81,6 +81,7 @@ Epic Launcher starts **user-mode** `EasyAntiCheat_EOS` and the **EAC launcher** 
 [ ] Re-verify IOCTL handler RVAs (03 + 06)
 [ ] Re-extract rules 0x20/0x21 window lists for overlay research
 [ ] Record env_worker anchors from 08 / 23
+[ ] Driver load audit: tools/Audit-DriverLoadTraces.ps1 + doc 60
 ```
 
 Tooling workflow: [`17_re_tooling_and_workflow.md`](17_re_tooling_and_workflow.md).

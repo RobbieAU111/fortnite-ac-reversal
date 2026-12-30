@@ -174,7 +174,13 @@ Compendium: [`54_launcher_game_error_compendium.md`](54_launcher_game_error_comp
 
 ---
 
-## N. Related acronyms
+## N. Driver load traces
+
+See [`60_driver_load_traces_and_forensics.md`](60_driver_load_traces_and_forensics.md) — `ErrRpt_LastInit*`, Code Integrity EVTX, `System32\drivers\EasyAntiCheat_EOS.sys`, transient vs SCM.
+
+---
+
+## O. Related acronyms
 
 | Acronym | Expansion |
 |---------|-----------|

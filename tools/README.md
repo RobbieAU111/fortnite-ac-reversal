@@ -20,6 +20,18 @@ ASCII + UTF-16LE string harvest for agent/service/launcher RE (worker names, `RE
 .\tools\Export-UnicodeStrings.ps1 -Path "D:\vault\EasyAntiCheat_EOS.dll" -OutFile "notes\pins\2026-12-31\agent_strings.txt"
 ```
 
+## `Audit-DriverLoadTraces.ps1`
+
+Read-only **driver load / unload** audit: `.sys` on disk, `driverquery`, SCM, `ErrRpt_LastInit*`, `prod-fn`, Prefetch, `fltmc`, Code Integrity events (admin).
+
+```powershell
+# Elevated PowerShell recommended
+.\tools\Audit-DriverLoadTraces.ps1
+.\tools\Audit-DriverLoadTraces.ps1 -NoAdminOk   # skip EVTX if non-admin
+```
+
+Reference: [`../docs/eac/60_driver_load_traces_and_forensics.md`](../docs/eac/60_driver_load_traces_and_forensics.md).
+
 ## Pin manifest
 
 Use template in [`../notes/README.md`](../notes/README.md) under `notes/pins/<date>/manifest.txt`.

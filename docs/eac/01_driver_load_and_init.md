@@ -7,6 +7,8 @@ last_updated: 2026-12-05
 
 ## Overview
 
+**Driver load traces (DFIR, registry, EVTX, ErrRpt, audit script):** [`60_driver_load_traces_and_forensics.md`](60_driver_load_traces_and_forensics.md) · session timeline [`59_driver_session_lifecycle.md`](59_driver_session_lifecycle.md).
+
 How the pinned Fortnite EAC-EOS driver **`EasyAntiCheat_EOS.sys`** gets
 from "file on disk" to "fully-initialised driver with active callbacks."
 Covers service registration, `DriverEntry`, device creation, callback

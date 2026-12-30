@@ -84,6 +84,8 @@ Part of broader audit [`29`](29_fortnite_epic_eac_trace_catalog.md) §25.
 
 ## 5. Service RE: mapping writes to code paths
 
+Driver-load DFIR (files, EVTX, live `driverquery`): [`60_driver_load_traces_and_forensics.md`](60_driver_load_traces_and_forensics.md).
+
 | Key group | Likely trigger |
 |-----------|----------------|
 | `LastInit*` | Successful driver load + map |

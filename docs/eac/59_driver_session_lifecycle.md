@@ -50,6 +50,7 @@ Detail: [`29`](29_fortnite_epic_eac_trace_catalog.md) §24 · [`42`](42_ioctl_to
 | Topic | Doc |
 |-------|-----|
 | Load/init bytes | [`01`](01_driver_load_and_init.md) |
+| **All load traces / DFIR** | [`60`](60_driver_load_traces_and_forensics.md) |
 | Playbook §8 | [`34`](34_eac_reversal_master_playbook.md) |
 
 ---
