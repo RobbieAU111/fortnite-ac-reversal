@@ -22,6 +22,7 @@ Pinned reference corpus for Fortnite's Easy Anti-Cheat EOS deployment. Read the 
 | [19_manual_mapper_reference.md](19_manual_mapper_reference.md) | Manual mapping concepts, steps, and detection artifacts |
 | [20_hypervisor_reference.md](20_hypervisor_reference.md) | VT-x/SVM hypervisor architecture, EPT, detection signals |
 | [21_external_aim_methods_reference.md](21_external_aim_methods_reference.md) | External aim-assist architecture, math, input paths, features |
+| [22_source_cross_reference.md](22_source_cross_reference.md) | Consolidated notes from two public EAC reversal write-ups (provenance + conflicts) |
 
 ## Evidence tags used in the corpus
 

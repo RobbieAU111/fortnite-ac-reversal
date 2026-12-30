@@ -40,6 +40,7 @@ docs/
     19_manual_mapper_reference.md
     20_hypervisor_reference.md
     21_external_aim_methods_reference.md
+    22_source_cross_reference.md
   ARCHITECTURE.md                   external/internal/emulator/spoofer notes
   SPOOFING.md                       HWID spoofer design and detection surfaces
   OFFSETS.md                        offset pipeline overview
