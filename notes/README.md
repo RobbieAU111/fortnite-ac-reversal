@@ -37,6 +37,8 @@ Hook sites (if any):
 integrity_worker kick? Y/N
 
 See also [`../docs/eac/39_agent_workers_reversal.md`](../docs/eac/39_agent_workers_reversal.md) and IOCTL timeline [`../docs/eac/42_ioctl_to_agent_correlation.md`](../docs/eac/42_ioctl_to_agent_correlation.md).
+
+**Full doc map:** [`../docs/eac/58_expanded_corpus_index.md`](../docs/eac/58_expanded_corpus_index.md) · **Glossary:** [`../docs/eac/50_master_glossary_and_taxonomy.md`](../docs/eac/50_master_glossary_and_taxonomy.md).
 REPORT_* opcodes seen:
 ```
 

@@ -1,6 +1,6 @@
 # EAC-EOS research bundle — file index
 
-**Navigation:** [`00_START_HERE.md`](00_START_HERE.md) · [`36_reports_bans_and_enforcement.md`](36_reports_bans_and_enforcement.md) · [`34_eac_reversal_master_playbook.md`](34_eac_reversal_master_playbook.md) · [`30_detection_and_traces_index.md`](30_detection_and_traces_index.md) · [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md)
+**Navigation:** [`00_START_HERE.md`](00_START_HERE.md) · [`58_expanded_corpus_index.md`](58_expanded_corpus_index.md) **(read all)** · [`50_master_glossary_and_taxonomy.md`](50_master_glossary_and_taxonomy.md) · [`36_reports_bans_and_enforcement.md`](36_reports_bans_and_enforcement.md) · [`34_eac_reversal_master_playbook.md`](34_eac_reversal_master_playbook.md)
 
 **Cheat guides:** [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) · [`33_external_cheat_research_guide.md`](33_external_cheat_research_guide.md)
 
@@ -24,6 +24,17 @@
 | [46_injection_detection_reversal_map.md](46_injection_detection_reversal_map.md) | 14 inject techniques × RE hooks |
 | [47_pbrules_binary_layout.md](47_pbrules_binary_layout.md) | Rules blob parser blueprint |
 | [48_errrpt_registry_reference.md](48_errrpt_registry_reference.md) | Registry keys catalog |
+| [49_internal_aim_methods_catalog.md](49_internal_aim_methods_catalog.md) | Internal aim M1–M10 |
+| [50_master_glossary_and_taxonomy.md](50_master_glossary_and_taxonomy.md) | Terms, IOCTL, flags, workers |
+| [51_anti_debug_and_environment_catalog.md](51_anti_debug_and_environment_catalog.md) | Debug / VM / BCD probes |
+| [52_hwid_collection_layer_map.md](52_hwid_collection_layer_map.md) | HWID by ring |
+| [53_telemetry_event_dictionary.md](53_telemetry_event_dictionary.md) | AntiCheat.* / DataRouter |
+| [54_launcher_game_error_compendium.md](54_launcher_game_error_compendium.md) | All error keys |
+| [55_eac_usermode_system32_hooks.md](55_eac_usermode_system32_hooks.md) | Nt*VirtualMemory hooks |
+| [56_server_side_detection_inference.md](56_server_side_detection_inference.md) | Backend model |
+| [57_flag_family_workbook.md](57_flag_family_workbook.md) | REPORT_FLAG 0x10–0x1D |
+| [58_expanded_corpus_index.md](58_expanded_corpus_index.md) | Mega index & reading plans |
+| [59_driver_session_lifecycle.md](59_driver_session_lifecycle.md) | Transient driver timeline |
 | [13_fortnite_eac_detections_digest.md](13_fortnite_eac_detections_digest.md) | End-to-end mental model, workers, flags, enforcement |
 | [16_eac_architecture_notes.md](16_eac_architecture_notes.md) | Public-knowledge EAC-EOS architecture |
 | [17_re_tooling_and_workflow.md](17_re_tooling_and_workflow.md) | RE tooling belt + workflow (→ playbook 34) |

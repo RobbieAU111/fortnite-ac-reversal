@@ -367,9 +367,17 @@ Short list:
 
 | Topic | File in `fortnite-ac-reversal` |
 |-------|--------------------------------|
+| **Read everything** | [`58_expanded_corpus_index.md`](58_expanded_corpus_index.md) |
+| Glossary / taxonomy | [`50_master_glossary_and_taxonomy.md`](50_master_glossary_and_taxonomy.md) |
+| Errors (all keys) | [`54_launcher_game_error_compendium.md`](54_launcher_game_error_compendium.md) |
+| Flags workbook | [`57_flag_family_workbook.md`](57_flag_family_workbook.md) |
+| Telemetry | [`53_telemetry_event_dictionary.md`](53_telemetry_event_dictionary.md) |
+| HWID layers | [`52_hwid_collection_layer_map.md`](52_hwid_collection_layer_map.md) |
+| Anti-debug | [`51_anti_debug_and_environment_catalog.md`](51_anti_debug_and_environment_catalog.md) |
 | Traces | [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md) · [`09_cleaner_ban_traces.md`](09_cleaner_ban_traces.md) |
-| Bans | [`07_ban_taxonomy.md`](07_ban_taxonomy.md) |
+| Bans | [`07_ban_taxonomy.md`](07_ban_taxonomy.md) · [`36_reports_bans_and_enforcement.md`](36_reports_bans_and_enforcement.md) |
 | HWID | [`08_hwid_fingerprinting.md`](08_hwid_fingerprinting.md) |
+| RE specialized 34–59 | [`README.md`](README.md) |
 | Internal / external guides | [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) · [`33_external_cheat_research_guide.md`](33_external_cheat_research_guide.md) |
 | Experiment log | [`../../notes/README.md`](../../notes/README.md) |
 

@@ -89,7 +89,9 @@ Tooling workflow: [`17_re_tooling_and_workflow.md`](17_re_tooling_and_workflow.m
 
 ## 5. Corpus map (all docs)
 
-Full file list: [`README.md`](README.md) in this folder.
+**Full roster & reading plans (50+ pages):** [`58_expanded_corpus_index.md`](58_expanded_corpus_index.md) · **Terms:** [`50_master_glossary_and_taxonomy.md`](50_master_glossary_and_taxonomy.md)
+
+File list: [`README.md`](README.md) in this folder.
 
 **Hubs:** [`30_detection_and_traces_index.md`](30_detection_and_traces_index.md) · [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md)
 

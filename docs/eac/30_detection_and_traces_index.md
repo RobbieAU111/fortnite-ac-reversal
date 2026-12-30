@@ -1,5 +1,7 @@
 # Master index — aim, overlay, cheat guides, traces
 
+**Full corpus (50–59 reference layer):** [`58_expanded_corpus_index.md`](58_expanded_corpus_index.md) · [`50_master_glossary_and_taxonomy.md`](50_master_glossary_and_taxonomy.md)
+
 **One hub.** Deep content stays in linked files — do not duplicate long tables here.
 
 | Entry | Doc |
