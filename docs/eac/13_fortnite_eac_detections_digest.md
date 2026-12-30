@@ -1,7 +1,9 @@
 # Fortnite EAC-EOS — detections, enforcement & traces (full reversal digest)
 
-**basis:** Dec 2026 local pin + bench `FORTNITE_EAC_COMPLETE.md`  
+**basis:** Dec 2026 local pin  
 **evidence tags:** `[byte]` carved from shipped PEs · `[observed]` live capture · `[inf]` structure inference · `[ext]` public EOS/Epic contract
+
+**Navigation (this repo):** [`00_START_HERE.md`](00_START_HERE.md) · [`30_detection_and_traces_index.md`](30_detection_and_traces_index.md) · [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md) · internal guide [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) · traces [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md)
 
 ---
 
@@ -169,7 +171,7 @@ AES-GCM + RSA + Zstd (`0x28B52FFD` magic). Section types:
 
 `error_certificate_validation` · `error_virtual` (CPUID HV vendor + VM MAC OUIs) · `error_missing_secure_core_feature` (VBS/Secure Boot/TPM/DMA guard)
 
-full strings: `docs/48_launcher_strings_and_errors.md` in repo.
+full launcher key lists: [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md) §9 · [`10_cheat_architectures.md`](10_cheat_architectures.md) Part 1.6.
 
 ---
 
@@ -326,14 +328,15 @@ ban state = **server-side** on account + HWID fusion. local = telemetry cache + 
 
 ---
 
-## 9. cheat architecture vs detection (from `docs/59` + dossier)
+## 9. cheat architecture vs detection
 
 | arch | detection pressure |
 |------|-------------------|
 | external read (DMA) | PCIe/DMA fingerprint, bus master, no MSI-X NVMe tells |
 | external aim / input synth | `input_worker`, `REPORT_INPUT_STATS`, `0x1Axx`, rules `0x80` HID drivers — see [`27_aim_input_integrity_and_detection.md`](27_aim_input_integrity_and_detection.md) + [`21_external_aim_methods_reference.md`](21_external_aim_methods_reference.md) |
 | external overlay | window class/title rules, DXGI capture compare, `0x13xx`/`0x1Bxx` — see [`26_eac_overlay_detection_surfaces.md`](26_eac_overlay_detection_surfaces.md) |
-| internal inject / memory aim | VAD/module list, hooks, integrity_worker hashes — [`28_memory_aim_detection.md`](28_memory_aim_detection.md) |
+| internal inject / memory aim | VAD/module list, hooks, integrity_worker — [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) · [`28_memory_aim_detection.md`](28_memory_aim_detection.md) |
+| external stack | broker + overlay + input — [`33_external_cheat_research_guide.md`](33_external_cheat_research_guide_guide.md) |
 | kernel driver cheat | driver blacklist, CI, callback dump IOCTL, signing |
 | hypervisor / HV cheat | TSC/MSR/vmcall, nested virt, HVCI coexistence checks |
 | emulator / null client | `allow_null_client=false`; EOS interface must attest |

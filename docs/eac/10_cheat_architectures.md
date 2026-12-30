@@ -1,4 +1,4 @@
-# 59 — Cheat architectures and detection surface
+# Cheat architectures and detection surface
 
 *Covers: cheat architecture categories (kernel, HV, SMM, UEFI, DMA, kmbox, GPU) with real published exploits + BYOVD history + EAC's detection surface at each layer.*
 

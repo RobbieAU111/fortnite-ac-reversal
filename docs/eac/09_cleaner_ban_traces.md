@@ -1,4 +1,4 @@
-# 10 — Cleaner & ban traces (all on-disk + registry artifacts)
+# Cleaner & ban traces (on-disk + registry artifacts)
 
 **Last updated:** 2026-12-05. Byte-verified against the installed-Fortnite reference-host corpus. Registry paths and service-state claims in Parts 1 and 2 reflect the live SCM/registry readout (`LIVE_SERVICE_CONFIG.md`, `LIVE_REGISTRY_ANCHORS.md`). General Windows-forensic surfaces (Parts 2 - 5) are standard DFIR and not corpus-derived — an inventory, not byte-verified claims against this specific EAC build.
 
