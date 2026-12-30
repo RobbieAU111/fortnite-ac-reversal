@@ -12,7 +12,7 @@ This doc enumerates every one of the 15 known IOCTL handlers in the
 pinned `EasyAntiCheat_EOS.sys` driver's `0x22E0xx` range, with per-
 handler VA, file offset, byte prologue, and byte-grounded semantic
 classification. It is the full-walk companion to the summary table
-in [`./21_ioctl_surface.md`](./21_ioctl_surface.md).
+in [`./21_ioctl_surface.md`](./03_ioctl_surface.md).
 
 All data is verified against `DETECTION_ioctl_semantics.md`. Every byte
 is reproducible with `pefile` + `capstone` over the pinned driver.
@@ -142,7 +142,7 @@ For the normal-layout test key `0x0C47394295C18059`, arithmetic reduces the
 section-table bias to `0x18`, loop decrement to `1`, and success return to
 `0x11195901`. `python extract/probe_ioctl_22e047.py` executes the native
 parser bytes and passes **11/11** synthetic-image cases. Exact ABI, formulas,
-scope, and results are in [`IOCTL_22E047_WALKER.md`](./IOCTL_22E047_WALKER.md).
+scope, and results are in `IOCTL_22E047_WALKER.md`.
 No target module or integrity-scanner consumer is established.
 
 ### Why dispatch is VM-encoded (reproducible evidence)
@@ -180,7 +180,7 @@ than conventional dispatch targets.
   constants and the stack scratch zero-wipe are both detectable
   if a cheat snapshots the VM state.
 - **Handle-lifetime drift.** Per
-  [`./21_ioctl_surface.md`](./21_ioctl_surface.md), the IRP_MJ_CREATE
+  [`./21_ioctl_surface.md`](./03_ioctl_surface.md), the IRP_MJ_CREATE
   is stateless and per-EPROCESS authorization is enforced at the
   IOCTL prologue — a session that holds a handle past process
   teardown is detected.
@@ -211,10 +211,10 @@ than conventional dispatch targets.
 - Reproduction: see §7 of `DETECTION_ioctl_semantics.md` —
   `pefile` + `capstone` from the pinned driver image.
 - Cross-links:
-  [`./21_ioctl_surface.md`](./21_ioctl_surface.md),
-  [`./24_murmur_fmix64_dispatch_catalog.md`](./24_murmur_fmix64_dispatch_catalog.md)
+  [`./21_ioctl_surface.md`](./03_ioctl_surface.md),
+  `./24_murmur_fmix64_dispatch_catalog.md`
   (fmix64 constant used by the dispatcher prologue),
-  [`./11_driver_load_and_init.md`](./11_driver_load_and_init.md),
-  [`./22_kernel_module_integrity.md`](./22_kernel_module_integrity.md)
+  [`./11_driver_load_and_init.md`](./01_driver_load_and_init.md),
+  [`./22_kernel_module_integrity.md`](./04_kernel_module_integrity.md)
   (possible consumer domain; no consumer linkage established),
-  [`./IOCTL_22E047_WALKER.md`](./IOCTL_22E047_WALKER.md).
+  `./IOCTL_22E047_WALKER.md`.

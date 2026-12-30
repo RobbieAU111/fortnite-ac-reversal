@@ -24,7 +24,7 @@ partial), and the EAC counter for each.
   non-HVCI consumer Windows.
 - **EAC counter:** `g_CiOptions` runtime read; cross-check against
   initial value. HVCI posture is itself weight.
-- **See:** [`./15_dse_hvci_vbs.md`](./15_dse_hvci_vbs.md).
+- **See:** `./15_dse_hvci_vbs.md`.
 
 ### 2. SSDT / IDT inline hooks
 
@@ -32,7 +32,7 @@ partial), and the EAC counter for each.
 - **Mechanism:** Classic Vista-era rootkit. Hook `NtOpenProcess` etc.
 - **Status:** Killed by PatchGuard.
 - **EAC counter:** None needed — PatchGuard BSODs.
-- **See:** [`./17_patchguard_interaction.md`](./17_patchguard_interaction.md).
+- **See:** `./17_patchguard_interaction.md`.
 
 ### 3. DKOM unlink of callbacks
 
@@ -41,7 +41,7 @@ partial), and the EAC counter for each.
   `PspCreateProcessNotifyRoutine`, `PspLoadImageNotifyRoutine`, etc.
 - **Status:** PatchGuard covers the modified arrays on some builds;
   EAC's own callback walker (see
-  [`./12_kernel_callbacks.md`](./12_kernel_callbacks.md)) catches the
+  `./12_kernel_callbacks.md`) catches the
   rest.
 - **EAC counter:** Callback-table walker + cross-check against expected
   entries.
@@ -68,8 +68,8 @@ partial), and the EAC counter for each.
   blocklist on Windows 11 S / Windows 11 + "Memory Integrity." Open on
   other configurations.
 - **EAC counter:** Image-load observation + revocation list;
-  see [`./19_driver_signature_and_cert_chain.md`](./19_driver_signature_and_cert_chain.md)
-  and [`./20_physical_memory_paths.md`](./20_physical_memory_paths.md).
+  see `./19_driver_signature_and_cert_chain.md`
+  and [`./20_physical_memory_paths.md`](./02_physical_memory_paths.md).
 
 ### 6. KPP (PatchGuard) suppression
 
@@ -89,9 +89,9 @@ partial), and the EAC counter for each.
   shadows memory reads. Cheat reads via its own HV, EAC reads "clean"
   memory.
 - **Status:** Open on well-crafted custom HVs; not trivial to build.
-- **EAC counter:** [`./16_hypervisor_detection.md`](./16_hypervisor_detection.md)
+- **EAC counter:** `./16_hypervisor_detection.md`
   + timing checks in
-  [`./18_timing_and_tsc_checks.md`](./18_timing_and_tsc_checks.md).
+  `./18_timing_and_tsc_checks.md`.
 
 ### 8. DMA cheating (PCIe / FPGA / Thunderbolt)
 
@@ -114,7 +114,7 @@ partial), and the EAC counter for each.
   callback → stripped. Variants tried kernel-DKOM into the handle
   table instead.
 - **Status:** Closed in practice; see
-  [`./13_handle_stripping.md`](./13_handle_stripping.md).
+  `./13_handle_stripping.md`.
 
 ### 10. Driver downgrade / `ci.dll` downgrade
 
@@ -133,7 +133,7 @@ partial), and the EAC counter for each.
   `DriverEntry`.
 - **EAC counter:** Initial module-list sweep + authenticode hash
   checks on everything already resident; see
-  [`./22_kernel_module_integrity.md`](./22_kernel_module_integrity.md).
+  [`./22_kernel_module_integrity.md`](./04_kernel_module_integrity.md).
 
 ### 12. Virtualised shadow stack / CET bypasses
 
@@ -201,5 +201,5 @@ signals that end in a ban.
   / blind-integrity-check write-up:
   <https://secret.club/2019/11/06/kernel-code-alignment.html>
 - UnknownCheats — EAC and kernel-cheat subforums (indexed at
-  [`./45_references_and_sources.md`](./45_references_and_sources.md)).
+  `./45_references_and_sources.md`).
 - `loldrivers.io` — vulnerable-driver index (category 5).

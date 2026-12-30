@@ -48,7 +48,7 @@ watches for them, and what the public bypass surface looks like.
   authenticode hash or signer sits on the vulnerable-driver / leaked-cert
   list immediately raises weight.
 - **Big-pool scan.** Non-paged `PAGE_EXECUTE` pool with no owning image
-  (see [`./14_memory_integrity_scans.md`](./14_memory_integrity_scans.md)).
+  (see `./14_memory_integrity_scans.md`).
 - **IOCTL surface fingerprint.** Vulnerable drivers' IOCTL codes are
   known; EAC can issue a non-destructive `DeviceIoControl` probe against
   known device-object names (`\\.\<driver>`) to detect the presence of
@@ -104,7 +104,7 @@ signals include:
 - **MemProcFS reading the game.** Same substrate as above.
 - **Classic `MmMapIoSpace`-exposing BYOVD drivers** (Gigabyte
   `GDRV.sys`, iQVW64, Phymem, Zemana, etc.) — all on the revocation
-  list; see [`./19_driver_signature_and_cert_chain.md`](./19_driver_signature_and_cert_chain.md).
+  list; see `./19_driver_signature_and_cert_chain.md`.
 - **Thunderbolt-era pre-boot DMA attacks.** Mitigated by Kernel DMA
   Protection on supporting hardware (Thunderbolt 3+, Windows 10 1803+).
 
@@ -126,4 +126,4 @@ signals include:
   why the counter has to be kernel-side:
   <https://secret.club/2020/04/17/kernel-anticheats.html>
 - UnknownCheats — DMA subforum (indexed at
-  [`./45_references_and_sources.md`](./45_references_and_sources.md)).
+  `./45_references_and_sources.md`).

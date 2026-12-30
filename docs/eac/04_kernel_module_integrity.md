@@ -10,9 +10,9 @@ last_updated: 2026-12-05
 Every kernel image that loads on the box during an EAC session is
 observed, categorised, and hashed. The resulting hash cache is the
 input to the kernel-module portion of the periodic scan
-([`./14_memory_integrity_scans.md`](./14_memory_integrity_scans.md)) and
+(`./14_memory_integrity_scans.md`) and
 to the BYOVD detection pipeline described in
-[`./19_driver_signature_and_cert_chain.md`](./19_driver_signature_and_cert_chain.md).
+`./19_driver_signature_and_cert_chain.md`.
 
 ## Internals
 
@@ -87,7 +87,7 @@ IOCTL-associated native function `0x1400CC694` contains a keyed PE section
 walker at `0x1400CC729`. It validates DOS/NT signatures, skips sections with
 zero VirtualAddress/VirtualSize, compares the full eight-byte Name, and writes
 section address/size outputs. The parser passes 11/11 controlled Unicorn cases;
-see [`IOCTL_22E047_WALKER.md`](./IOCTL_22E047_WALKER.md).
+see `IOCTL_22E047_WALKER.md`.
 
 The containing function first makes an indirect resolver call whose target is
 runtime-encoded. Its actual input module, natural caller, and top-level IOCTL
@@ -135,4 +135,4 @@ use but is **not established**; no direct caller or scanner linkage was found.
   `MEM_IMAGE` / `MEM_COMMIT` heuristic surface:
   <https://secret.club/2020/01/05/battleye-stack-walking.html>
 - UnknownCheats — manual-map discussions (see
-  [`./45_references_and_sources.md`](./45_references_and_sources.md)).
+  `./45_references_and_sources.md`).

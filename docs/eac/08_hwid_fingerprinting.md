@@ -91,7 +91,7 @@ anchors so that no single change clears it:
 | SMBIOS | UUID, board/system serials (publicly reported; in-corpus strings land in the runtime-decrypted class) |
 | Storage | volume/disk serials |
 | Network | MAC(s) |
-| GPU | DXGI adapter description/LUID (see [./35_dxgi_and_gpu_surface.md](./35_dxgi_and_gpu_surface.md)) |
+| GPU | DXGI adapter description/LUID (see ./35_dxgi_and_gpu_surface.md) |
 | OS | MachineGuid, install ID, build |
 | Peripherals | monitor EDID, USB device serials (publicly reported) |
 
@@ -102,10 +102,10 @@ scoring is the publicly documented approach for AC HWID systems. **[ext]**
 ### Where it lands
 
 The composite rides the telemetry channel
-([./39_telemetry_channel.md](./39_telemetry_channel.md)) into backend
-correlation ([./40_backend_verdict_pipeline.md](./40_backend_verdict_pipeline.md))
+(./39_telemetry_channel.md) into backend
+correlation (./40_backend_verdict_pipeline.md)
 and is enforced as the HWID ban class in
-[./41_ban_taxonomy.md](./41_ban_taxonomy.md).
+[./41_ban_taxonomy.md](./07_ban_taxonomy.md).
 
 ## Detection Vectors
 
@@ -134,7 +134,7 @@ Conceptual only:
   (PCR/WBCL above). **[ext]**
 - **VM migration** — playing under a VM to get a fresh synthetic
   composite; counter: hypervisor detection
-  ([./16_hypervisor_detection.md](./16_hypervisor_detection.md)) — Xen/
+  (./16_hypervisor_detection.md) — Xen/
   QEMU/VBox strings byte-verified in a.dll, QEMU in the driver. **[byte]**
 - **Registry-only spoofing** — editing MachineGuid-class values; the
   shallowest class, answered by hardware anchors that do not live in the
@@ -147,11 +147,11 @@ Conceptual only:
   audit), `SVC_TPM_MANUAL_WALKTHROUGH.md`,
   `SVC_TPM_CALL_SITES_DISASM.md`, `DETECTION_registry_watchlist.md`,
   `EAC_COMPLETE_DETECTION_MAP.md`, `ARCHITECTURAL_FACTS.md` §5/§7
-- Cross-links: [./40_backend_verdict_pipeline.md](./40_backend_verdict_pipeline.md),
-  [./41_ban_taxonomy.md](./41_ban_taxonomy.md),
-  [./39_telemetry_channel.md](./39_telemetry_channel.md),
-  [./16_hypervisor_detection.md](./16_hypervisor_detection.md),
-  [./18_timing_and_tsc_checks.md](./18_timing_and_tsc_checks.md)
+- Cross-links: ./40_backend_verdict_pipeline.md,
+  [./41_ban_taxonomy.md](./07_ban_taxonomy.md),
+  ./39_telemetry_channel.md,
+  ./16_hypervisor_detection.md,
+  ./18_timing_and_tsc_checks.md
 - Public: TCG TPM 2.0 Library Specification
   <https://trustedcomputinggroup.org/resource/tpm-library-specification/>;
   Microsoft TBS docs
@@ -279,7 +279,7 @@ Accessed via `NtQuerySystemInformation(SystemFirmwareTableInformation, 'RSMB')`,
 | NVMe controller ID (CNTLID) | Identify Controller response |
 | NVMe subsystem NQN | NVMe Subsystem Qualified Name |
 | SATA controller device ID | PCI config space of the storage controller |
-| **SCSI LUN** | per [02 driver](02-kernel-driver.md) — formatter string `":lun=%llx"` |
+| **SCSI LUN** | per [02 driver](./01_driver_load_and_init.md) — formatter string `":lun=%llx"` |
 | **MBR disk signature** | Dword at offset `0x1B8` of MBR — formatter `"MBR:%08x"` |
 | **Partition index** | formatter `"Part:%u"` |
 | **Optical drive index** | formatter `"CD:%u"` |
@@ -508,7 +508,7 @@ A spoofer that wants to change what EAC sees has to patch **all three paths**. T
 
 Tables above the horizontal section in the real `spoof.sys` are the "classic ~17" most builders cover. Everything from `SLIT` down is what the shipping spoofer additionally patches — leaving any of these intact lets EAC's ACPI-OEM-ID walk still fingerprint the host firmware.
 
-**Anomaly-list hazard:** the EAC rules blob (community name "Rules.bin"; the byte-verified in-driver signature database carried by `EasyAntiCheat_EOS.sys` contains 41 sub-patterns across 19 outer records with section tags `.text`, `PAGE`, `PAGEKD` — see [docs/02](02-kernel-driver.md) and the sig-DB dossier) contains anomaly-match tables that trip on known filler strings:
+**Anomaly-list hazard:** the EAC rules blob (community name "Rules.bin"; the byte-verified in-driver signature database carried by `EasyAntiCheat_EOS.sys` contains 41 sub-patterns across 19 outer records with section tags `.text`, `PAGE`, `PAGEKD` — see [docs/02](./01_driver_load_and_init.md) and the sig-DB dossier) contains anomaly-match tables that trip on known filler strings:
 - `"To be filled by O.E.M."`
 - `"Default string"`
 - `"System Manufacturer"`
@@ -549,7 +549,7 @@ The IOCTL is handled by `\Driver\disk` → `\Driver\storport` → the SCSI/NVMe 
 
 ### 2.3 — MAC addresses — **FOUR collection paths**
 
-Per community analyst **alexanderyy** (UnknownCheats thread 778933; community-sourced, not byte-reconfirmed on current driver — the Nt*VirtualMemory arbitrate channel the driver *does* expose on the current build is byte-verified separately at IOCTL `0x22E043`, routed through the usermode stub covered in [docs/04](04-user-mode-agent.md)):
+Per community analyst **alexanderyy** (UnknownCheats thread 778933; community-sourced, not byte-reconfirmed on current driver — the Nt*VirtualMemory arbitrate channel the driver *does* expose on the current build is byte-verified separately at IOCTL `0x22E043`, routed through the usermode stub covered in [docs/04](./16_eac_architecture_notes.md)):
 
 > Permanent MAC is collected 4 different places, common ndis way, then own entry from arp table, ExAllocateUUID and PCIE Config Space DSN (unspoofable without hypervisor)
 
@@ -780,7 +780,7 @@ EAC reports DMA Protection state. Systems with it off while a DMA cheat is activ
 
 Updated by Windows Update quarterly. EAC's `DRIVER_LIST` IOCTL returns each loaded driver's WDAC-match state.
 
-**Cross-reference:** the authoritative BYOVD catalog EAC enforces against is maintained in [docs/12 Part 1](12-cheat-detection.md). The list below is the WDAC-blocklist subset observed in community-analysed spoofer driver string tables; changes here should be mirrored in doc 12. `[driver list is community-sourced; Microsoft publishes the canonical blocklist at https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/microsoft-recommended-driver-block-rules — the authoritative reference]`
+**Cross-reference:** the authoritative BYOVD catalog EAC enforces against is maintained in [docs/12 Part 1](./10_cheat_architectures.md). The list below is the WDAC-blocklist subset observed in community-analysed spoofer driver string tables; changes here should be mirrored in doc 12. `[driver list is community-sourced; Microsoft publishes the canonical blocklist at https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/microsoft-recommended-driver-block-rules — the authoritative reference]`
 
 Known block-listed vulnerable drivers:
 

@@ -7,7 +7,7 @@ last_updated: 2026-12-05
 
 ## Overview
 
-> **Build-specific surface (Fortnite EAC-EOS, Nov 2026 pinned build).**
+> **Build-specific surface (Fortnite EAC-EOS, Dec 2026 pinned build).**
 > The byte-verified IOCTL surface for this build is under "Pinned-build
 > surface." It differs materially from the "generic / historical" IOCTL
 > model that circulated for earlier EAC titles (magic-plus-MAC header,
@@ -100,12 +100,12 @@ the IOCTL set.
 3. All subsequent IOCTLs from `svc` are authorised by the
    `PsGetCurrentProcess()` identity check in the prologue.
 4. Results are drained to user-mode by `svc`'s main loop (see
-   [`./39_telemetry_channel.md`](./39_telemetry_channel.md)
+   `./39_telemetry_channel.md`
    for the onward path to the DataRouter endpoints).
 5. Game-process access to the driver goes **through `svc`** (via the
    named section `Global\EasyAntiCheat_EOSBin` and pipe/section
    plumbing in `EAC_IPC_ARCHITECTURE_CRACKED.md`, see
-   [`./30_usermode_module_layout.md`](./30_usermode_module_layout.md));
+   `./30_usermode_module_layout.md`);
    the game process is not itself the `AuthorizedEprocess`.
 
 ### What the pinned build does NOT do (common misconceptions)
@@ -153,7 +153,7 @@ the Pinned-build surface section above is what the bytes show.
 The **full per-handler walk** — every one of the 15 handlers in
 `0x22E0xx` with VA, file offset, 16-byte prologue, and byte-grounded
 semantic classification — is in
-[`./27_ioctl_handlers_full_walk.md`](./27_ioctl_handlers_full_walk.md).
+[`./27_ioctl_handlers_full_walk.md`](./06_ioctl_handlers_full_walk.md).
 
 Summary table (handler → owning doc):
 
@@ -171,7 +171,7 @@ Summary table (handler → owning doc):
 
 The dispatcher prologue itself runs the fmix64 hash kernel on
 `(DeviceObject, Irp)` — see
-[`./24_murmur_fmix64_dispatch_catalog.md`](./24_murmur_fmix64_dispatch_catalog.md).
+`./24_murmur_fmix64_dispatch_catalog.md`.
 
 ## Detection Vectors
 
@@ -218,8 +218,8 @@ The dispatcher prologue itself runs the fmix64 hash kernel on
   `ObReferenceObjectByHandle`, `PsGetCurrentProcess`.
   <https://learn.microsoft.com/windows-hardware/drivers/>
 - Cross-links:
-  [`./30_usermode_module_layout.md`](./30_usermode_module_layout.md),
-  [`./39_telemetry_channel.md`](./39_telemetry_channel.md),
-  [`./36_launcher_and_easy_services.md`](./36_launcher_and_easy_services.md).
+  `./30_usermode_module_layout.md`,
+  `./39_telemetry_channel.md`,
+  `./36_launcher_and_easy_services.md`.
 - UnknownCheats — EAC subforum IOCTL discussions (thread index in
-  [`./45_references_and_sources.md`](./45_references_and_sources.md)).
+  `./45_references_and_sources.md`).

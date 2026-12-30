@@ -96,13 +96,13 @@ A third-party tool (not from EAC) that:
 ### Hypervisor-based cheat detection
 
 A type-2 or stealth type-1 hypervisor that reads game memory from the host. Historically theorized to be detected by:
-- Anti-VM signals ([08 protection stack](08-protection-stack.md))
+- Anti-VM signals ([08 protection stack](./14_kernel_refs_matrix.md))
 - APIC ID topology anomalies
 - CPUID timing baseline deviation *(disputed — see note below)*
 - CPUID leaf 0x16 (frequency) returning unexpected values
 - rdtsc timing of operations that would cause vmexits under a hypervisor *(disputed — see note below)*
 
-**Disputed / historical (adversemiller, thread 781548, see [14 Part 10.5](14-blind-spots.md)):** community teardown reports that **EAC does not care about VM timing** in the current build — KVM-based paths (Nika-Read-Only, AutoVirt) are viable and not flagged by timing baselines. The CPUID-timing / rdtsc-vmexit-timing entries above are legacy / theoretical rather than active signals absent byte evidence.
+**Disputed / historical (adversemiller, thread 781548, see 14 Part 10.5):** community teardown reports that **EAC does not care about VM timing** in the current build — KVM-based paths (Nika-Read-Only, AutoVirt) are viable and not flagged by timing baselines. The CPUID-timing / rdtsc-vmexit-timing entries above are legacy / theoretical rather than active signals absent byte evidence.
 
 A well-written stealth hypervisor can defeat most individually. EAC's answer: raise to "suspicious" rather than "fatal" and let server-side ML correlate over multiple sessions.
 
@@ -539,7 +539,7 @@ The cheat wants to hook `MmCopyVirtualMemory` to return fake data when EAC's dri
 
 Historically theorized detection surface — MSR state primarily, with timing as a secondary (now disputed) axis:
 
-- **CPUID timing** *(disputed)* — VM-exits on CPUID increase its cost; timing baseline *was* theorized to flag. Per adversemiller (thread 781548, [14 Part 10.5](14-blind-spots.md)) the current build **does not care about VM timing** — KVM paths (Nika-Read-Only, AutoVirt) run without being flagged on this axis.
+- **CPUID timing** *(disputed)* — VM-exits on CPUID increase its cost; timing baseline *was* theorized to flag. Per adversemiller (thread 781548, 14 Part 10.5) the current build **does not care about VM timing** — KVM paths (Nika-Read-Only, AutoVirt) run without being flagged on this axis.
 - **MSR state anomalies** — some hypervisors leak state in MSRs the guest can read.
 - **APIC ID topology** inconsistencies.
 - **TSC-adjust MSR** nonzero when hypervisor adjusts TSC.
@@ -952,7 +952,7 @@ Several multi-year posts on EAC internals:
 
 ### UC-forum driver reversal
 
-Source of the [02 kernel driver](02-kernel-driver.md) content. Current-build teardown with real RVAs.
+Source of the [02 kernel driver](./01_driver_load_and_init.md) content. Current-build teardown with real RVAs.
 
 ### can1357 / NoVmp
 
@@ -1083,7 +1083,7 @@ End state: lives for 3-6 months per hardware setup. HWID ban. Operator buys new 
 Detection comes from statistical consistency over hundreds of sessions, not from a single failed check.
 
 - Statistical aim perfection over hundreds of sessions is the detection.
-- The per-handler feature-flag system (see [04 user-mode agent Part 16](04-user-mode-agent.md#part-16--trust-score-model-how-eac-decides-what-runs-on-your-machine)) rotates detections per session — "I bypassed check X" does not help when backend rotates to check Y.
+- The per-handler feature-flag system (see [04 user-mode agent Part 16](./16_eac_architecture_notes.md)) rotates detections per session — "I bypassed check X" does not help when backend rotates to check Y.
 - Trust-score accumulates across sessions. Spoofing one machine identifier helps; spoofing all 20+ identifiers consistently is the full problem.
 
 ---
@@ -1102,4 +1102,4 @@ Each of these will spawn new cheat-development approaches and new counter-measur
 
 ---
 
-**Next:** [13 — EAC emulation + live-server bypass reality](13-eac-emulation.md)
+**Next:** [13 — EAC emulation + live-server bypass reality](./16_eac_architecture_notes.md)

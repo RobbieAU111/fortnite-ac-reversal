@@ -7,7 +7,7 @@ The artifact surface behind **"this machine was flagged / banned"** and **"this 
 | | Concern | Lives in |
 |-|-|-|
 | **(a)** | On-disk traces correlating machine identity to an account ban via log files, caches, registry, event logs. | Filesystem + registry + system event logs |
-| **(b)** | Live-queried machine identifiers correlating hardware to banned hardware via hardware fingerprinting. | See [11 HWID spoofing](11-hwid-spoofing.md) |
+| **(b)** | Live-queried machine identifiers correlating hardware to banned hardware via hardware fingerprinting. | See [11 HWID spoofing](../SPOOFING.md) |
 
 **Both matter.** Cleaning only (a) does not address the live HWID binding in (b); cleaning only (b) leaves local records showing this machine has run and been reported by EAC N times.
 
@@ -158,7 +158,7 @@ session.** Clearing requires a TPM clear (destroys BitLocker keys).
 > confirms the EAC-side `Attestation\QuoteKeyStatus = 0x2` and
 > `QuoteKeyStatusCode = 0x0` — i.e. the AIK is successfully provisioned
 > on this build. Whether that key is *weighted into the current HWID hash*
-> is a separate question. Per [11 HWID spoofing §2.7](11-hwid-spoofing.md#27-tpm) (alexanderyy): *"TPM is collected but I don't think it is used"*
+> is a separate question. Per [11 HWID spoofing §2.7](../SPOOFING.md) (alexanderyy): *"TPM is collected but I don't think it is used"*
 > — collected does not mean used in the current ban-hash. A TPM clear alone
 > is not expected to resolve a ban.
 
@@ -655,7 +655,7 @@ Epic's enforcement tiers include time-limited HWID restrictions — not just bin
 
 EAC's and Epic's backend do not need on-disk forensic artifacts to re-recognize banned hardware. At next session start:
 
-1. Agent collects the live-queried identifiers (see [11 HWID spoofing](11-hwid-spoofing.md)).
+1. Agent collects the live-queried identifiers (see [11 HWID spoofing](../SPOOFING.md)).
 2. Hashes them.
 3. Sends the hash.
 4. Backend compares against the ban list.
@@ -675,7 +675,7 @@ EAC's and Epic's backend do not need on-disk forensic artifacts to re-recognize 
 
 ### Operation that defeats an HWID ban on the same hardware
 
-Spoof the inputs that go into the HWID hash — [11 HWID spoofing](11-hwid-spoofing.md).
+Spoof the inputs that go into the HWID hash — [11 HWID spoofing](../SPOOFING.md).
 
 ---
 
@@ -693,7 +693,7 @@ Fortnite-specific ban history can be requested via Epic Support but requires ide
 
 ### Shadow-ban detection signals
 
-Signals that correlate (see also [07 Fortnite integrity Part 7](07-fortnite-integrity.md#part-7--kick--soft-ban--hard-ban--hwid-ban-taxonomy)):
+Signals that correlate (see also [07 Fortnite integrity Part 7](./07_ban_taxonomy.md)):
 
 - Lobby skill distribution unusually low.
 - Match search time increases 2-5x.
@@ -705,7 +705,7 @@ None definitive. Combined across 10+ matches, strong correlation.
 
 ### Ban-type summary table
 
-Full taxonomy with user-facing symptoms lives in [07 Fortnite integrity Part 7](07-fortnite-integrity.md#part-7--kick--soft-ban--hard-ban--hwid-ban-taxonomy) — not duplicated here. Deltas specific to this doc (short-duration HWID tiers, not covered in doc 07):
+Full taxonomy with user-facing symptoms lives in [07 Fortnite integrity Part 7](./07_ban_taxonomy.md) — not duplicated here. Deltas specific to this doc (short-duration HWID tiers, not covered in doc 07):
 
 | Ban type | Observed effect |
 |-|-|
@@ -734,4 +734,4 @@ Useful for interpreting community-forum discussion.
 
 ---
 
-**Next:** [11 — HWID spoofing surface](11-hwid-spoofing.md)
+**Next:** [11 — HWID spoofing surface](../SPOOFING.md)

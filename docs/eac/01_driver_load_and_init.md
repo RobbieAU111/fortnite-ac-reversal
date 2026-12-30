@@ -63,7 +63,7 @@ label when discussing legacy builds.
    matching symlink `\DosDevices\EasyAntiCheat_EOS`. Access gating is
    per-`EPROCESS` at the IOCTL prologue, not per-handle at open; the
    `IRP_MJ_CREATE` handler is stateless (see
-   [`./21_ioctl_surface.md`](./21_ioctl_surface.md)). `svc`
+   [`./21_ioctl_surface.md`](./03_ioctl_surface.md)). `svc`
    (`EasyAntiCheat_EOS.exe`) is the only intended caller.
 5. Register the dispatch routines: `IRP_MJ_CREATE`, `IRP_MJ_CLOSE`,
    `IRP_MJ_DEVICE_CONTROL`. In addition, the driver registers itself as a
@@ -72,14 +72,14 @@ label when discussing legacy builds.
    extension table (`ARCHITECTURAL_FACTS.md` §10;
    `EAC_MASTER_DOSSIER.md` §introduction). **[byte]**
 6. Register kernel callbacks in the order given in
-   [`./12_kernel_callbacks.md`](./12_kernel_callbacks.md). Object-callback
+   `./12_kernel_callbacks.md`. Object-callback
    registration is documented, but access-mask effects are unresolved after
    the old entry identities were rejected; see
-   [`./13_handle_stripping.md`](./13_handle_stripping.md) and
+   `./13_handle_stripping.md` and
    `OBJECT_CALLBACK_EVIDENCE_BOUNDARY.md`.
 7. Start the scan worker (a system thread running at `PASSIVE_LEVEL` with
    a periodic timer-based wake) and the TSC calibration thread
-   ([`./18_timing_and_tsc_checks.md`](./18_timing_and_tsc_checks.md)).
+   (`./18_timing_and_tsc_checks.md`).
 8. Install the `PsSetLoadImageNotifyRoutine` callback to observe subsequent
    kernel / user image loads system-wide.
 
@@ -114,7 +114,7 @@ The full byte-anchored catalog of all **1,176 fmix64 M1-literal sites**
 in the driver `.text` — with the custom hash kernel reversed
 (`eac_hash(x)` C-pseudocode, 3-way deviation from canonical
 MurmurHash3 fmix64), and representative per-site salt key tables —
-is in [`./24_murmur_fmix64_dispatch_catalog.md`](./24_murmur_fmix64_dispatch_catalog.md).
+is in `./24_murmur_fmix64_dispatch_catalog.md`.
 
 The 64-bit constants loaded two instructions before the M1 immediate at
 each site are **per-site salts**, not pre-computed hashes of any
@@ -125,7 +125,7 @@ The dispatcher prologue `0x1400877c5` for `IRP_MJ_DEVICE_CONTROL`
 is one of the 1,176 sites — it hashes `(DeviceObject, Irp)` via
 the same kernel before entering the VM-encoded IOCTL discriminator.
 See
-[`./27_ioctl_handlers_full_walk.md`](./27_ioctl_handlers_full_walk.md)
+[`./27_ioctl_handlers_full_walk.md`](./06_ioctl_handlers_full_walk.md)
 for the per-handler walk.
 
 ## Detection Vectors
@@ -145,7 +145,7 @@ for the per-handler walk.
   loaded when a cheat loader tries to pin the device; limited.
 - **DKOM against `PspCreateProcessNotifyRoutine`.** Historical;
   PatchGuard normally kills this within its random interval. See
-  [`./17_patchguard_interaction.md`](./17_patchguard_interaction.md).
+  `./17_patchguard_interaction.md`.
 - **Stale driver pinning.** Loading an older `EasyAntiCheat_EOS.sys`
   (or legacy `EasyAntiCheat.sys`) that lacks a recent scan — blocked
   for years now by server-side version gating during the handshake.
@@ -161,7 +161,7 @@ for the per-handler walk.
   `IoCreateSymbolicLink`, `MmGetSystemRoutineAddress`.
   <https://learn.microsoft.com/windows-hardware/drivers/>
 - UnknownCheats — EAC "load order and self-check" discussion threads
-  (index in [`./45_references_and_sources.md`](./45_references_and_sources.md)).
+  (index in `./45_references_and_sources.md`).
 - vmcall, "CVEAC-2020: Bypassing EasyAntiCheat integrity checks"
   (secret.club, 2020-04-08) — most-relevant public EAC-specific
   ObCallback + integrity-check write-up:

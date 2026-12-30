@@ -56,7 +56,7 @@ or hardware-enforcement policy.
   action/ban message traverses that export. **[byte]** + **[ext]**.
 - The causal join from SDK/server action to Fortnite host kick and then to the
   captured telemetry is not traced. See
-  [./BAN_KICK_CLIENT_VISIBLE_MAP.md](./BAN_KICK_CLIENT_VISIBLE_MAP.md).
+  ./BAN_KICK_CLIENT_VISIBLE_MAP.md.
 
 ### Ban scopes (public behavior) **[ext]**
 
@@ -64,7 +64,7 @@ or hardware-enforcement policy.
 2. **Account ban** — the EOS/Epic account is barred from matchmaking;
    timed or permanent. Appealable through Epic support.
 3. **HWID ban** — the hardware composite
-   ([./42_hwid_fingerprinting.md](./42_hwid_fingerprinting.md)) is barred
+   ([./42_hwid_fingerprinting.md](./08_hwid_fingerprinting.md)) is barred
    regardless of account; new accounts on the same machine are banned on
    entry. Publicly reported for repeat/severe offenders.
 4. **"Shadow"/restricted matchmaking** — publicly *claimed* for Fortnite
@@ -114,13 +114,13 @@ Ban-relevant signal sources, mapped to their owning docs:
 
 | Signal | Source doc |
 |---|---|
-| Memory hash mismatch | [./14_memory_integrity_scans.md](./14_memory_integrity_scans.md), [./35_dxgi_and_gpu_surface.md](./35_dxgi_and_gpu_surface.md) |
-| Blacklisted process/driver/tool | [./32_process_environment_scans.md](./32_process_environment_scans.md), [./23_historical_bypass_surface_kernel.md](./23_historical_bypass_surface_kernel.md) |
-| Hook/syscall anomalies | [./31_usermode_hooks.md](./31_usermode_hooks.md) |
-| Input forgery | [./33_input_device_integrity.md](./33_input_device_integrity.md) |
-| Telemetry absence/shape | [./39_telemetry_channel.md](./39_telemetry_channel.md) |
-| Backend correlation | [./40_backend_verdict_pipeline.md](./40_backend_verdict_pipeline.md) |
-| HWID composite | [./42_hwid_fingerprinting.md](./42_hwid_fingerprinting.md) |
+| Memory hash mismatch | ./14_memory_integrity_scans.md, ./35_dxgi_and_gpu_surface.md |
+| Blacklisted process/driver/tool | ./32_process_environment_scans.md, [./23_historical_bypass_surface_kernel.md](./05_historical_bypass_surface_kernel.md) |
+| Hook/syscall anomalies | ./31_usermode_hooks.md |
+| Input forgery | ./33_input_device_integrity.md |
+| Telemetry absence/shape | ./39_telemetry_channel.md |
+| Backend correlation | ./40_backend_verdict_pipeline.md |
+| HWID composite | [./42_hwid_fingerprinting.md](./08_hwid_fingerprinting.md) |
 
 ## Known Bypass Surface (historical/public)
 
@@ -130,7 +130,7 @@ Conceptual only:
   enforcement and phone/credential signals. **[ext]**
 - **HWID spoofing** — rotating the composite's components; answered by
   multi-anchor fingerprints + TPM attestation
-  ([./42_hwid_fingerprinting.md](./42_hwid_fingerprinting.md)). **[ext]**
+  ([./42_hwid_fingerprinting.md](./08_hwid_fingerprinting.md)). **[ext]**
 - **Appeal/social engineering** — public history of unbans via support;
   orthogonal to the technical pipeline. **[ext]**
 - **"Testing on alts"** — the standard cheat-dev workflow; ban waves exist
@@ -141,10 +141,10 @@ Conceptual only:
 - Local corpus (byte-verified): `EOS_ANTICHEAT_EXPORTS_FULL.md`,
   `BAN_PAYLOAD_CARVE.md`, `EAC_COMPLETE_DETECTION_MAP.md`,
   `DETECTION_CATEGORY_TO_EVENT.md`
-- Cross-links: [./40_backend_verdict_pipeline.md](./40_backend_verdict_pipeline.md),
-  [./42_hwid_fingerprinting.md](./42_hwid_fingerprinting.md),
-  [./37_eos_sdk_touchpoints.md](./37_eos_sdk_touchpoints.md),
-  [./39_telemetry_channel.md](./39_telemetry_channel.md)
+- Cross-links: ./40_backend_verdict_pipeline.md,
+  [./42_hwid_fingerprinting.md](./08_hwid_fingerprinting.md),
+  ./37_eos_sdk_touchpoints.md,
+  ./39_telemetry_channel.md
 - Public: EOS SDK `eos_anticheatcommon_types.h` (public SDK headers);
   <https://dev.epicgames.com/docs/game-services/anti-cheat>;
   <https://easy.ac>; Epic Games support ban-appeal pages
