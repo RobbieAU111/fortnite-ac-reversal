@@ -2,9 +2,9 @@
 
 ## Current repository state
 
-This repository holds research notes only. The earlier example tooling and
-table artifacts (`offsets/` and `tools/il2cpp/`) were removed. No offset
-values are stored in this repository.
+This repository holds research notes only. No offset **values** are stored in git — only this pipeline description.
+
+**Internal cheat guide (uses this pipeline):** [`eac/32_internal_cheat_research_guide.md`](eac/32_internal_cheat_research_guide.md) §4.
 
 ## Pipeline overview
 

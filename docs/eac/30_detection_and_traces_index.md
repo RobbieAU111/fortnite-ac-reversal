@@ -1,76 +1,88 @@
-# Master index — aim, overlay, memory, and Fortnite traces
+# Master index — aim, overlay, cheat guides, traces
 
-One-page routing for the expanded Dec 2026 corpus. Read [`13_fortnite_eac_detections_digest.md`](13_fortnite_eac_detections_digest.md) first for the full pipeline mental model.
+**One hub.** Deep content stays in linked files — do not duplicate long tables here.
+
+| Entry | Doc |
+|-------|-----|
+| First visit | [`00_START_HERE.md`](00_START_HERE.md) |
+| Full EAC pipeline | [`13_fortnite_eac_detections_digest.md`](13_fortnite_eac_detections_digest.md) |
+| Feature → flags | [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md) |
 
 ---
 
-## 1. Aim (all architectures)
+## Cheat development (linear guides)
+
+| Architecture | Start here |
+|--------------|------------|
+| **Internal** (IL2CPP, inject, hooks, memory aim) | [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) |
+| **External** (broker, overlay, input) | [`33_external_cheat_research_guide.md`](33_external_cheat_research_guide.md) |
+
+---
+
+## Aim (detail docs)
 
 | Doc | Contents |
 |-----|----------|
-| [`21_external_aim_methods_reference.md`](21_external_aim_methods_reference.md) | W2S math, smoothing, input backends (`SendInput` → mouclass → HID) |
-| [`27_aim_input_integrity_and_detection.md`](27_aim_input_integrity_and_detection.md) | `input_worker`, `0x1A`, `REPORT_INPUT_STATS`, UD checklist |
-| [`28_memory_aim_detection.md`](28_memory_aim_detection.md) | Internal/silent aim, UE touchpoints, injection × integrity |
-
-**EAC flag families:** `0x1A` input · `0x10` inject/VAD · `0x14` hooks · `0x80` HID drivers · server replay (non-flag).
+| [`21_external_aim_methods_reference.md`](21_external_aim_methods_reference.md) | W2S, smoothing, input backends |
+| [`27_aim_input_integrity_and_detection.md`](27_aim_input_integrity_and_detection.md) | `input_worker`, `0x1A` |
+| [`28_memory_aim_detection.md`](28_memory_aim_detection.md) | Internal / silent aim |
 
 ---
 
-## 2. Overlay / ESP drawing
+## Overlay
 
 | Doc | Contents |
 |-----|----------|
-| [`26_eac_overlay_detection_surfaces.md`](26_eac_overlay_detection_surfaces.md) | `0x13` HWND, `0x1B` capture, rules `0x20`/`0x21`, D3D11 external vs internal Present |
-
-**Workers:** `scan_worker` (~2s) · `capture_worker` (gated).
+| [`26_eac_overlay_detection_surfaces.md`](26_eac_overlay_detection_surfaces.md) | `0x13`, `0x1B`, rules `0x20`/`0x21` |
 
 ---
 
-## 3. Traces (local Fortnite + Epic + EAC)
+## Traces & enforcement
 
 | Doc | Contents |
 |-----|----------|
-| [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md) | **Master** paths, registry, logs, `prod-fn`, launch timeline, launcher errors, DFIR |
-| [`09_cleaner_ban_traces.md`](09_cleaner_ban_traces.md) | Cleaner inventory, community ban notes, Parts 5–8 |
-| [`08_hwid_fingerprinting.md`](08_hwid_fingerprinting.md) | Live HWID collectors (what cleaning logs does **not** fix) |
+| [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md) | **Master** paths, registry, launcher errors, DFIR |
+| [`09_cleaner_ban_traces.md`](09_cleaner_ban_traces.md) | Cleaner steps + community notes |
+| [`08_hwid_fingerprinting.md`](08_hwid_fingerprinting.md) | Live HWID collectors |
+| [`07_ban_taxonomy.md`](07_ban_taxonomy.md) | EOS ban reasons |
 
 ---
 
-## 4. Supporting layers
+## Kernel · spoofer · tiers
 
 | Doc | Contents |
 |-----|----------|
-| [`10_cheat_architectures.md`](10_cheat_architectures.md) | DMA, GPU, kmbox, launcher errors, injection indicators |
-| [`25_external_cheat_driver_matrix.md`](25_external_cheat_driver_matrix.md) | Broker driver vs EAC IOCTL surface |
-| [`23_spoofer_layers_fortnite_eac.md`](23_spoofer_layers_fortnite_eac.md) | `env_worker` drift vs spoof |
-| [`07_ban_taxonomy.md`](07_ban_taxonomy.md) | EOS reason codes, scopes, deferred bans |
+| [`10_cheat_architectures.md`](10_cheat_architectures.md) | DMA, GPU, kmbox, BYOVD |
+| [`25_external_cheat_driver_matrix.md`](25_external_cheat_driver_matrix.md) | Broker vs EAC |
+| [`23_spoofer_layers_fortnite_eac.md`](23_spoofer_layers_fortnite_eac.md) | Spoofer layers |
+| [`03_ioctl_surface.md`](03_ioctl_surface.md) | IOCTL bank |
 
 ---
 
-## 5. Suggested reading order by task
+## Reading order by task
 
-**Reversing EAC overlay rules:** 13 §2.4 → 26 → pull `pbrules` `0x20`/`0x21` on pin.
-
-**Reversing input stats:** 13 §2.4 → 27 → 21 §4–5.
-
-**Internal/memory aim:** ARCHITECTURE §2 → 28 → 19 manual map → 10 Part 2.
-
-**DFIR / “what’s on disk”:** 29 → 09 → 08 (if HWID question).
-
-**External cheat full stack:** ARCHITECTURE §1 → 25 → 26 + 27.
+| Task | Path |
+|------|------|
+| Build internal prototype (lab) | 32 → OFFSETS → 19 → 28 |
+| Build external prototype (lab) | 33 → 25 → 21 → 26 → 27 |
+| Overlay RE only | 13 §2.4 → 26 → `pbrules` `0x20`/`0x21` |
+| DFIR | 29 → 09 |
+| Map one cheat feature | 31 |
 
 ---
 
-## 6. Worker × flag quick reference `[byte]`
+## Workers × flags `[byte]`
 
 | Worker | Period | Flag high-byte |
 |--------|--------|----------------|
 | scan_worker | ~2s | `0x10`–`0x13`, `0x16` |
-| integrity_worker | ~2s | `0x14`, game text |
+| integrity_worker | ~2s | `0x14` |
 | env_worker | ~30s | `0x1C` |
 | input_worker | continuous | `0x1A` |
 | capture_worker | gated | `0x1B` |
 
+Full decoder: [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md) §3.
+
 ---
 
-*Index only — all handler names and paths must be re-verified on your pinned build.*
+*Re-verify on each EAC CDN pin.*

@@ -1,6 +1,6 @@
 # Memory aim (internal) — architecture and EAC detection
 
-**Scope:** How **in-process / memory-based** aim works in UE/Fortnite-class clients, and which **EAC-EOS** layers observe it. Pair with external input aim in [`21_external_aim_methods_reference.md`](21_external_aim_methods_reference.md) and [`27_aim_input_integrity_and_detection.md`](27_aim_input_integrity_and_detection.md).
+**Scope:** How **in-process / memory-based** aim works in UE/Fortnite-class clients, and which **EAC-EOS** layers observe it. **Full internal stack:** [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md). Pair with [`21_external_aim_methods_reference.md`](21_external_aim_methods_reference.md) and [`27_aim_input_integrity_and_detection.md`](27_aim_input_integrity_and_detection.md).
 
 **Not in scope:** offsets, shellcode, hook stubs, or evasion on live Fortnite.
 

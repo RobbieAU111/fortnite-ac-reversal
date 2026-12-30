@@ -1,24 +1,60 @@
-# Notes
+# Notes — experiment log
 
-Raw findings and experiment logs. Every row should record enough context to reproduce.
+Raw findings live here. **Do not commit** dumps, keys, or full offset tables — SHA256 + build id only.
 
-## Template
+**Corpus entry:** [`../docs/eac/00_START_HERE.md`](../docs/eac/00_START_HERE.md)
 
-```
+---
+
+## Standard row
+
+```text
 Date:
+TestId: FN-EAC-<E0|E1|E2|E3|S>-<FEATURE>-<buildHash8>-<nn>
 Host / VM:
 Windows build:
-Fortnite build / EAC driver hash:
-Test ID:
+Fortnite build:
+GameAssembly SHA256:
+EAC deployment id (prod-fn folder):
+Injection / tier:
+Layer under test (internal 1–5 or external read/overlay/input):
 Objective:
 Setup:
-Observed:
-Artifacts:
+Observed flags / launcher errors:
+Outcome (kick / ban delay / clean):
+Artifacts (paths + hashes):
 Follow-up:
 ```
 
-## Current sources
+---
 
-- `../docs/eac/13_fortnite_eac_detections_digest.md` — full reversal digest.
+## Internal cheat row (extra)
 
-Keep raw dumps, PDBs, and large captures out of git; link to hashes and local vault paths instead.
+```text
+Delivery: LoadLibrary | manual map | kernel map | ...
+Offsets table id (notes filename):
+Hook sites (if any):
+integrity_worker kick? Y/N
+REPORT_* opcodes seen:
+```
+
+Guide: [`../docs/eac/32_internal_cheat_research_guide.md`](../docs/eac/32_internal_cheat_research_guide.md)
+
+---
+
+## External cheat row (extra)
+
+```text
+Broker driver hash:
+Overlay class/title (if any):
+Input backend:
+```
+
+Guide: [`../docs/eac/33_external_cheat_research_guide.md`](../docs/eac/33_external_cheat_research_guide.md)
+
+---
+
+## Pinned references
+
+- Digest: [`../docs/eac/13_fortnite_eac_detections_digest.md`](../docs/eac/13_fortnite_eac_detections_digest.md)
+- Traces: [`../docs/eac/29_fortnite_epic_eac_trace_catalog.md`](../docs/eac/29_fortnite_epic_eac_trace_catalog.md)

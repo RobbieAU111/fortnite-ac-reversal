@@ -32,9 +32,11 @@ Default pin referenced across docs: **Dec 2026** Fortnite EAC-EOS (`EasyAntiChea
 |--------------|----------------|
 | **Understand the whole system once** | [`13_fortnite_eac_detections_digest.md`](13_fortnite_eac_detections_digest.md) → [`30_detection_and_traces_index.md`](30_detection_and_traces_index.md) |
 | **Map a cheat feature to EAC signal** | [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md) |
+| **Internal cheat (full guide)** | [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) |
+| **External cheat (full guide)** | [`33_external_cheat_research_guide.md`](33_external_cheat_research_guide.md) |
 | **Reverse the driver** | [`01_driver_load_and_init.md`](01_driver_load_and_init.md) → [`03_ioctl_surface.md`](03_ioctl_surface.md) → [`06_ioctl_handlers_full_walk.md`](06_ioctl_handlers_full_walk.md) → [`14_kernel_refs_matrix.md`](14_kernel_refs_matrix.md) |
-| **External cheat (read broker + overlay + aim)** | [`../ARCHITECTURE.md`](../ARCHITECTURE.md) §1 → [`25_external_cheat_driver_matrix.md`](25_external_cheat_driver_matrix.md) → [`26_*`](26_eac_overlay_detection_surfaces.md) + [`27_*`](27_aim_input_integrity_and_detection.md) + [`21_*`](21_external_aim_methods_reference.md) |
-| **Internal / memory aim** | [`../ARCHITECTURE.md`](../ARCHITECTURE.md) §2 → [`28_memory_aim_detection.md`](28_memory_aim_detection.md) → [`19_manual_mapper_reference.md`](19_manual_mapper_reference.md) |
+| **External cheat** | [`33_external_cheat_research_guide.md`](33_external_cheat_research_guide.md) |
+| **Internal cheat / memory aim** | [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) → [`28_memory_aim_detection.md`](28_memory_aim_detection.md) |
 | **Overlay / ESP HWND vs capture** | [`26_eac_overlay_detection_surfaces.md`](26_eac_overlay_detection_surfaces.md) |
 | **Every local file/registry trace** | [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md) |
 | **HWID ban vs cleaning logs** | [`08_hwid_fingerprinting.md`](08_hwid_fingerprinting.md) + [`09_cleaner_ban_traces.md`](09_cleaner_ban_traces.md) Part 7 |
@@ -84,9 +86,9 @@ Tooling workflow: [`17_re_tooling_and_workflow.md`](17_re_tooling_and_workflow.m
 
 Full file list: [`README.md`](README.md) in this folder.
 
-**Feature & trace hub:** [`30_detection_and_traces_index.md`](30_detection_and_traces_index.md) · [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md)
+**Hubs:** [`30_detection_and_traces_index.md`](30_detection_and_traces_index.md) · [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md)
 
-**Architecture sketches:** [`../ARCHITECTURE.md`](../ARCHITECTURE.md) · [`10_cheat_architectures.md`](10_cheat_architectures.md)
+**Guides:** [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) · [`33_external_cheat_research_guide.md`](33_external_cheat_research_guide.md) · [`../ARCHITECTURE.md`](../ARCHITECTURE.md) (overview)
 
 ---
 

@@ -336,7 +336,7 @@ ban state = **server-side** on account + HWID fusion. local = telemetry cache + 
 | external aim / input synth | `input_worker`, `REPORT_INPUT_STATS`, `0x1Axx`, rules `0x80` HID drivers — see [`27_aim_input_integrity_and_detection.md`](27_aim_input_integrity_and_detection.md) + [`21_external_aim_methods_reference.md`](21_external_aim_methods_reference.md) |
 | external overlay | window class/title rules, DXGI capture compare, `0x13xx`/`0x1Bxx` — see [`26_eac_overlay_detection_surfaces.md`](26_eac_overlay_detection_surfaces.md) |
 | internal inject / memory aim | VAD/module list, hooks, integrity_worker — [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) · [`28_memory_aim_detection.md`](28_memory_aim_detection.md) |
-| external stack | broker + overlay + input — [`33_external_cheat_research_guide.md`](33_external_cheat_research_guide_guide.md) |
+| external stack | broker + overlay + input — [`33_external_cheat_research_guide.md`](33_external_cheat_research_guide.md) |
 | kernel driver cheat | driver blacklist, CI, callback dump IOCTL, signing |
 | hypervisor / HV cheat | TSC/MSR/vmcall, nested virt, HVCI coexistence checks |
 | emulator / null client | `allow_null_client=false`; EOS interface must attest |
@@ -347,7 +347,7 @@ ban state = **server-side** on account + HWID fusion. local = telemetry cache + 
 ## 10. per-build RE checklist
 
 1. Pin binaries (hera update id or local `Program Files (x86)\EasyAntiCheat_EOS\` + `%AppData%\Roaming\EasyAntiCheat\...eac`).  
-2. Diff PE timestamps vs `docs/64_dec_2026_update_delta.md`.  
+2. Diff PE timestamps vs prior pin in `notes/`.  
 3. Re-xref `SendPacketToServer` / `REPORT_*` / `launcher_error.*`.  
 4. Refresh `pbrules.bin` from CDN drop inside packed module.  
 5. Trace IOCTL cookie XOR mask on driver.  
@@ -355,16 +355,17 @@ ban state = **server-side** on account + HWID fusion. local = telemetry cache + 
 
 ---
 
-## 11. bench files (this PC)
+## 11. in-repo equivalents (this git corpus)
 
-| file | use |
-|------|-----|
-| `FORTNITE_EAC_COMPLETE.md` | master dossier |
-| `docs/58_cleaner_ban_traces.md` | expanded trace walk |
-| `docs/41_ban_taxonomy.md` | EOS enums |
-| `docs/42_hwid_fingerprinting.md` | collector detail |
-| `local-pin/` | live sys/exe/CDN blob/certs |
-| `pull-hera-eac.ps1` | download tracked drops |
+| Topic | File in `fortnite-ac-reversal` |
+|-------|--------------------------------|
+| Traces | [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md) · [`09_cleaner_ban_traces.md`](09_cleaner_ban_traces.md) |
+| Bans | [`07_ban_taxonomy.md`](07_ban_taxonomy.md) |
+| HWID | [`08_hwid_fingerprinting.md`](08_hwid_fingerprinting.md) |
+| Internal / external guides | [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) · [`33_external_cheat_research_guide.md`](33_external_cheat_research_guide.md) |
+| Experiment log | [`../../notes/README.md`](../../notes/README.md) |
+
+Store pinned `.sys` / `.exe` / `prod-fn` blobs **outside git**; record SHA256 in `notes/`.
 
 ---
 

@@ -26,6 +26,8 @@
 
 | Feature | Tier | Workers / layer | Flags / rules | Server? | Doc |
 |---------|------|-----------------|---------------|---------|-----|
+| **Internal dev (whole stack)** | E3 | all workers | mixed | Yes | [32](32_internal_cheat_research_guide.md) |
+| **External dev (whole stack)** | E1 | broker+overlay+input | mixed | Yes | [33](33_external_cheat_research_guide.md) |
 | **ESP boxes (HWND)** | E1 | `scan_worker`, `capture_worker` | `0x13`, `0x1B`, rules `0x20`/`0x21` | Rare | [26](26_eac_overlay_detection_surfaces.md) |
 | **ESP (internal draw)** | E3 | `integrity_worker`, `scan_worker` | `0x14`, `0x10` | Rare | [26](26_eac_overlay_detection_surfaces.md) §9 |
 | **External aim (mouse)** | E1/E5 | `input_worker` | `0x1A`, rules `0x80` | **Yes** | [21](21_external_aim_methods_reference.md) [27](27_aim_input_integrity_and_detection.md) |
