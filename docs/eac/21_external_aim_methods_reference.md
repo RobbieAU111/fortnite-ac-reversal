@@ -113,17 +113,52 @@ float AngleBetween(vec2_t a, vec2_t b) {
 
 ## 4. Input path (applying movement)
 
-External input options, from lowest to highest signal:
+### 4.1 The Windows input stack
 
-| Method | How | Notes |
-|---|---|---|
-| `SendInput` / `mouse_event` | Relative mouse deltas to the OS | Imports `user32`; per-event timing visible |
-| Raw input / low-level hook | Intercept or synthesize at the input stack | Broad signature |
-| Kernel mouse class (`mouclass`) | Writes `MOUSE_INPUT_DATA` into the mouse path | Sees no injected-driver flags |
-| Virtual HID / USB device | Emulated mouse hardware | Islaned from the host's input stack |
-| Controller emulation | Virtual gamepad input | Match the title's supported input |
+Input travels through a layered stack. Where a method sits in the stack
+determines what it looks like to everything above it:
 
-The math that converts a desired angle delta into a mouse delta:
+```
+user32 / low-level hooks          SendInput, mouse_event, WH_MOUSE_LL
+   |  Raw Input (WM_INPUT)
+win32k  ->  mouclass.sys          MOUSE_INPUT_DATA, pointer accounting
+   |  port class driver
+HID class driver / i8042prt       HID reports, PS/2 packets
+   |
+physical device / bus             USB, PS/2, virtual bus
+```
+
+- **Session/desktop layer (user32):** `SendInput`, `mouse_event`, and low-level
+  hooks (`WH_MOUSE_LL`) inject or intercept relative motion above the class
+  driver. They require desktop session access.
+- **Class driver layer (`mouclass`):** the mouse class driver receives
+  `MOUSE_INPUT_DATA` packets and feeds pointer state to win32k. A kernel path
+  that writes packets at this layer bypasses user32 entirely.
+- **HID/port layer:** the HID class driver or `i8042prt` reads reports from a
+  device and translates them into class-driver packets.
+- **Bus/device layer:** the physical device or a device presented on a bus
+  (USB, virtual bus, controller) is the origin of the reports.
+
+### 4.2 Method comparison
+
+| Method | Layer | Requirements | Signal surface |
+|---|---|---|---|
+| `SendInput` / `mouse_event` | user32 | desktop session, normal user | per-event timing; `LLMHF_INJECTED` flag visible to low-level hooks |
+| Low-level hook synth | user32 | desktop session | injected flag, hook chain inspection |
+| Raw input synthesis | user32/win32k boundary | session access | synthetic `WM_INPUT` provenance |
+| Kernel mouse class (`mouclass`) | class driver | kernel driver | no injected flag; driver-load and callback surface |
+| Virtual HID / USB device | HID/bus | device stack, binding | device enumeration, VID/PID, timing, HID descriptor |
+| Controller emulation | input stack | virtual gamepad driver | device enumeration, descriptor match |
+
+Each step up the stack is easier to reach; each step down is harder to reach
+but leaves a different artifact. The relevant design question is not "which
+is undetected" — every layer has its own observable surface — but which layer
+a given deployment can support cleanly.
+
+### 4.3 Synthesizing relative movement
+
+The math that converts a desired angle delta into a mouse delta is the same
+regardless of backend:
 
 ```c
 // counts_per_deg: horizontal sensitivity in mouse counts per degree
@@ -135,6 +170,22 @@ void AimStep(float targetPitch, float targetYaw, float curPitch, float curYaw) {
     if (mx || my) MoveMouseRelative(mx, my);   // your input backend
 }
 ```
+
+### 4.4 Input correlation signals
+
+A detector can correlate input with game state across layers:
+
+- **Timing vs. game state:** a movement delta arriving in the same tick as a
+  target-acquire event, with sub-human reaction latency.
+- **Injected-flag checks:** low-level hooks and some raw-input paths mark
+  synthetic events; a detector comparing real device packets against
+  injected events sees a mismatch.
+- **Device provenance:** a device appearing post-boot, a virtual bus device,
+  or a descriptor that doesn't match a real mouse.
+- **Packet accounting:** total device packets vs. total pointer movement; a
+  gap means something wrote into the path above the device.
+- **Input statistics:** macro-like uniformity (identical deltas, constant
+  cadence) versus human variance.
 
 ## 5. Smoothing, timing, and limits
 
