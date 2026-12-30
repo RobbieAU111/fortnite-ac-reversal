@@ -30,6 +30,7 @@ Default pin referenced across docs: **Dec 2026** Fortnite EAC-EOS (`EasyAntiChea
 
 | You want to… | Read in order |
 |--------------|----------------|
+| **Reverse engineer EAC (full program)** | [`34_eac_reversal_master_playbook.md`](34_eac_reversal_master_playbook.md) · [`17_re_tooling_and_workflow.md`](17_re_tooling_and_workflow.md) |
 | **Understand the whole system once** | [`13_fortnite_eac_detections_digest.md`](13_fortnite_eac_detections_digest.md) → [`30_detection_and_traces_index.md`](30_detection_and_traces_index.md) |
 | **Map a cheat feature to EAC signal** | [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md) |
 | **Internal cheat (full guide)** | [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) |

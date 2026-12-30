@@ -54,6 +54,14 @@ Guide: [`../docs/eac/33_external_cheat_research_guide.md`](../docs/eac/33_extern
 
 ---
 
+## EAC reversal pin manifest
+
+```text
+notes/pins/<YYYY-MM-DD>/manifest.txt   # SHA256 per PE + deployment-id
+```
+
+Playbook: [`../docs/eac/34_eac_reversal_master_playbook.md`](../docs/eac/34_eac_reversal_master_playbook.md)
+
 ## Pinned references
 
 - Digest: [`../docs/eac/13_fortnite_eac_detections_digest.md`](../docs/eac/13_fortnite_eac_detections_digest.md)

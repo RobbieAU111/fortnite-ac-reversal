@@ -11,6 +11,7 @@ Evidence tags: `[byte]` · `[observed]` · `[inf]` · `[ext]`. Re-verify handler
 | Doc | Role |
 |-----|------|
 | **[`docs/eac/00_START_HERE.md`](docs/eac/00_START_HERE.md)** | Entry point, tracks, binary roster, pin checklist |
+| **[`docs/eac/34_eac_reversal_master_playbook.md`](docs/eac/34_eac_reversal_master_playbook.md)** | **EAC reversal program** (driver, service, agent, IOCTL, dynamic lab) |
 | [`docs/eac/13_fortnite_eac_detections_digest.md`](docs/eac/13_fortnite_eac_detections_digest.md) | Full pipeline digest |
 | [`docs/eac/30_detection_and_traces_index.md`](docs/eac/30_detection_and_traces_index.md) | Hub: aim, overlay, traces |
 | [`docs/eac/31_cheat_feature_detection_matrix.md`](docs/eac/31_cheat_feature_detection_matrix.md) | Feature → EAC flags → docs |

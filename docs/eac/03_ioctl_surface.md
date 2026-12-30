@@ -7,6 +7,8 @@ last_updated: 2026-12-05
 
 ## Overview
 
+> **Reversal program:** step-by-step driver/service/agent analysis lives in [`34_eac_reversal_master_playbook.md`](34_eac_reversal_master_playbook.md). Handler byte walk: [`06_ioctl_handlers_full_walk.md`](06_ioctl_handlers_full_walk.md).
+
 > **Build-specific surface (Fortnite EAC-EOS, Dec 2026 pinned build).**
 > The byte-verified IOCTL surface for this build is under "Pinned-build
 > surface." It differs materially from the "generic / historical" IOCTL

@@ -346,12 +346,16 @@ ban state = **server-side** on account + HWID fusion. local = telemetry cache + 
 
 ## 10. per-build RE checklist
 
-1. Pin binaries (hera update id or local `Program Files (x86)\EasyAntiCheat_EOS\` + `%AppData%\Roaming\EasyAntiCheat\...eac`).  
+**Full playbook (acquire → driver → service → agent → dynamic → deliverables):** [`34_eac_reversal_master_playbook.md`](34_eac_reversal_master_playbook.md).
+
+Short list:
+
+1. Pin binaries — `Program Files (x86)\EasyAntiCheat_EOS\` + `%AppData%\Roaming\EasyAntiCheat\prod-fn\...` · manifest in `notes/pins/`.  
 2. Diff PE timestamps vs prior pin in `notes/`.  
-3. Re-xref `SendPacketToServer` / `REPORT_*` / `launcher_error.*`.  
-4. Refresh `pbrules.bin` from CDN drop inside packed module.  
-5. Trace IOCTL cookie XOR mask on driver.  
-6. Validate hash constant (`0xE56C1A3F52D83A47` Dec pin) via fmix dispatch sites.
+3. Re-xref `REPORT_*` / `launcher_error.*` in agent + launcher.  
+4. Refresh `pbrules.bin` from CDN drop; diff section types.  
+5. Re-prove IOCTL handler RVAs — VMProtect layout drifts [`06_ioctl_handlers_full_walk.md`](06_ioctl_handlers_full_walk.md).  
+6. Validate fmix dispatch constant `0xFF51AFD7ED558CCD` site count on driver.
 
 ---
 
