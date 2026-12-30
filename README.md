@@ -36,6 +36,9 @@ docs/
     14_kernel_refs_matrix.md
     16_eac_architecture_notes.md
     17_re_tooling_and_workflow.md
+    18_kernel_driver_reference.md
+    19_manual_mapper_reference.md
+    20_hypervisor_reference.md
   ARCHITECTURE.md                   external/internal/emulator/spoofer notes
   SPOOFING.md                       HWID spoofer design and detection surfaces
   OFFSETS.md                        offset pipeline and source-artifact notes

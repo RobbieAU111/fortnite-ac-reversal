@@ -18,6 +18,9 @@ Pinned reference corpus for Fortnite's Easy Anti-Cheat EOS deployment. Read the 
 | [14_kernel_refs_matrix.md](14_kernel_refs_matrix.md) | Research-to-driver compliance matrix |
 | [16_eac_architecture_notes.md](16_eac_architecture_notes.md) | General public-knowledge EAC-EOS architecture notes |
 | [17_re_tooling_and_workflow.md](17_re_tooling_and_workflow.md) | Research method and tooling workflow |
+| [18_kernel_driver_reference.md](18_kernel_driver_reference.md) | Windows kernel driver architecture, IOCTLs, callbacks, integrity |
+| [19_manual_mapper_reference.md](19_manual_mapper_reference.md) | Manual mapping concepts, steps, and detection artifacts |
+| [20_hypervisor_reference.md](20_hypervisor_reference.md) | VT-x/SVM hypervisor architecture, EPT, detection signals |
 
 ## Evidence tags used in the corpus
 
