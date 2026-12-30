@@ -12,7 +12,8 @@ What are you doing?
 ├─ Map cheat feature → detection ─────► §3
 ├─ DFIR / traces on a PC ─────────────► §4
 ├─ Understand ban / kick ─────────────► §5
-└─ Driver load / external vs internal ► §6
+├─ Driver load / external vs internal ► §6
+└─ Learn / reverse hypervisor (ring -1) ► §9
 ```
 
 ---
@@ -98,7 +99,24 @@ EAC L2 always loads for FN — separate from cheat driver (61 §2)
 
 ---
 
-## 7. Evidence quality fork
+## 7. Hypervisor / VM (ring -1)
+
+```text
+Goal?
+├─ Learn VMX/SVM + EPT concepts → 69 §3–§9 → 20 code shapes
+├─ Map EAC launcher block (VMware) → 54 error_virtual → 51 §4 → 66 lab VM
+├─ Map in-game virtual flag → 57 0x18 → 13 digest HV row
+├─ Reverse driver CPUID/vmcall path → 69 §14 → 06 + 37 on pinned .sys
+├─ Cheat tier E4 economics (page split) → 10 Part 5 → 31 E4 row
+├─ Posture baseline (Hyper-V/VBS) → Get-HvPostureBaseline.ps1 → notes HvBaseline
+└─ DMA FPGA (NOT VMX) → 25 §DMA → 02 — do not use 69
+
+Building lab HV on FN machine? → STOP — offline hardware only (69 §17)
+```
+
+---
+
+## 8. Evidence quality fork
 
 ```text
 Claim source?
@@ -112,7 +130,7 @@ Publishing? → 68_evidence_and_notes_standards.md
 
 ---
 
-## 8. Cross-links
+## 9. Cross-links
 
 | Topic | Doc |
 |-------|-----|

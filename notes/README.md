@@ -30,6 +30,26 @@ Follow-up:
 
 ---
 
+## Hypervisor / VM baseline row (`HvBaseline`)
+
+For [`../docs/eac/69_ring_minus1_hypervisor_tutorial.md`](../docs/eac/69_ring_minus1_hypervisor_tutorial.md) lab — not a Fortnite ladder TestId unless combined with a feature test.
+
+```text
+Date:
+Label: HvBaseline | CpuidNotes
+Machine role: bare-metal lab | Hyper-V host | nested VM (describe)
+tools/Get-HvPostureBaseline.ps1 → notes/pins/<date>/hv_baseline.txt attached? Y/N
+CPUID leaf 1 ECX (hex):
+CPUID 0x40000000 vendor string (if present):
+hypervisorlaunchtype_bcd:
+Hyper-V optional feature state:
+VBS status (from script):
+Change vs prior baseline (what toggled):
+Tag: [observed] only unless tied to pinned EAC RE [byte]
+```
+
+---
+
 ## Internal cheat row (extra)
 
 ```text

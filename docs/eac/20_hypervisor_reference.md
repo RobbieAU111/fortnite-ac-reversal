@@ -116,6 +116,29 @@ For a first working hypervisor, start with **EPT disabled** and identity `PROCBA
 - Characterize the *baseline* of the target machine (Hyper-V/VBS on vs off) before interpreting any hypervisor signal.
 - Record which CPUID leaves and MSRs differ from bare metal in a clean VM before touching the target.
 
-## 7. Note on scope
+## 7. AMD SVM (parallel track)
+
+- Enable **`EFER.SVME`**; allocate **VMCB** (4 KiB aligned); set `intercept` bits for events (CPUID, MSR, `#NPF` for NPT faults).
+- **`VMRUN`** enters guest; on `#VMEXIT`, read **`exitcode`** and **`exitinfo`** fields from VMCB.
+- **NPT** is configured via nested CR3 analog in VMCB — same GPA→HPA story as EPT ([`69`](69_ring_minus1_hypervisor_tutorial.md) §3).
+- **`CLGI` / `STGI`** for global interrupt flag management around world switches.
+
+## 8. EAC / Fortnite pointer
+
+Full layer map, lab book, CPUID/MSR tables: [`69_ring_minus1_hypervisor_tutorial.md`](69_ring_minus1_hypervisor_tutorial.md). Launcher **`error_virtual`**: [`54`](54_launcher_game_error_compendium.md). Driver digest HV row: [`13`](13_fortnite_eac_detections_digest.md) §2.1.
+
+## 9. VM-exit reasons (Intel, common)
+
+| Code | Event |
+|------|--------|
+| 10 | CPUID |
+| 12 / 13 | RDMSR / WRMSR |
+| 18 | VMCALL |
+| 28 | CR access |
+| 48 | EPT violation |
+
+Extended table: [`69`](69_ring_minus1_hypervisor_tutorial.md) §6.
+
+## 10. Note on scope
 
 The corpus treats hypervisor research as virtualization architecture study. Build-specific offsets and handler addresses are not reproduced here; those come only from a pinned binary and a real capture.

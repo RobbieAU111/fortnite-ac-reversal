@@ -124,7 +124,7 @@ Only **surfaces and methodology** — pick the feature in [`31`](31_cheat_featur
 
 ### “Ring 1 hypervisor” — which doc?
 
-**Ring -1** (VMX root), not legacy ring 1. Start [`69_ring_minus1_hypervisor_tutorial.md`](69_ring_minus1_hypervisor_tutorial.md); VMCS/EPT code shapes in [`20`](20_hypervisor_reference.md).
+**Ring -1** (VMX root), not legacy ring 1. Start [`69_ring_minus1_hypervisor_tutorial.md`](69_ring_minus1_hypervisor_tutorial.md) (modules M0–M12, CPUID/MSR tables, EAC layer map, lab L01–L12); code snippets in [`20`](20_hypervisor_reference.md).
 
 ### Driver loading vs injection — different docs?
 
