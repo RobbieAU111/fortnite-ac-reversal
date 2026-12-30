@@ -40,17 +40,9 @@ docs/
   ARCHITECTURE.md                   external/internal/emulator/spoofer notes
   SPOOFING.md                       HWID spoofer design and detection surfaces
   OFFSETS.md                        offset pipeline and source-artifact notes
-offsets/
-  rob_run_*                         prior ROB RUN IL2CPP tables, pipeline examples only
-tools/
-  il2cpp/                           JS dump/parse/resolve scripts (reference pipeline)
 notes/
   README.md                         raw findings and experiment log format
 ```
-
-## Existing artifact provenance
-
-The codebase that is imported under `offsets/` and `tools/il2cpp/` came from a prior IL2CPP target labelled **ROB RUN**, not Fortnite. It is included as a working pipeline example for `script.json` → metadata/methods → field resolution → offsets. Do **not** treat those values as Fortnite offsets. See [`docs/OFFSETS.md`](docs/OFFSETS.md).
 
 ## Research method
 
@@ -63,5 +55,5 @@ The codebase that is imported under `offsets/` and `tools/il2cpp/` came from a p
 ## Status
 
 - Remote: `https://github.com/RobbieAU111/fortnite-ac-reversal.git`
-- Working tree: populated locally, pending first commit/push from this machine.
-- Next research passes: validate current-build IOCTL/handler table, import Fortnite IL2CPP dump pipeline, and document the external broker contract in `src/`.
+- Working tree: populated and pushed to `main`.
+- Next research passes: validate current-build IOCTL/handler table and re-derive offsets against a pinned binary.
