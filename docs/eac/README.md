@@ -28,3 +28,12 @@ Pinned reference corpus for Fortnite's Easy Anti-Cheat EOS deployment. Read the 
 - `[observed]` — live capture from a host running Fortnite/EAC
 - `[inf]` — structure inference
 - `[ext]` — public EOS/Epic contract or public documentation
+
+## Provenance note
+
+Some docs cite external source-corpus files by name (for example
+`ARCHITECTURAL_FACTS.md`, `EAC_MASTER_DOSSIER.md`, `CORRECTIONS.md`). Those
+files belong to the original research workspace and are not part of this
+repository; they are listed for provenance only. Treat per-doc facts as
+sourced from that workspace and re-verify against a pinned binary before
+relying on them.

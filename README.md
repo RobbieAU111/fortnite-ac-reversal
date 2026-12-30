@@ -1,6 +1,6 @@
 # Fortnite EAC-EOS Reversal & Cheat Architecture Research
 
-Knowledge base and tooling workspace for reverse engineering Easy Anti-Cheat (EAC-EOS) as deployed with Fortnite, plus architecture notes for external cheats, internal cheats, emulation targets, and HWID spoofers.
+Knowledge base for reverse engineering Easy Anti-Cheat (EAC-EOS) as deployed with Fortnite, plus architecture notes for external cheats, internal cheats, emulation targets, and HWID spoofers.
 
 The corpus is pinned mostly to the **Dec 2026 Fortnite EAC-EOS build** (`EasyAntiCheat_EOS.sys`, ~46 MiB; `EasyAntiCheat_EOS.exe`; CDN blob `easyanticheat_x64.eac`). Build-specific facts are tagged where the source docs tag them: `[byte]`, `[observed]`, `[inf]`, `[ext]`. Re-verify against the live binary before relying on any offset or handler.
 
@@ -41,7 +41,7 @@ docs/
     20_hypervisor_reference.md
   ARCHITECTURE.md                   external/internal/emulator/spoofer notes
   SPOOFING.md                       HWID spoofer design and detection surfaces
-  OFFSETS.md                        offset pipeline and source-artifact notes
+  OFFSETS.md                        offset pipeline overview
 notes/
   README.md                         raw findings and experiment log format
 ```
