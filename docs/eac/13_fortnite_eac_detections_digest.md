@@ -1,6 +1,6 @@
 # Fortnite EAC-EOS — detections, enforcement & traces (full reversal digest)
 
-**basis:** [jhon2f/fortnite-ac-reversal](https://github.com/jhon2f/fortnite-ac-reversal) Dec 2026 pin + bench `FORTNITE_EAC_COMPLETE.md`  
+**basis:** Dec 2026 local pin + bench `FORTNITE_EAC_COMPLETE.md`  
 **evidence tags:** `[byte]` carved from shipped PEs · `[observed]` live capture · `[inf]` structure inference · `[ext]` public EOS/Epic contract
 
 ---

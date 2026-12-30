@@ -21,6 +21,7 @@ Pinned reference corpus for Fortnite's Easy Anti-Cheat EOS deployment. Read the 
 | [18_kernel_driver_reference.md](18_kernel_driver_reference.md) | Windows kernel driver architecture, IOCTLs, callbacks, integrity |
 | [19_manual_mapper_reference.md](19_manual_mapper_reference.md) | Manual mapping concepts, steps, and detection artifacts |
 | [20_hypervisor_reference.md](20_hypervisor_reference.md) | VT-x/SVM hypervisor architecture, EPT, detection signals |
+| [21_external_aim_methods_reference.md](21_external_aim_methods_reference.md) | External aim-assist architecture, math, input paths, features |
 
 ## Evidence tags used in the corpus
 
