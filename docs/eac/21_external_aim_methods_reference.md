@@ -337,6 +337,7 @@ bone positions.
 - Detection surface per tier: `10_cheat_architectures.md`.
 - **EAC input integrity & “UD” claims:** `27_aim_input_integrity_and_detection.md`
   (`input_worker`, `0x1A`, rules `0x80`, research ladder).
+- **Memory / internal aim (writes in-process):** `28_memory_aim_detection.md`.
 - **Overlay + capture (pairs with ESP):** `26_eac_overlay_detection_surfaces.md`.
 - Emulation and analysis targets: `ARCHITECTURE.md` §3, `20_hypervisor_reference.md`.
 - Per-build offsets/bones are not stored here; always derive them from a pinned

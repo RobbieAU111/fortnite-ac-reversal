@@ -28,6 +28,8 @@ Pinned reference corpus for Fortnite's Easy Anti-Cheat EOS deployment. Read the 
 | [25_external_cheat_driver_matrix.md](25_external_cheat_driver_matrix.md) | External cheat tiers + driver surface vs EAC launcher/kick lanes |
 | [26_eac_overlay_detection_surfaces.md](26_eac_overlay_detection_surfaces.md) | HWND/overlay rules (`0x13`), DXGI/WGC capture (`0x1B`), research methodology |
 | [27_aim_input_integrity_and_detection.md](27_aim_input_integrity_and_detection.md) | `input_worker`, `0x1A` / rules `0x80`, why “UD aim” is a compound claim |
+| [28_memory_aim_detection.md](28_memory_aim_detection.md) | Internal/memory aim, silent aim class, `0x10`/`0x14`/integrity vs server |
+| [29_fortnite_epic_eac_trace_catalog.md](29_fortnite_epic_eac_trace_catalog.md) | Master Fortnite + Epic + EAC filesystem/registry/IPC/network/DFIR catalog |
 
 ## Evidence tags used in the corpus
 

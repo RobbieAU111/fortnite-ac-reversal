@@ -107,9 +107,11 @@ Only **C** belongs on a live Fortnite row — and should be last on the ladder.
 | Model | Client sees | Primary flags |
 |-------|-------------|---------------|
 | **External** | Foreign process + broker + optional overlay | `0x1A`, `0x15`, `0x13`, handle strip |
-| **Internal** | In-process view angles / weapon hooks | `0x10`, `0x14`, `integrity_worker`, server LOS |
+| **Internal / memory aim** | In-process view angles / weapon hooks | `0x10`, `0x14`, `integrity_worker`, server LOS |
 
 Internal aim can avoid **injected mouse** entirely (silent aim) — but trades for **memory integrity** and **server-side** stat checks. There is no free lane.
+
+**Deep dive (memory writes, silent aim, VAD):** [`28_memory_aim_detection.md`](28_memory_aim_detection.md).
 
 ---
 
@@ -172,6 +174,7 @@ Feature matrix for research planning:
 | Topic | Doc |
 |-------|-----|
 | Math, smoothing, backends | [`21_external_aim_methods_reference.md`](21_external_aim_methods_reference.md) |
+| Memory / internal aim | [`28_memory_aim_detection.md`](28_memory_aim_detection.md) |
 | kmbox / second PC | [`10_cheat_architectures.md`](10_cheat_architectures.md) Part 10 |
 | Driver broker matrix | [`25_external_cheat_driver_matrix.md`](25_external_cheat_driver_matrix.md) |
 | Full digest | [`13_fortnite_eac_detections_digest.md`](13_fortnite_eac_detections_digest.md) §2.4, §9 |

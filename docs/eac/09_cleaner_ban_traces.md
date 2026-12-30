@@ -13,6 +13,8 @@ The artifact surface behind **"this machine was flagged / banned"** and **"this 
 
 This document is **the on-disk and registry trace catalog.**
 
+**Consolidated master index (paths, registry, IPC, network, DFIR checklist):** [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md).
+
 ---
 
 ## Part 1 — EAC-specific trace locations

@@ -259,6 +259,8 @@ Two concerns:
 
 Cleaning **(a)** without spoofing **(b)** is incomplete.
 
+Full expanded catalog: [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md).
+
 ### 7.1 EAC-owned `[byte-verified where noted]`
 
 ```
@@ -331,7 +333,7 @@ ban state = **server-side** on account + HWID fusion. local = telemetry cache + 
 | external read (DMA) | PCIe/DMA fingerprint, bus master, no MSI-X NVMe tells |
 | external aim / input synth | `input_worker`, `REPORT_INPUT_STATS`, `0x1Axx`, rules `0x80` HID drivers — see [`27_aim_input_integrity_and_detection.md`](27_aim_input_integrity_and_detection.md) + [`21_external_aim_methods_reference.md`](21_external_aim_methods_reference.md) |
 | external overlay | window class/title rules, DXGI capture compare, `0x13xx`/`0x1Bxx` — see [`26_eac_overlay_detection_surfaces.md`](26_eac_overlay_detection_surfaces.md) |
-| internal inject | VAD/module list, hooks, integrity_worker hashes |
+| internal inject / memory aim | VAD/module list, hooks, integrity_worker hashes — [`28_memory_aim_detection.md`](28_memory_aim_detection.md) |
 | kernel driver cheat | driver blacklist, CI, callback dump IOCTL, signing |
 | hypervisor / HV cheat | TSC/MSR/vmcall, nested virt, HVCI coexistence checks |
 | emulator / null client | `allow_null_client=false`; EOS interface must attest |

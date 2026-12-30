@@ -34,6 +34,7 @@ The internal model runs code inside the Fortnite process.
 - **Framework:** IL2CPP runtime resolution: `GameAssembly.dll`, `il2cpp_*` exports, metadata registration, class/field lookup, static fields via `Il2CppClass.static_fields`.
 - **Hooking:** inline/trampoline hooks on Unity/IL2CPP methods, engine functions, or renderer callbacks. Preserve prologue bytes, use trampolines, and avoid RWX pools.
 - **Feature surface:** entity iteration, bone matrices, visibility, aim/trigger, loot, world-to-screen.
+- **Memory aim:** writes to control/camera rotation or weapon trace path inside the process (includes silent-aim class behaviors). Detection: [`eac/28_memory_aim_detection.md`](eac/28_memory_aim_detection.md).
 - **Detection surface:** module list deltas, VAD permissions (RWX/private exec), thread start address, memory scans, stack integrity, hook checks, manual-map indicators.
 
 ## 3. Emulator research
