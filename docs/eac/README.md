@@ -14,11 +14,10 @@ Pinned reference corpus for Fortnite's Easy Anti-Cheat EOS deployment. Read the 
 | [08_hwid_fingerprinting.md](08_hwid_fingerprinting.md) | HWID collection machinery, composite model, spoofing surface |
 | [09_cleaner_ban_traces.md](09_cleaner_ban_traces.md) | On-disk, registry, service, and event-log traces |
 | [10_cheat_architectures.md](10_cheat_architectures.md) | Cheat tiers (kernel, HV, SMM, UEFI, DMA, kmbox, GPU) and detection surface |
-| [11_egirl_live_eac_traces.md](11_egirl_live_eac_traces.md) | Live registry/filesystem/binary carve traces |
-| [12_egirl_traces_complete.md](12_egirl_traces_complete.md) | Complete trace surface, tiers A-E |
 | [13_fortnite_eac_detections_digest.md](13_fortnite_eac_detections_digest.md) | Full reversal digest and mental model |
 | [14_kernel_refs_matrix.md](14_kernel_refs_matrix.md) | Research-to-driver compliance matrix |
-| [15_vexora_stack.md](15_vexora_stack.md) | Concrete external + kernel-broker stack mapping |
+| [16_eac_architecture_notes.md](16_eac_architecture_notes.md) | General public-knowledge EAC-EOS architecture notes |
+| [17_re_tooling_and_workflow.md](17_re_tooling_and_workflow.md) | Research method and tooling workflow |
 
 ## Evidence tags used in the corpus
 

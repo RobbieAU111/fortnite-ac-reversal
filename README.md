@@ -13,7 +13,7 @@ The corpus is pinned mostly to the **Dec 2026 Fortnite EAC-EOS build** (`EasyAnt
 5. [`docs/eac/10_cheat_architectures.md`](docs/eac/10_cheat_architectures.md) — kernel, hypervisor, SMM, UEFI, DMA, kmbox, GPU cheat tiers and EAC detection surface per layer.
 6. [`docs/eac/08_hwid_fingerprinting.md`](docs/eac/08_hwid_fingerprinting.md) — HWID collection machinery, composite model, spoofer surface.
 7. [`docs/eac/09_cleaner_ban_traces.md`](docs/eac/09_cleaner_ban_traces.md) — on-disk, registry, service, and event-log traces.
-8. [`docs/eac/15_vexora_stack.md`](docs/eac/15_vexora_stack.md) — mapping the research to a concrete external/kernel-broker design.
+8. [`docs/eac/16_eac_architecture_notes.md`](docs/eac/16_eac_architecture_notes.md) — general public-knowledge architecture notes.
 
 ## Repository map
 
@@ -32,11 +32,10 @@ docs/
     08_hwid_fingerprinting.md
     09_cleaner_ban_traces.md
     10_cheat_architectures.md
-    11_egirl_live_eac_traces.md
-    12_egirl_traces_complete.md
     13_fortnite_eac_detections_digest.md
     14_kernel_refs_matrix.md
-    15_vexora_stack.md
+    16_eac_architecture_notes.md
+    17_re_tooling_and_workflow.md
   ARCHITECTURE.md                   external/internal/emulator/spoofer notes
   SPOOFING.md                       HWID spoofer design and detection surfaces
   OFFSETS.md                        offset pipeline and source-artifact notes

@@ -353,8 +353,7 @@ ban state = **server-side** on account + HWID fusion. local = telemetry cache + 
 
 | file | use |
 |------|-----|
-| `EGIRL_MERGED_INDEX.md` | short map |
-| `fortnite-ac-reversal/.../FORTNITE_EAC_COMPLETE.md` | master dossier |
+| `FORTNITE_EAC_COMPLETE.md` | master dossier |
 | `docs/58_cleaner_ban_traces.md` | expanded trace walk |
 | `docs/41_ban_taxonomy.md` | EOS enums |
 | `docs/42_hwid_fingerprinting.md` | collector detail |

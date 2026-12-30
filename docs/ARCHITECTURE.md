@@ -20,10 +20,10 @@ Key pieces:
 
 - **Process discovery:** snapshot process list, match `FortniteClient-Win64-Shipping.exe`, PID + base.
 - **Module base:** PEB `Ldr` walk or kernel module list; prefer read-only queries against target.
-- **Memory broker:** bounded reads/writes; validate sizes and addresses; fail closed on invalid handles/pointers. Prefer `METHOD_BUFFERED` IOCTLs, custom code range, first-opener binding (see `15_vexora_stack.md`).
+- **Memory broker:** bounded reads/writes; validate sizes and addresses; fail closed on invalid handles/pointers. Prefer `METHOD_BUFFERED` IOCTLs, custom code range, first-opener binding (see `03_ioctl_surface.md` and `14_kernel_refs_matrix.md`).
 - **Schema/offsets:** versioned table keyed by game build. Never mix offsets across builds.
 - **Overlay:** topmost layered window, DWM composition, stream-proof where needed; avoid hooks inside the game process.
-- **Input:** relative movement with per-tick smoothing; kernel mouse path writes `MOUSE_INPUT_DATA` into the mouclass path rather than injecting into the game (see prior `vx_mouse.c` work in project memory).
+- **Input:** relative movement with per-tick smoothing; kernel mouse path writes `MOUSE_INPUT_DATA` into the mouclass path rather than injecting into the game.
 - **Detection surface:** process handle access attempts, suspicious tool process names, unsigned kernel broker, manual-map artifacts, physical-memory IOCTLs, injected input flags.
 
 ## 2. Internal cheat
