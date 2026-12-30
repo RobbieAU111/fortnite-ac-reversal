@@ -23,6 +23,9 @@ The OS loader (`LdrLoadDll` / `NtLoadDriver`) normally maps a PE, resolves impor
 
 ### Minimal pseudocode
 
+Illustrative: `proc` is the target process handle and helper functions are
+placeholders for the implementer to define.
+
 ```c
 FARPROC ResolveImport(HMODULE mod, const char* dll, const char* name) {
     HMODULE h = GetModuleHandleA(dll);

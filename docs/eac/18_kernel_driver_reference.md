@@ -13,6 +13,9 @@ A WDM/KMDF driver is a PE loaded into kernel address space with a standard entry
 
 ### Minimal WDM skeleton
 
+Illustrative skeleton: helper identifiers such as `IOCTL_PING`, `READ_REQ`,
+`READ_RESP`, and `HandleRead` are placeholders for the implementer to define.
+
 ```c
 #include <ntddk.h>
 
