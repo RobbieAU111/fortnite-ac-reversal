@@ -12,6 +12,9 @@ Cross-reference of the EAC-EOS kernel and driver research bundled under [`docs/e
 | **04** | `DRIVER_LIST`, image path, unsigned modules | Loaded-module enumeration runs on a rescan; unsigned modules stand out |
 | **05** | BYOVD staging, driver fingerprints | Vulnerable-driver drops are enumerated and hashed; deleted-file drivers flagged |
 | **06** | Full handler bank shapes (VAD, module, hash) | Handler table exposes the read surface EAC uses to inspect targets |
+| **23** | env_worker SMBIOS/MAC/disk/MachineGuid drift | Spoof all anchors from one seed; RSMB + storport on Win11 26H2 |
+| **24** | DRIVER_LIST + manual-map on multi-map sessions | HWID-only image; disk+storport hooks; no game-memory IOCTL |
+| **25** | scan_worker / integrity_worker vs driver surface | Separate research rows for tier S spoof vs tier C read |
 
 ## IOCTL contrast
 

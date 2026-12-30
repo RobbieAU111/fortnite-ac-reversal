@@ -12,6 +12,9 @@ The corpus is pinned mostly to the **Dec 2026 Fortnite EAC-EOS build** (`EasyAnt
 4. [`docs/eac/01_driver_load_and_init.md`](docs/eac/01_driver_load_and_init.md) — service registration, `DriverEntry`, callback order, early self-checks.
 5. [`docs/eac/10_cheat_architectures.md`](docs/eac/10_cheat_architectures.md) — kernel, hypervisor, SMM, UEFI, DMA, kmbox, GPU cheat tiers and EAC detection surface per layer.
 6. [`docs/eac/08_hwid_fingerprinting.md`](docs/eac/08_hwid_fingerprinting.md) — HWID collection machinery, composite model, spoofer surface.
+6b. [`docs/eac/23_spoofer_layers_fortnite_eac.md`](docs/eac/23_spoofer_layers_fortnite_eac.md) — Fortnite spoofer layer model, anchors, 26H2 notes.
+6c. [`docs/eac/24_driver_stack_hwid_fortnite.md`](docs/eac/24_driver_stack_hwid_fortnite.md) — HWID driver hooks vs tool kicks.
+6d. [`docs/eac/25_external_cheat_driver_matrix.md`](docs/eac/25_external_cheat_driver_matrix.md) — external cheat + driver research matrix.
 7. [`docs/eac/09_cleaner_ban_traces.md`](docs/eac/09_cleaner_ban_traces.md) — on-disk, registry, service, and event-log traces.
 8. [`docs/eac/16_eac_architecture_notes.md`](docs/eac/16_eac_architecture_notes.md) — general public-knowledge architecture notes.
 

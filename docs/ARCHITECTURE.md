@@ -49,6 +49,12 @@ For desktop Fortnite, "emulator" is not a supported execution path; the practica
 
 See [`SPOOFING.md`](SPOOFING.md) for the identifier inventory, kernel hooks, storage/NDIS/SMBIOS/TPM surfaces, and detection checks.
 
+Fortnite-focused extensions:
+
+- [`eac/23_spoofer_layers_fortnite_eac.md`](eac/23_spoofer_layers_fortnite_eac.md) — anchors, env_worker drift, Win11 26H2, WMI disk triage.
+- [`eac/24_driver_stack_hwid_fortnite.md`](eac/24_driver_stack_hwid_fortnite.md) — HWID-only hook graph and kick avoidance.
+- [`eac/25_external_cheat_driver_matrix.md`](eac/25_external_cheat_driver_matrix.md) — separating spoof tier **S** from read tier **C** on test rows.
+
 ## 5. Testing ladder
 
 1. Static map of driver/service/launcher binaries.

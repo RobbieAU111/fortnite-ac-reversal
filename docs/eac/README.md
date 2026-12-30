@@ -23,6 +23,9 @@ Pinned reference corpus for Fortnite's Easy Anti-Cheat EOS deployment. Read the 
 | [20_hypervisor_reference.md](20_hypervisor_reference.md) | VT-x/SVM hypervisor architecture, EPT, detection signals |
 | [21_external_aim_methods_reference.md](21_external_aim_methods_reference.md) | External aim-assist architecture, math, input paths, features |
 | [22_source_cross_reference.md](22_source_cross_reference.md) | Consolidated notes from two public EAC reversal write-ups (provenance + conflicts) |
+| [23_spoofer_layers_fortnite_eac.md](23_spoofer_layers_fortnite_eac.md) | HWID spoofer layers, anchors, Win11 26H2, WMI disk triage, env_worker drift |
+| [24_driver_stack_hwid_fortnite.md](24_driver_stack_hwid_fortnite.md) | HWID-only driver hook graph, BYOVD hygiene, hooks that cause kicks/BSOD |
+| [25_external_cheat_driver_matrix.md](25_external_cheat_driver_matrix.md) | External cheat tiers + driver surface vs EAC launcher/kick lanes |
 
 ## Evidence tags used in the corpus
 

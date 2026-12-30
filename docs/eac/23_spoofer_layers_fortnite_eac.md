@@ -86,7 +86,7 @@ Kernel **registry** publish of `SMBiosData` may be skipped on **mapped** loads w
 
 ### 3.2 Storage — three WMI faces, one NVMe serial shape
 
-Checкers often show:
+Checkers often show:
 
 | WMI class | Typical source | Common failure mode |
 |-----------|----------------|---------------------|
