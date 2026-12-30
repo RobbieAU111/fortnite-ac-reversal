@@ -37,6 +37,7 @@
 | [59_driver_session_lifecycle.md](59_driver_session_lifecycle.md) | Transient driver timeline |
 | [60_driver_load_traces_and_forensics.md](60_driver_load_traces_and_forensics.md) | Driver load/unload artifacts & audit |
 | [61_driver_loading_techniques.md](61_driver_loading_techniques.md) | Loading techniques L1–L3, A1–A5 + EAC detection |
+| [62_driver_loading_for_external_internal_stacks.md](62_driver_loading_for_external_internal_stacks.md) | Driver load × external/internal/hybrid stacks |
 | [13_fortnite_eac_detections_digest.md](13_fortnite_eac_detections_digest.md) | End-to-end mental model, workers, flags, enforcement |
 | [16_eac_architecture_notes.md](16_eac_architecture_notes.md) | Public-knowledge EAC-EOS architecture |
 | [17_re_tooling_and_workflow.md](17_re_tooling_and_workflow.md) | RE tooling belt + workflow (→ playbook 34) |

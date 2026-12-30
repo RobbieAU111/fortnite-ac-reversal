@@ -1,5 +1,7 @@
 # Cheat feature × EAC detection matrix
 
+**Driver loading by stack (external broker vs internal inject):** [`62_driver_loading_for_external_internal_stacks.md`](62_driver_loading_for_external_internal_stacks.md).
+
 **Purpose:** Route from **player-visible cheat capability** → **EAC subsystem** → **flag/rules family** → **deep doc** → **local traces**. Structural for the Dec 2026 pin; refresh on each CDN/game update.
 
 **Use with:** [`30_detection_and_traces_index.md`](30_detection_and_traces_index.md) · [`13_fortnite_eac_detections_digest.md`](13_fortnite_eac_detections_digest.md)

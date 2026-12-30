@@ -20,13 +20,13 @@ Short sketches only. **Full linear guides:**
         └─ input path (mouse / HID / kmbox)
 ```
 
-Detection: broker `0x15`, overlay `0x13`/`0x1B`, input `0x1A`. See guide **33**.
+Detection: broker `0x15`, overlay `0x13`/`0x1B`, input `0x1A`. See guide **33**. Driver load patterns: [`eac/62_driver_loading_for_external_internal_stacks.md`](eac/62_driver_loading_for_external_internal_stacks.md).
 
 ---
 
 ## 2. Internal cheat (summary)
 
-Code runs inside the shipping process: injection → IL2CPP resolution → read loop → features (aim, ESP via Present hook). Detection: `0x10`–`0x14`, integrity, server replay. See guide **32**.
+Code runs inside the shipping process: injection → IL2CPP resolution → read loop → features (aim, ESP via Present hook). Detection: `0x10`–`0x14`, integrity, server replay. See guide **32**. When a cheat driver is involved (kernel inject), see **62**.
 
 Offsets: [`OFFSETS.md`](OFFSETS.md) (pipeline only; no values in repo).
 

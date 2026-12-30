@@ -34,7 +34,7 @@ Default pin referenced across docs: **Dec 2026** Fortnite EAC-EOS (`EasyAntiChea
 | **Injection / manual map signals** | [`46_injection_detection_reversal_map.md`](46_injection_detection_reversal_map.md) |
 | **`pbrules` parser / CDN rules** | [`47_pbrules_binary_layout.md`](47_pbrules_binary_layout.md) |
 | **`ErrRpt_*` registry (DFIR)** | [`48_errrpt_registry_reference.md`](48_errrpt_registry_reference.md) |
-| **Driver load techniques & traces** | [`61`](61_driver_loading_techniques.md) · [`60`](60_driver_load_traces_and_forensics.md) |
+| **Driver load × external / internal** | [`62`](62_driver_loading_for_external_internal_stacks.md) · [`61`](61_driver_loading_techniques.md) · [`60`](60_driver_load_traces_and_forensics.md) |
 | **Understand the whole system once** | [`13_fortnite_eac_detections_digest.md`](13_fortnite_eac_detections_digest.md) → [`30_detection_and_traces_index.md`](30_detection_and_traces_index.md) |
 | **Map a cheat feature to EAC signal** | [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md) |
 | **Internal cheat (full guide)** | [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) |

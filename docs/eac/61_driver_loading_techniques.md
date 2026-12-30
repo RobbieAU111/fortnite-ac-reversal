@@ -214,10 +214,23 @@ Public bypass **claims** vs pinned IOCTL reality: [`05_historical_bypass_surface
 
 ---
 
-## 13. Cross-links
+## 13. External vs internal — which technique for which stack?
+
+Cheat **model** (external broker vs in-process inject) decides **whether** a non-EAC driver is loaded and **which** A1/L1 variant is typical.
+
+| Stack | Cheat driver | Doc |
+|-------|--------------|-----|
+| External read broker / DMA / no driver | Tiers A–E, stacks **X1–X3** | [`62_driver_loading_for_external_internal_stacks.md`](62_driver_loading_for_external_internal_stacks.md) |
+| Internal inject / kernel inject | **I1–I2**, delivery table | same |
+| Spoofer + cheat | **H1–H2** double load | [`25`](25_external_cheat_driver_matrix.md) |
+
+---
+
+## 14. Cross-links
 
 | Topic | Doc |
 |-------|-----|
+| External / internal stacks | [`62`](62_driver_loading_for_external_internal_stacks.md) |
 | External broker drivers | [`25`](25_external_cheat_driver_matrix.md) |
 | Physical memory path | [`02`](02_physical_memory_paths.md) |
 | IOCTL module list | [`03`](03_ioctl_surface.md) |

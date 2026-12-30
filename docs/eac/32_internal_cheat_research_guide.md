@@ -6,6 +6,8 @@
 
 **External alternative:** [`33_external_cheat_research_guide.md`](33_external_cheat_research_guide.md).
 
+**Kernel driver loading (inject-only vs kernel-assisted I1/I2, vs external brokers):** [`62_driver_loading_for_external_internal_stacks.md`](62_driver_loading_for_external_internal_stacks.md).
+
 ---
 
 ## 1. What “internal” means here
@@ -34,7 +36,7 @@ All cheat logic runs **inside** `FortniteClient-Win64-Shipping.exe` (same virtua
 | Step | Topic | Doc |
 |------|--------|-----|
 | 1 | EAC mental model (workers, flags) | [`13_fortnite_eac_detections_digest.md`](13_fortnite_eac_detections_digest.md) §2.4 |
-| 2 | Injection artifacts | [`19_manual_mapper_reference.md`](19_manual_mapper_reference.md) · digest §5 |
+| 2 | Injection artifacts | [`19_manual_mapper_reference.md`](19_manual_mapper_reference.md) · digest §5 · kernel vs user delivery [`62`](62_driver_loading_for_external_internal_stacks.md) §3 |
 | 3 | IL2CPP offset workflow | [`../OFFSETS.md`](../OFFSETS.md) |
 | 4 | Testing ladder | [`../ARCHITECTURE.md`](../ARCHITECTURE.md) §5 |
 | 5 | Log experiment rows | [`../../notes/README.md`](../../notes/README.md) |
@@ -221,7 +223,7 @@ Agent: `EasyAntiCheat_EOS.dll` in the same process `[byte]`.
 ```text
 [ ] Fortnite + GameAssembly SHA256 recorded
 [ ] EAC deployment folder hash under prod-fn
-[ ] Injection method documented
+[ ] Injection method documented (stack I1 vs I2 — [`62`](62_driver_loading_for_external_internal_stacks.md))
 [ ] Offset table version matches game SHA256
 [ ] Layer under test (1–5) identified
 [ ] Expected REPORT_* / flag family hypothesized

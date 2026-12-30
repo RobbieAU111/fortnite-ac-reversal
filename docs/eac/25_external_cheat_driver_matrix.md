@@ -9,6 +9,8 @@ evidence: [inf] cross-walk to [byte] digest
 
 Maps **external** Fortnite cheat tiers to kernel driver choices and **kick/refusal** triggers observed in the corpus ([`13_fortnite_eac_detections_digest.md`](13_fortnite_eac_detections_digest.md), [`10_cheat_architectures.md`](10_cheat_architectures.md)). Use as a research planning table — not a shopping list.
 
+**Driver load techniques × external/internal stacks (X1–X3, I1–I2, H1):** [`62_driver_loading_for_external_internal_stacks.md`](62_driver_loading_for_external_internal_stacks.md) · [`61_driver_loading_techniques.md`](61_driver_loading_techniques.md).
+
 ---
 
 ## Tier overview

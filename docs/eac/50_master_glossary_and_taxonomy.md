@@ -179,6 +179,7 @@ Compendium: [`54_launcher_game_error_compendium.md`](54_launcher_game_error_comp
 | Doc | Content |
 |-----|---------|
 | [`61_driver_loading_techniques.md`](61_driver_loading_techniques.md) | L1/L2/A1–A5 technique taxonomy |
+| [`62_driver_loading_for_external_internal_stacks.md`](62_driver_loading_for_external_internal_stacks.md) | External/internal hybrid stacks |
 | [`60_driver_load_traces_and_forensics.md`](60_driver_load_traces_and_forensics.md) | Traces, EVTX, ErrRpt, audit script |
 
 ---

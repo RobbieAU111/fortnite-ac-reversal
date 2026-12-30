@@ -58,6 +58,8 @@ EAC input integrity: [`27_aim_input_integrity_and_detection.md`](27_aim_input_in
 
 BYOVD, manual map, signing: [`10_cheat_architectures.md`](10_cheat_architectures.md) Part 1 · [`24_driver_stack_hwid_fortnite.md`](24_driver_stack_hwid_fortnite.md).
 
+**Driver loading × external stacks (tiers A–E, X1–X3):** [`62_driver_loading_for_external_internal_stacks.md`](62_driver_loading_for_external_internal_stacks.md) · techniques [`61`](61_driver_loading_techniques.md) · matrix [`25`](25_external_cheat_driver_matrix.md).
+
 Launcher blocks many issues before match — keys in [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md) §9.
 
 ---
