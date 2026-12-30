@@ -15,6 +15,8 @@ violation vs. backend correlation). This document enumerates the taxonomy
 as exposed through the public EOS Anti-Cheat contract, byte-verified local
 payload handling, and publicly observable Fortnite enforcement behavior.
 
+**Full map (reports → telemetry → kicks → all ban types → HWID → timing):** [`36_reports_bans_and_enforcement.md`](36_reports_bans_and_enforcement.md).
+
 ## Internals
 
 ### Reason codes (`EOS_EAntiCheatCommonClientActionReason`) **[ext]**
@@ -110,17 +112,15 @@ mark.
 
 ## Detection Vectors
 
-Ban-relevant signal sources, mapped to their owning docs:
+Ban-relevant signal sources in **this repo**:
 
 | Signal | Source doc |
 |---|---|
-| Memory hash mismatch | ./14_memory_integrity_scans.md, ./35_dxgi_and_gpu_surface.md |
-| Blacklisted process/driver/tool | ./32_process_environment_scans.md, [./23_historical_bypass_surface_kernel.md](./05_historical_bypass_surface_kernel.md) |
-| Hook/syscall anomalies | ./31_usermode_hooks.md |
-| Input forgery | ./33_input_device_integrity.md |
-| Telemetry absence/shape | ./39_telemetry_channel.md |
-| Backend correlation | ./40_backend_verdict_pipeline.md |
-| HWID composite | [./42_hwid_fingerprinting.md](./08_hwid_fingerprinting.md) |
+| Integrity / hooks / inject | [`13_fortnite_eac_detections_digest.md`](13_fortnite_eac_detections_digest.md) · [`10_cheat_architectures.md`](10_cheat_architectures.md) |
+| Blacklisted process/driver/tool | digest §4 · [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md) |
+| Input / overlay | [`27_aim_input_integrity_and_detection.md`](27_aim_input_integrity_and_detection.md) · [`26_eac_overlay_detection_surfaces.md`](26_eac_overlay_detection_surfaces.md) |
+| Telemetry / REPORT_* | [`35_service_agent_ipc_and_telemetry.md`](35_service_agent_ipc_and_telemetry.md) · [`36_reports_bans_and_enforcement.md`](36_reports_bans_and_enforcement.md) |
+| HWID composite | [`08_hwid_fingerprinting.md`](08_hwid_fingerprinting.md) |
 
 ## Known Bypass Surface (historical/public)
 
@@ -138,13 +138,10 @@ Conceptual only:
 
 ## References
 
-- Local corpus (byte-verified): `EOS_ANTICHEAT_EXPORTS_FULL.md`,
-  `BAN_PAYLOAD_CARVE.md`, `EAC_COMPLETE_DETECTION_MAP.md`,
-  `DETECTION_CATEGORY_TO_EVENT.md`
-- Cross-links: ./40_backend_verdict_pipeline.md,
-  [./42_hwid_fingerprinting.md](./08_hwid_fingerprinting.md),
-  ./37_eos_sdk_touchpoints.md,
-  ./39_telemetry_channel.md
+- In-repo: [`36_reports_bans_and_enforcement.md`](36_reports_bans_and_enforcement.md),
+  [`35_service_agent_ipc_and_telemetry.md`](35_service_agent_ipc_and_telemetry.md),
+  [`08_hwid_fingerprinting.md`](08_hwid_fingerprinting.md)
+- External dossier names (`BAN_PAYLOAD_CARVE.md`, etc.) — provenance only, not in git
 - Public: EOS SDK `eos_anticheatcommon_types.h` (public SDK headers);
   <https://dev.epicgames.com/docs/game-services/anti-cheat>;
   <https://easy.ac>; Epic Games support ban-appeal pages

@@ -42,7 +42,7 @@
 | **Dbg / RE tools** | — | Launcher scan, `pbrules` `0x01` | `0x17`, `error_debugger` | — | [13](13_fortnite_eac_detections_digest.md) §4 |
 | **VM / HV lab** | — | Launcher + driver HV checks | `0x18`, `error_virtual` | — | [20](20_hypervisor_reference.md) |
 | **TPM / attestation** | — | Service `tbs`/`ncrypt` | Attestation registry | Yes | [08](08_hwid_fingerprinting.md) |
-| **Account / device ban** | — | Backend | EOS reason 9–10 | **Yes** | [07](07_ban_taxonomy.md) |
+| **Account / device ban** | — | Backend | EOS reason 9–10 | **Yes** | [36](36_reports_bans_and_enforcement.md) · [07](07_ban_taxonomy.md) |
 
 ---
 

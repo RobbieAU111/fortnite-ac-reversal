@@ -40,7 +40,8 @@ Default pin referenced across docs: **Dec 2026** Fortnite EAC-EOS (`EasyAntiChea
 | **Internal cheat / memory aim** | [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) → [`28_memory_aim_detection.md`](28_memory_aim_detection.md) |
 | **Overlay / ESP HWND vs capture** | [`26_eac_overlay_detection_surfaces.md`](26_eac_overlay_detection_surfaces.md) |
 | **Every local file/registry trace** | [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md) |
-| **HWID ban vs cleaning logs** | [`08_hwid_fingerprinting.md`](08_hwid_fingerprinting.md) + [`09_cleaner_ban_traces.md`](09_cleaner_ban_traces.md) Part 7 |
+| **Reports, kicks, bans, HWID, waves** | [`36_reports_bans_and_enforcement.md`](36_reports_bans_and_enforcement.md) · [`07_ban_taxonomy.md`](07_ban_taxonomy.md) |
+| **HWID ban vs cleaning logs** | [`36`](36_reports_bans_and_enforcement.md) §8 · [`08_hwid_fingerprinting.md`](08_hwid_fingerprinting.md) · [`09_cleaner_ban_traces.md`](09_cleaner_ban_traces.md) Part 7 |
 | **Spoofer layer design (Fortnite)** | [`23_spoofer_layers_fortnite_eac.md`](23_spoofer_layers_fortnite_eac.md) + [`24_driver_stack_hwid_fortnite.md`](24_driver_stack_hwid_fortnite.md) |
 
 ---

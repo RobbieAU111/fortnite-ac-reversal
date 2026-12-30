@@ -1,6 +1,6 @@
 # EAC-EOS research bundle — file index
 
-**Navigation:** [`00_START_HERE.md`](00_START_HERE.md) · [`34_eac_reversal_master_playbook.md`](34_eac_reversal_master_playbook.md) · [`30_detection_and_traces_index.md`](30_detection_and_traces_index.md) · [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md)
+**Navigation:** [`00_START_HERE.md`](00_START_HERE.md) · [`36_reports_bans_and_enforcement.md`](36_reports_bans_and_enforcement.md) · [`34_eac_reversal_master_playbook.md`](34_eac_reversal_master_playbook.md) · [`30_detection_and_traces_index.md`](30_detection_and_traces_index.md) · [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md)
 
 **Cheat guides:** [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) · [`33_external_cheat_research_guide.md`](33_external_cheat_research_guide.md)
 
@@ -36,6 +36,7 @@
 
 | File | Topic |
 |------|-------|
+| [36_reports_bans_and_enforcement.md](36_reports_bans_and_enforcement.md) | **REPORT_* → telemetry → kicks → all ban types** |
 | [07_ban_taxonomy.md](07_ban_taxonomy.md) | EOS reasons, scopes, ban timing |
 | [08_hwid_fingerprinting.md](08_hwid_fingerprinting.md) | HWID collectors, TPM, composite |
 | [09_cleaner_ban_traces.md](09_cleaner_ban_traces.md) | Cleaner inventory + community notes |

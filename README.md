@@ -28,6 +28,8 @@ Evidence tags: `[byte]` · `[observed]` · `[inf]` · `[ext]`. Re-verify handler
 
 | Topic | Doc |
 |-------|-----|
+| **Reports → all ban types** | [`docs/eac/36_reports_bans_and_enforcement.md`](docs/eac/36_reports_bans_and_enforcement.md) |
+| EOS enums + policy | [`docs/eac/07_ban_taxonomy.md`](docs/eac/07_ban_taxonomy.md) |
 | All paths / registry / logs | [`docs/eac/29_fortnite_epic_eac_trace_catalog.md`](docs/eac/29_fortnite_epic_eac_trace_catalog.md) |
 | Cleaner inventory + notes | [`docs/eac/09_cleaner_ban_traces.md`](docs/eac/09_cleaner_ban_traces.md) |
 | HWID | [`docs/eac/08_hwid_fingerprinting.md`](docs/eac/08_hwid_fingerprinting.md) · [`docs/SPOOFING.md`](docs/SPOOFING.md) |

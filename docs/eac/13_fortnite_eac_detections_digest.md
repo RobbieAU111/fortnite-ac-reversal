@@ -3,7 +3,7 @@
 **basis:** Dec 2026 local pin  
 **evidence tags:** `[byte]` carved from shipped PEs · `[observed]` live capture · `[inf]` structure inference · `[ext]` public EOS/Epic contract
 
-**Navigation (this repo):** [`00_START_HERE.md`](00_START_HERE.md) · [`30_detection_and_traces_index.md`](30_detection_and_traces_index.md) · [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md) · internal guide [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) · traces [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md)
+**Navigation (this repo):** [`00_START_HERE.md`](00_START_HERE.md) · [`36_reports_bans_and_enforcement.md`](36_reports_bans_and_enforcement.md) · [`30_detection_and_traces_index.md`](30_detection_and_traces_index.md) · [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md) · internal [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) · traces [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md)
 
 ---
 
@@ -314,6 +314,8 @@ ban state = **server-side** on account + HWID fusion. local = telemetry cache + 
 ---
 
 ## 8. telemetry → verdict `[byte]` client half
+
+Expanded: [`36_reports_bans_and_enforcement.md`](36_reports_bans_and_enforcement.md) §2, §5, §10.
 
 **endpoints:**
 

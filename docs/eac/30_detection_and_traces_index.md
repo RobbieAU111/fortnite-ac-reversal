@@ -42,10 +42,11 @@
 
 | Doc | Contents |
 |-----|----------|
+| [`36_reports_bans_and_enforcement.md`](36_reports_bans_and_enforcement.md) | **Reports → bans** — all scopes, timing, HWID, policy, vernacular |
+| [`07_ban_taxonomy.md`](07_ban_taxonomy.md) | EOS reason codes + Epic policy links |
 | [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md) | **Master** paths, registry, launcher errors, DFIR |
 | [`09_cleaner_ban_traces.md`](09_cleaner_ban_traces.md) | Cleaner steps + community notes |
 | [`08_hwid_fingerprinting.md`](08_hwid_fingerprinting.md) | Live HWID collectors |
-| [`07_ban_taxonomy.md`](07_ban_taxonomy.md) | EOS ban reasons |
 
 ---
 

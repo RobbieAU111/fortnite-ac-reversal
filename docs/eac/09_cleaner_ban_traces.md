@@ -15,6 +15,8 @@ This document is **the on-disk and registry trace catalog.**
 
 **Consolidated master index (paths, registry, IPC, network, DFIR checklist):** [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md).
 
+**Reports, ban types, deferred waves, HWID vs account:** [`36_reports_bans_and_enforcement.md`](36_reports_bans_and_enforcement.md).
+
 ---
 
 ## Part 1 — EAC-specific trace locations

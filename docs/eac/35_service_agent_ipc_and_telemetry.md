@@ -1,6 +1,6 @@
 # Service ↔ agent IPC, attestation, and telemetry
 
-User-mode reversal companion to [`34_eac_reversal_master_playbook.md`](34_eac_reversal_master_playbook.md) §5–6. `[byte]` where cited from pinned corpus; re-verify strings on your DLL/EXE hash.
+User-mode reversal companion to [`34_eac_reversal_master_playbook.md`](34_eac_reversal_master_playbook.md) §5–6. **How reports become bans:** [`36_reports_bans_and_enforcement.md`](36_reports_bans_and_enforcement.md). `[byte]` where cited from pinned corpus; re-verify strings on your DLL/EXE hash.
 
 ---
 
