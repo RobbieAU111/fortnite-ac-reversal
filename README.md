@@ -38,7 +38,7 @@ Evidence tags: `[byte]` · `[observed]` · `[inf]` · `[ext]`. Re-verify handler
 
 ## Tracks (kernel · features · spoofer)
 
-**EAC reversal:** [`34`](docs/eac/34_eac_reversal_master_playbook.md) · [`35`](docs/eac/35_service_agent_ipc_and_telemetry.md) · [`17`](docs/eac/17_re_tooling_and_workflow.md)
+**EAC reversal:** [`34`](docs/eac/34_eac_reversal_master_playbook.md) · [`37`](docs/eac/37_ring0_callbacks_minifilter.md) · [`38`](docs/eac/38_fmix_dispatch_and_pbrules.md) · [`40`](docs/eac/40_launcher_preflight_reversal.md) · [`41`](docs/eac/41_reversal_research_backlog.md) · [`35`](docs/eac/35_service_agent_ipc_and_telemetry.md)
 
 **Kernel / driver:** [`01`](docs/eac/01_driver_load_and_init.md) → [`03`](docs/eac/03_ioctl_surface.md) → [`06`](docs/eac/06_ioctl_handlers_full_walk.md) → [`04`](docs/eac/04_kernel_module_integrity.md) → [`14`](docs/eac/14_kernel_refs_matrix.md)
 
@@ -66,6 +66,7 @@ docs/
     30–31                  Index + feature matrix
     32–33                  Internal / external research guides
 notes/                     Experiment log (see notes/README.md)
+tools/                     fmix counter, etc. (see tools/README.md)
 ```
 
 ---

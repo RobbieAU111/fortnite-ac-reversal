@@ -252,19 +252,9 @@ After each Fortnite/EAC update: re-hash four PEs, diff `prod-fn`, re-run string 
 
 ---
 
-## 10. Open reversal questions (as of corpus pin)
+## 10. Open reversal questions
 
-Track answers in `notes/` — do not treat as solved:
-
-| ID | Question |
-|----|----------|
-| O1 | Exact `SESSION_AUTH` / `0x22E04B` buffer layout on wire |
-| O2 | Ob callback access masks vs handle strip strength |
-| O3 | Full `REPORT_FLAG` low-byte taxonomy per family |
-| O4 | `capture_worker` trigger function (backend vs local heuristic) |
-| O5 | HWID composite hash weights on server `[inf]` |
-| O6 | Whether `input_worker` reads only stats or also injected-flag hooks |
-| O7 | Consumer of `0x22E047` on live Fortnite process sections |
+Tracked in [`41_reversal_research_backlog.md`](41_reversal_research_backlog.md) (R01–R14, conflicts, closed items).
 
 ---
 
@@ -273,10 +263,14 @@ Track answers in `notes/` — do not treat as solved:
 | Phase | Docs |
 |-------|------|
 | Driver init | `01`, `04`, `05` |
+| Ring0 callbacks / minifilter | `37` |
+| fmix + pbrules | `38` |
 | IOCTL | `03`, `06`, `14` |
 | Physical/DMA | `02` |
-| User agent | `13` §2.4, `26`–`28`, `31` |
+| Launcher preflight | `40` |
+| User agent / IPC | `13` §2.4, `35`, `36` |
 | HWID | `08`, `23`, `24` |
+| Backlog | `41` |
 | Traces / DFIR | `29`, `09` |
 | Cheat context | `32`, `33`, `10` |
 | Tooling | `17`, this doc |

@@ -176,6 +176,8 @@ analysis and are not independently verified here.
 
 ## Cross-links
 
+- Ring0 RE: [`37_ring0_callbacks_minifilter.md`](37_ring0_callbacks_minifilter.md) · hash/rules [`38_fmix_dispatch_and_pbrules.md`](38_fmix_dispatch_and_pbrules.md)
+- Master playbook: [`34_eac_reversal_master_playbook.md`](34_eac_reversal_master_playbook.md) · backlog [`41_reversal_research_backlog.md`](41_reversal_research_backlog.md)
 - Kernel driver reference: [`18_kernel_driver_reference.md`](18_kernel_driver_reference.md)
 - Manual mapper reference: [`19_manual_mapper_reference.md`](19_manual_mapper_reference.md)
 - Hypervisor reference: [`20_hypervisor_reference.md`](20_hypervisor_reference.md)
