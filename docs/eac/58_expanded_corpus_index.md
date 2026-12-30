@@ -10,6 +10,7 @@
 
 ### 2 hours — executive model
 
+0. [`63`](63_help_hub_everything.md) — bookmark for routing  
 1. [`13`](13_fortnite_eac_detections_digest.md) §0–2  
 2. [`36`](36_reports_bans_and_enforcement.md) §1–3  
 3. [`50`](50_master_glossary_and_taxonomy.md)  
@@ -37,7 +38,7 @@ Follow [`34`](34_eac_reversal_master_playbook.md) + [`41`](41_reversal_research_
 
 ---
 
-## 2. Doc roster by number (00–58)
+## 2. Doc roster by number (00–68)
 
 | # | File | Topic |
 |---|------|--------|
@@ -73,6 +74,7 @@ Follow [`34`](34_eac_reversal_master_playbook.md) + [`41`](41_reversal_research_
 | 66 | lab_vm_checklist | Disposable VM setup |
 | 67 | document_dependency_map | Mermaid prereqs |
 | 68 | evidence_and_notes_standards | Tags + TestId + git rules |
+| 69 | ring_minus1_hypervisor_tutorial | **HV tutorial** M0–M10, ring terminology |
 
 ---
 
@@ -108,11 +110,11 @@ No amount of markdown replaces **SHA256-pinned** IDA/WinDbg rows.
 
 ## 6. Maintenance
 
-When adding doc **59+**:
+When adding doc **69+**:
 
-1. Add row to this file §2.  
+1. Add row to this file §2 and [`63`](63_help_hub_everything.md) §1 if user-facing.  
 2. Link from [`README.md`](README.md) + [`50`](50_master_glossary_and_taxonomy.md) if new term.  
-3. Update [`13`](13_fortnite_eac_detections_digest.md) §11 table.
+3. Update [`13`](13_fortnite_eac_detections_digest.md) §11 table · bump root README doc range.
 
 ---
 

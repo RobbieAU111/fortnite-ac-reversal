@@ -32,6 +32,15 @@ Read-only **driver load / unload** audit: `.sys` on disk, `driverquery`, SCM, `E
 
 Reference: [`../docs/eac/60_driver_load_traces_and_forensics.md`](../docs/eac/60_driver_load_traces_and_forensics.md).
 
+## `Get-HvPostureBaseline.ps1`
+
+Read-only **Hyper-V / VBS / firmware virt** snapshot for lab diffs (before/after toggling features). No CPUID from kernel — pairs with manual SDM exercises in [`../docs/eac/69_ring_minus1_hypervisor_tutorial.md`](../docs/eac/69_ring_minus1_hypervisor_tutorial.md).
+
+```powershell
+.\tools\Get-HvPostureBaseline.ps1
+.\tools\Get-HvPostureBaseline.ps1 -OutFile notes\pins\2026-12-31\hv_baseline.txt
+```
+
 ## Pin manifest
 
 Use template in [`../notes/README.md`](../notes/README.md) under `notes/pins/<date>/manifest.txt`.

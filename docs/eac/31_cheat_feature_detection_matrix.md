@@ -42,7 +42,7 @@
 | **DMA card** | E2 | Kernel PCIe/ECAM | DMA fingerprint §2.1 digest | Inf | [02](02_physical_memory_paths.md) [10](10_cheat_architectures.md) |
 | **HWID spoofer** | S | `env_worker` | `0x1C`, drift vs last session | **Yes** | [23](23_spoofer_layers_fortnite_eac.md) [08](08_hwid_fingerprinting.md) |
 | **Dbg / RE tools** | — | Launcher scan, `pbrules` `0x01` | `0x17`, `error_debugger` | — | [13](13_fortnite_eac_detections_digest.md) §4 |
-| **VM / HV lab** | — | Launcher + driver HV checks | `0x18`, `error_virtual` | — | [20](20_hypervisor_reference.md) |
+| **VM / HV lab** | — | Launcher + driver HV checks | `0x18`, `error_virtual` | — | [69](69_ring_minus1_hypervisor_tutorial.md) · [20](20_hypervisor_reference.md) |
 | **TPM / attestation** | — | Service `tbs`/`ncrypt` | Attestation registry | Yes | [08](08_hwid_fingerprinting.md) |
 | **Account / device ban** | — | Backend | EOS reason 9–10 | **Yes** | [36](36_reports_bans_and_enforcement.md) · [07](07_ban_taxonomy.md) |
 

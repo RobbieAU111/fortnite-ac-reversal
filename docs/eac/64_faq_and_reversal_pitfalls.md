@@ -106,6 +106,30 @@ Possible **X1** — still `0x13` [`26`](26_eac_overlay_detection_surfaces.md).
 
 Last **kernel VA** of mapped EAC driver — not HWID [`48`](48_errrpt_registry_reference.md).
 
+### Which single doc should I open first?
+
+**[`63_help_hub_everything.md`](63_help_hub_everything.md)** — use §1 “I want to…” or §4 symptom table. Panorama without routing: [`58`](58_expanded_corpus_index.md).
+
+### Too many docs — where is the “short” version?
+
+[`13`](13_fortnite_eac_detections_digest.md) digest (~one sitting). Deep dives are intentionally split by binary and feature; [`67`](67_document_dependency_map.md) shows what depends on what.
+
+### How do I log lab results so they help the next person?
+
+[`68_evidence_and_notes_standards.md`](68_evidence_and_notes_standards.md) + copy [`notes/pins/manifest.template.txt`](../../notes/pins/manifest.template.txt). One **TestId** per ladder step in [`notes/README.md`](../../notes/README.md).
+
+### Can this repo tell me if a specific cheat is detected?
+
+Only **surfaces and methodology** — pick the feature in [`31`](31_cheat_feature_detection_matrix.md), your stack in [`62`](62_driver_loading_for_external_internal_stacks.md), then run your own pinned tests. No vendor verdicts without evidence tags.
+
+### “Ring 1 hypervisor” — which doc?
+
+**Ring -1** (VMX root), not legacy ring 1. Start [`69_ring_minus1_hypervisor_tutorial.md`](69_ring_minus1_hypervisor_tutorial.md); VMCS/EPT code shapes in [`20`](20_hypervisor_reference.md).
+
+### Driver loading vs injection — different docs?
+
+**Yes.** Load path: `59`–`62` + `60` forensics. Inject/map: [`46`](46_injection_detection_reversal_map.md) + internal track [`32`](32_internal_cheat_research_guide.md). Both can matter for stack **H1** in `62`.
+
 ---
 
 ## 8. Pitfalls (do not)
@@ -125,7 +149,7 @@ Last **kernel VA** of mapped EAC driver — not HWID [`48`](48_errrpt_registry_r
 ## 9. Still blocked?
 
 1. Name **goal** (driver / ban / external / …)  
-2. Open [`63`](63_help_hub_everything.md) §1 row  
+2. Open [`63`](63_help_hub_everything.md) §1 or §4 symptom row  
 3. If RE blocked: check [`41`](41_reversal_research_backlog.md) — might be **open by design** until pin  
 4. Record blocker in `notes/` with SHA256 + symptom
 

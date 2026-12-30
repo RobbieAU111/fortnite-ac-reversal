@@ -368,6 +368,7 @@ Short list:
 | Topic | File in `fortnite-ac-reversal` |
 |-------|--------------------------------|
 | **Help / route any topic** | [`63_help_hub_everything.md`](63_help_hub_everything.md) |
+| **Hypervisor tutorial (ring -1)** | [`69_ring_minus1_hypervisor_tutorial.md`](69_ring_minus1_hypervisor_tutorial.md) |
 | **Read everything** | [`58_expanded_corpus_index.md`](58_expanded_corpus_index.md) |
 | Glossary / taxonomy | [`50_master_glossary_and_taxonomy.md`](50_master_glossary_and_taxonomy.md) |
 | Errors (all keys) | [`54_launcher_game_error_compendium.md`](54_launcher_game_error_compendium.md) |

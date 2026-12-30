@@ -66,7 +66,7 @@ Full string list: [`54`](54_launcher_game_error_compendium.md) §1.
 | Nested virt / unauthorized hypervisor | Driver + rules `[inf]` |
 | TSC / APIC anomalies | [`20`](20_hypervisor_reference.md) |
 
-Research hypervisor cheats: [`10`](10_cheat_architectures.md) HV sections · matrix [`14`](14_kernel_refs_matrix.md).
+HV tutorial (ring -1): [`69`](69_ring_minus1_hypervisor_tutorial.md) · implementation [`20`](20_hypervisor_reference.md) · cheat tier: [`10`](10_cheat_architectures.md) Part 5 · matrix [`14`](14_kernel_refs_matrix.md).
 
 ---
 

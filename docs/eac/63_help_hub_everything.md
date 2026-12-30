@@ -27,6 +27,7 @@
 | **All file/registry traces** | [`29`](29_fortnite_epic_eac_trace_catalog.md) | [`09`](09_cleaner_ban_traces.md) | audit §25 in 29 |
 | **ErrRpt** registry | [`48`](48_errrpt_registry_reference.md) | [`60`](60_driver_load_traces_and_forensics.md) | registry script in 48 |
 | **pbrules** CDN | [`47`](47_pbrules_binary_layout.md) | [`38`](38_fmix_dispatch_and_pbrules.md) | diff `prod-fn` |
+| **Learn hypervisor (ring -1)** | [`69`](69_ring_minus1_hypervisor_tutorial.md) | [`20`](20_hypervisor_reference.md) · [`10`](10_cheat_architectures.md) Part 5 | `Get-HvPostureBaseline.ps1` |
 | **VM / debug / launcher block** | [`51`](51_anti_debug_and_environment_catalog.md) | [`54`](54_launcher_game_error_compendium.md) | — |
 | **Server-side** (inference) | [`56`](56_server_side_detection_inference.md) | [`53`](53_telemetry_event_dictionary.md) | — |
 | **Game ↔ EOS SDK** | [`43`](43_eos_anticheat_client_bridge.md) | — | — |
@@ -75,12 +76,88 @@
 | [`tools/Count-FmixSites.ps1`](../../tools/Count-FmixSites.ps1) | fmix site count on vaulted `.sys` |
 | [`tools/Export-UnicodeStrings.ps1`](../../tools/Export-UnicodeStrings.ps1) | String harvest for IDA xrefs |
 | [`tools/Audit-DriverLoadTraces.ps1`](../../tools/Audit-DriverLoadTraces.ps1) | Driver load DFIR snapshot |
+| [`tools/Get-HvPostureBaseline.ps1`](../../tools/Get-HvPostureBaseline.ps1) | Hyper-V / VBS lab baseline |
 
 Details: [`tools/README.md`](../../tools/README.md).
 
 ---
 
-## 4. What this repo does **not** do
+## 4. Symptom → doc (fast triage)
+
+Use when you have an **observation** but not a goal label.
+
+| What you see | Likely layer | Read |
+|--------------|--------------|------|
+| Blocked before game window / `Launcher.exe` dialog | Launcher preflight | [`40`](40_launcher_preflight_reversal.md) → [`54`](54_launcher_game_error_compendium.md) |
+| Immediate kick seconds after lobby | Session auth / agent handshake | [`41`](41_reversal_research_backlog.md) R01 · [`35`](35_service_agent_ipc_and_telemetry.md) |
+| Delayed ban hours later | Server scoring + telemetry batch | [`56`](56_server_side_detection_inference.md) · [`53`](53_telemetry_event_dictionary.md) |
+| `EasyAntiCheat_EOS.sys` in Procmon then gone | Transient driver session | [`59`](59_driver_session_lifecycle.md) · [`60`](60_driver_load_traces_and_forensics.md) |
+| New `ErrRpt_*` keys after one match | Kernel or agent report path | [`48`](48_errrpt_registry_reference.md) · [`42`](42_ioctl_to_agent_correlation.md) |
+| Overlay visible but game “feels” watched | Usermode hooks / present chain | [`26`](26_eac_overlay_detection_surfaces.md) · [`55`](55_system32_usermode_hooks.md) |
+| Aim snaps but no obvious inject | Input / memory integrity | [`27`](27_aim_input_integrity_and_detection.md) · [`28`](28_memory_aim_detection.md) |
+| Debugger attach fails on service | Anti-analysis | [`51`](51_anti_debug_and_environment_catalog.md) |
+| IOCTL in Procmon, no idea which handler | VMProtect recovery | [`45`](45_vmprotect_ioctl_recovery_notes.md) · [`06`](06_ioctl_handlers_full_walk.md) |
+| “Invalid client” / EOS anti-cheat API errors | Game bridge | [`43`](43_eos_anticheat_client_bridge.md) |
+| Wiped logs but account still banned | Enforcement model | [`36`](36_reports_bans_and_enforcement.md) — not [`09`](09_cleaner_ban_traces.md) alone |
+| Third-party driver on same machine | Stack cross-talk | [`62`](62_driver_loading_for_external_internal_stacks.md) · [`61`](61_driver_loading_techniques.md) |
+
+Still stuck → [`64`](64_faq_and_reversal_pitfalls.md) §pitfalls · print a tree from [`65`](65_decision_trees.md).
+
+---
+
+## 5. Doc number bands (where to skim)
+
+Mnemonic from [`67_document_dependency_map.md`](67_document_dependency_map.md):
+
+| Range | Theme | Anchor |
+|-------|--------|--------|
+| **00–09** | Core driver load, IOCTL surface, bans/HWID/traces primer | [`00`](00_START_HERE.md) · [`01`](01_driver_load_and_init.md) |
+| **10–19** | Tooling, workflow, cheat-context indices | [`17`](17_re_tooling_and_workflow.md) |
+| **20–29** | External matrix, aim, traces mega-catalog | [`29`](29_fortnite_epic_eac_trace_catalog.md) |
+| **30–39** | Feature detection, ioctl/service/agent reversal | [`34`](34_eac_reversal_master_playbook.md) |
+| **40–49** | Launcher, backlog, layouts, internal aim catalog | [`41`](41_reversal_research_backlog.md) |
+| **50–59** | Glossary, anti-debug, HWID/telemetry, driver lifecycle | [`50`](50_master_glossary_and_taxonomy.md) |
+| **60–69** | Load forensics, ex/in stacks, help/meta, **HV tutorial** | **you are here (`63`)** · HV: **`69`** |
+
+---
+
+## 6. Ask for help (humans or AI) without noise
+
+Copy into Discord / issue / chat with an assistant:
+
+```text
+Goal: [reversal | detection test | DFIR | ban analysis]
+Persona: [A/B/C/D from §2]
+Pin: notes/pins/<date>/manifest.txt attached? [y/n]
+Stack: stack_id from doc 62: [X1|X2|I1|I2|H1|n/a]
+Observation: [one paragraph, no live offsets]
+Evidence tags: [byte|observed|inf] per claim
+Docs already read: [e.g. 13, 60, 62]
+TestId (if ladder): from notes/README row ___
+Blocker: [specific question]
+```
+
+**Good question:** “After pin SHA256 X, IOCTL 0x22E047 fires before agent Start; which consumer in `06` is still hypothesis?”  
+**Weak question:** “How do I UD external?” — out of scope §8; use detection docs [`33`](33_external_cheat_research_guide.md).
+
+When using **Cursor / Copilot** on this repo: point at [`58`](58_expanded_corpus_index.md) + one feature doc; demand citations to **file paths** and refuse answers that mix unpinned RVAs.
+
+---
+
+## 7. Combine docs (common stacks)
+
+| Workflow | Read in order |
+|----------|----------------|
+| **Full reversal sprint** | `00` → `34` → `01` → `06` → `37` → `35` → `39` → `41` |
+| **One cheat feature deep-dive** | `31` row → `30` → feature doc (`21`/`28`/`26`) → `62` for stack |
+| **Post-match forensics** | `29` §25 → `60` → `48` → `09` (understand limits) |
+| **Driver load + cheat driver** | `59` → `61` → `62` → `60` + script audit |
+| **Telemetry-only** | `53` → `35` → `56` (label outputs `[inf]` until wired) |
+| **New contributor onboarding** | `63` → `66` → `68` → `17` → pick persona §2 |
+
+---
+
+## 8. What this repo does **not** do
 
 | Request | Response |
 |---------|----------|
@@ -91,7 +168,7 @@ Details: [`tools/README.md`](../../tools/README.md).
 
 ---
 
-## 5. Suggested first week (mixed goals)
+## 9. Suggested first week (mixed goals)
 
 | Day | Focus | Output in `notes/` |
 |-----|-------|---------------------|
@@ -105,7 +182,7 @@ Details: [`tools/README.md`](../../tools/README.md).
 
 ---
 
-## 6. Keep corpus honest
+## 10. Keep corpus honest
 
 - Tag claims when you add findings: `[byte]` `[observed]` `[inf]` [`68_evidence_and_notes_standards.md`](68_evidence_and_notes_standards.md)  
 - Link new facts to **one** canonical doc; update `58` roster if you add `67+`  
@@ -113,7 +190,19 @@ Details: [`tools/README.md`](../../tools/README.md).
 
 ---
 
-## 7. Cross-links
+## 11. Maintenance checklist (corpus editors)
+
+| When | Action |
+|------|--------|
+| New `docs/eac/NN_*.md` | Add row to [`58`](58_expanded_corpus_index.md) §2, [`README.md`](README.md) table, optional edge in **§1** here |
+| New IOCTL / flag name proven on pin | Update **one** canonical doc; tag `[byte]`; mention TestId |
+| Hypothesis disproven | Strike-through in source doc; do not delete history — note in [`64`](64_faq_and_reversal_pitfalls.md) if common trap |
+| Tool added under `tools/` | [`tools/README.md`](../../tools/README.md) + §3 table above |
+| README still says old doc range | Bump to current max (now **69**) |
+
+---
+
+## 12. Cross-links
 
 | Doc | Role |
 |-----|------|

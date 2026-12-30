@@ -57,6 +57,19 @@ flowchart TB
 
 ---
 
+## 3b. Hypervisor cluster
+
+```mermaid
+flowchart LR
+  D69[69 tutorial M0-M10] --> D20[20 VMCS EPT ref]
+  D69 --> D51[51 anti-debug HV]
+  D20 --> D10[10 Part 5 economics]
+  D51 --> D54[54 error_virtual]
+  D31[31 E4 HV row] --> D69
+```
+
+---
+
 ## 4. Traces & bans cluster
 
 ```mermaid
@@ -89,18 +102,19 @@ flowchart LR
 |-------|--------|
 | 00–09 | Entry, kernel base, bans, traces, cleaner |
 | 10–19 | Cheat tiers, aim ref, kernel ref, mapper |
-| 20–29 | Hypervisor, external matrix, overlay, **29** traces |
+| 20–29 | Hypervisor **20+69**, external matrix, overlay, **29** traces |
 | 30–39 | Indices, guides, matrix, **34** playbook, workers |
 | 40–49 | Launcher, IPC, VMP, errors, aim catalog |
 | 50–59 | Glossary, catalogs, telemetry, errors, lifecycle |
 | 60–62 | Driver load traces / techniques / stacks |
 | 63–68 | **Help**, FAQ, trees, lab, map, evidence |
+| 69 | Ring -1 hypervisor tutorial |
 
 ---
 
 ## 7. Maintenance
 
-When adding **68+**:
+When adding **70+**:
 
 1. Link from [`58`](58_expanded_corpus_index.md) §2.  
 2. Add row to [`63`](63_help_hub_everything.md) §1 if user-facing.  

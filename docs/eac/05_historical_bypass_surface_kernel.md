@@ -91,7 +91,7 @@ partial), and the EAC counter for each.
   shadows memory reads. Cheat reads via its own HV, EAC reads "clean"
   memory.
 - **Status:** Open on well-crafted custom HVs; not trivial to build.
-- **EAC counter:** `./16_hypervisor_detection.md`
+- **EAC counter:** [`20_hypervisor_reference.md`](20_hypervisor_reference.md) · [`69_ring_minus1_hypervisor_tutorial.md`](69_ring_minus1_hypervisor_tutorial.md) · [`51`](51_anti_debug_and_environment_catalog.md) §4
   + timing checks in
   `./18_timing_and_tsc_checks.md`.
 

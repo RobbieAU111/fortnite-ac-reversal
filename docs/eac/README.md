@@ -62,7 +62,8 @@
 | [14_kernel_refs_matrix.md](14_kernel_refs_matrix.md) | Research ↔ driver compliance matrix |
 | [18_kernel_driver_reference.md](18_kernel_driver_reference.md) | Windows driver architecture primer |
 | [19_manual_mapper_reference.md](19_manual_mapper_reference.md) | Manual map + detection artifacts |
-| [20_hypervisor_reference.md](20_hypervisor_reference.md) | HV / EPT detection |
+| [20_hypervisor_reference.md](20_hypervisor_reference.md) | HV / EPT implementation reference |
+| [69_ring_minus1_hypervisor_tutorial.md](69_ring_minus1_hypervisor_tutorial.md) | Ring -1 tutorial + EAC observables |
 
 ## Enforcement, HWID, traces
 
