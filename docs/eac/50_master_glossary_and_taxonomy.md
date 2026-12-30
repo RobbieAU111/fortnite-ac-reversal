@@ -174,9 +174,12 @@ Compendium: [`54_launcher_game_error_compendium.md`](54_launcher_game_error_comp
 
 ---
 
-## N. Driver load traces
+## N. Driver loading
 
-See [`60_driver_load_traces_and_forensics.md`](60_driver_load_traces_and_forensics.md) — `ErrRpt_LastInit*`, Code Integrity EVTX, `System32\drivers\EasyAntiCheat_EOS.sys`, transient vs SCM.
+| Doc | Content |
+|-----|---------|
+| [`61_driver_loading_techniques.md`](61_driver_loading_techniques.md) | L1/L2/A1–A5 technique taxonomy |
+| [`60_driver_load_traces_and_forensics.md`](60_driver_load_traces_and_forensics.md) | Traces, EVTX, ErrRpt, audit script |
 
 ---
 

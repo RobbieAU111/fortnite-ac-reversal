@@ -65,6 +65,7 @@ Follow [`34`](34_eac_reversal_master_playbook.md) + [`41`](41_reversal_research_
 | 58 | this index | Read everything |
 | 59 | driver_session_lifecycle | Transient .sys load/unload |
 | 60 | driver_load_traces_and_forensics | Registry, EVTX, ErrRpt, DFIR |
+| 61 | driver_loading_techniques | L1/L2 EAC load vs BYOVD/manual map |
 
 ---
 

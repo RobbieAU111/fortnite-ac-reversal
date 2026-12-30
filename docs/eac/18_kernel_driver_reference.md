@@ -158,7 +158,7 @@ static NTSTATUS ReadRemote(PEPROCESS target, PVOID addr, PVOID out, SIZE_T size)
 
 - Kernel drivers must be Authenticode-signed under the Windows driver signing policy; test signing and debug boot lower this bar but are detectable.
 - DSE (`g_CiOptions`) and HVCI/VBS gate which images can load into the kernel.
-- Load paths: service (`NtLoadDriver` with a `Services\…\ImagePath`), or manual mapping (bypasses the loader — leaves different artifacts in module lists, pool, and VAD).
+- Load paths: service (`NtLoadDriver` with a `Services\…\ImagePath`), or manual mapping (bypasses the loader — leaves different artifacts in module lists, pool, and VAD). Full taxonomy: [`61_driver_loading_techniques.md`](61_driver_loading_techniques.md).
 - `DriverObject->DriverUnload` and a clean unload path matter for on-disk/SM service loads; manual-mapped images have no unload registration.
 
 ## 6. Hardening and failure modes

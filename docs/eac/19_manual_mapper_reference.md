@@ -119,3 +119,5 @@ Manual mapping avoids *loader registration* but not *kernel accounting*:
 ## 7. Research note
 
 The HOW of each technique is standard, documented Windows internals. The relevant research question for the corpus is the *detection surface* each step creates, which is what the EAC callback, module-list, VAD, and pool-data paths observe.
+
+**EAC legitimate load vs A1/A2 cheat paths:** [`61_driver_loading_techniques.md`](61_driver_loading_techniques.md).

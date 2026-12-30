@@ -3,6 +3,8 @@ title: Historical / Public Bypass Surface (Kernel)
 layer: kernel
 last_updated: 2026-12-05
 ---
+
+> **Technique taxonomy (legit EAC L2 vs manual map / BYOVD):** [`61_driver_loading_techniques.md`](61_driver_loading_techniques.md)
 # Historical / Public Bypass Surface (Kernel)
 
 ## Overview

@@ -2,7 +2,7 @@
 
 **Scope:** Everything left on disk, in registry, and in logs when **`EasyAntiCheat_EOS.sys`** is staged, loaded, runs, and unloads on Fortnite EAC-EOS (transient kernel model).
 
-**Load mechanics:** [`01_driver_load_and_init.md`](01_driver_load_and_init.md) · **Timeline:** [`59_driver_session_lifecycle.md`](59_driver_session_lifecycle.md) · **ErrRpt:** [`48_errrpt_registry_reference.md`](48_errrpt_registry_reference.md) · **Cleaner list:** [`09_cleaner_ban_traces.md`](09_cleaner_ban_traces.md)
+**Load mechanics:** [`61_driver_loading_techniques.md`](61_driver_loading_techniques.md) (L1/L2/A1–A5) · [`01_driver_load_and_init.md`](01_driver_load_and_init.md) · **Timeline:** [`59_driver_session_lifecycle.md`](59_driver_session_lifecycle.md) · **ErrRpt:** [`48_errrpt_registry_reference.md`](48_errrpt_registry_reference.md) · **Cleaner:** [`09_cleaner_ban_traces.md`](09_cleaner_ban_traces.md)
 
 Evidence: persistent SCM/reg claims **`[observed]`** cycle 3 in [`09`](09_cleaner_ban_traces.md); section map magic **`[byte]`** in [`01`](01_driver_load_and_init.md).
 

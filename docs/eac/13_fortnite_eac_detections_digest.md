@@ -374,6 +374,7 @@ Short list:
 | Telemetry | [`53_telemetry_event_dictionary.md`](53_telemetry_event_dictionary.md) |
 | HWID layers | [`52_hwid_collection_layer_map.md`](52_hwid_collection_layer_map.md) |
 | Anti-debug | [`51_anti_debug_and_environment_catalog.md`](51_anti_debug_and_environment_catalog.md) |
+| Driver load techniques | [`61_driver_loading_techniques.md`](61_driver_loading_techniques.md) |
 | Driver load traces | [`60_driver_load_traces_and_forensics.md`](60_driver_load_traces_and_forensics.md) |
 | Traces | [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md) · [`09_cleaner_ban_traces.md`](09_cleaner_ban_traces.md) |
 | Bans | [`07_ban_taxonomy.md`](07_ban_taxonomy.md) · [`36_reports_bans_and_enforcement.md`](36_reports_bans_and_enforcement.md) |
