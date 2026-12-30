@@ -6,6 +6,8 @@ Evidence mix: `[byte]` pinned corpus · `[inf]` from digest + public research ·
 
 ---
 
+**HV context:** cheat **ring 0 HV drivers** vs **ring -1** root — [`70_ring0_hypervisor_bridge.md`](70_ring0_hypervisor_bridge.md). EAC `.sys` runs at ring 0 and registers the callbacks below.
+
 ## 1. Why ring 0 matters for reversal
 
 User-mode agent workers see **snapshots** the driver already filtered. Many **hard kicks** and **driver-list** IOCTL paths originate here. Cheat tiers that avoid the game process (DMA, BYOVD) still intersect **image-load**, **pool**, and **PCIe** probes in this layer.

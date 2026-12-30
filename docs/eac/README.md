@@ -64,6 +64,7 @@
 | [19_manual_mapper_reference.md](19_manual_mapper_reference.md) | Manual map + detection artifacts |
 | [20_hypervisor_reference.md](20_hypervisor_reference.md) | HV / EPT implementation reference |
 | [69_ring_minus1_hypervisor_tutorial.md](69_ring_minus1_hypervisor_tutorial.md) | Ring -1 tutorial + EAC observables |
+| [70_ring0_hypervisor_bridge.md](70_ring0_hypervisor_bridge.md) | Ring 0 HV drivers, VMXON, EAC `.sys` |
 
 ## Enforcement, HWID, traces
 

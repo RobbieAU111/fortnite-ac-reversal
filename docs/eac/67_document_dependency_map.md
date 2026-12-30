@@ -61,7 +61,10 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-  D69[69 tutorial M0-M10] --> D20[20 VMCS EPT ref]
+  D69[69 tutorial M0-M12] --> D20[20 VMCS EPT ref]
+  D69 --> D70[70 ring0 HV bridge]
+  D70 --> D37[37 EAC ring0 callbacks]
+  D70 --> D61[61 cheat driver load]
   D69 --> D51[51 anti-debug HV]
   D20 --> D10[10 Part 5 economics]
   D51 --> D54[54 error_virtual]
@@ -109,6 +112,7 @@ flowchart LR
 | 60–62 | Driver load traces / techniques / stacks |
 | 63–68 | **Help**, FAQ, trees, lab, map, evidence |
 | 69 | Ring -1 hypervisor tutorial |
+| 70 | Ring 0 HV bridge |
 
 ---
 

@@ -45,6 +45,8 @@ hypervisorlaunchtype_bcd:
 Hyper-V optional feature state:
 VBS status (from script):
 Change vs prior baseline (what toggled):
+third_party_hv_driver_seen: (Y/N — see doc 70; name SHA256 if lab sample only)
+microsoft_hv_stack: (Y/N — hvloader, winhv, etc.)
 Tag: [observed] only unless tied to pinned EAC RE [byte]
 ```
 

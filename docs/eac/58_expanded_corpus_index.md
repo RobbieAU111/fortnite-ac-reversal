@@ -74,7 +74,8 @@ Follow [`34`](34_eac_reversal_master_playbook.md) + [`41`](41_reversal_research_
 | 66 | lab_vm_checklist | Disposable VM setup |
 | 67 | document_dependency_map | Mermaid prereqs |
 | 68 | evidence_and_notes_standards | Tags + TestId + git rules |
-| 69 | ring_minus1_hypervisor_tutorial | **HV tutorial** M0–M10, ring terminology |
+| 69 | ring_minus1_hypervisor_tutorial | **HV tutorial** M0–M12, CPUID/MSR |
+| 70 | ring0_hypervisor_bridge | **Ring 0 HV** `.sys` vs ring -1, EAC vs cheat |
 
 ---
 
@@ -110,7 +111,7 @@ No amount of markdown replaces **SHA256-pinned** IDA/WinDbg rows.
 
 ## 6. Maintenance
 
-When adding doc **69+**:
+When adding doc **71+**:
 
 1. Add row to this file §2 and [`63`](63_help_hub_everything.md) §1 if user-facing.  
 2. Link from [`README.md`](README.md) + [`50`](50_master_glossary_and_taxonomy.md) if new term.  

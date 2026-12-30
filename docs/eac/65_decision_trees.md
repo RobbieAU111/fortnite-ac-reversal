@@ -104,6 +104,7 @@ EAC L2 always loads for FN — separate from cheat driver (61 §2)
 ```text
 Goal?
 ├─ Learn VMX/SVM + EPT concepts → 69 §3–§9 → 20 code shapes
+├─ “Ring 0 hypervisor” / HV .sys vs root → 70 → 37 + 61
 ├─ Map EAC launcher block (VMware) → 54 error_virtual → 51 §4 → 66 lab VM
 ├─ Map in-game virtual flag → 57 0x18 → 13 digest HV row
 ├─ Reverse driver CPUID/vmcall path → 69 §14 → 06 + 37 on pinned .sys

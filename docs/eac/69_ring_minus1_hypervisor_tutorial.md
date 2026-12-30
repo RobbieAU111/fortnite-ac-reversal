@@ -2,7 +2,7 @@
 
 Pedagogical path for **x86 virtualization** in the Fortnite EAC-EOS context: privilege rings, how Windows already uses a hypervisor, what **`error_virtual`** / flag **`0x18`** measure, and how to study HV without confusing **lab VMs** with **cheat hypervisors**. Implementation snippets: [`20_hypervisor_reference.md`](20_hypervisor_reference.md). Cheat-tier economics (EPT page-split, ML): [`10_cheat_architectures.md`](10_cheat_architectures.md) Part 5.
 
-**Hub:** [`63_help_hub_everything.md`](63_help_hub_everything.md) · **Environment:** [`51`](51_anti_debug_and_environment_catalog.md) · **Matrix:** [`31`](31_cheat_feature_detection_matrix.md) **E4** / **VM/HV lab** · **Launcher keys:** [`54`](54_launcher_game_error_compendium.md) · **Digest HV row:** [`13`](13_fortnite_eac_detections_digest.md) §2.1
+**Hub:** [`63_help_hub_everything.md`](63_help_hub_everything.md) · **Ring 0 HV bridge:** [`70_ring0_hypervisor_bridge.md`](70_ring0_hypervisor_bridge.md) · **Environment:** [`51`](51_anti_debug_and_environment_catalog.md) · **Matrix:** [`31`](31_cheat_feature_detection_matrix.md) **E4** / **VM/HV lab** · **Launcher keys:** [`54`](54_launcher_game_error_compendium.md) · **Digest HV row:** [`13`](13_fortnite_eac_detections_digest.md) §2.1
 
 ---
 
@@ -27,6 +27,8 @@ On modern Windows x64 the **numeric rings 1–2 are not used** for normal kernel
 | **Type-2** | VMware/VBox on Windows host | `error_virtual`, MAC OUIs, obvious CPUID brands |
 
 This corpus covers **architecture, observables, and reversal** — not recipes to run stealth HV on live Fortnite.
+
+**“Ring 0 hypervisor”** is almost always the **`.sys` loader + exit handler image** in kernel virtual address space — hardware **root** is still **ring -1**. Full bridge (EAC `.sys` vs cheat HV driver vs Hyper-V ring-0 helpers): **[`70`](70_ring0_hypervisor_bridge.md)**.
 
 ---
 
@@ -479,6 +481,7 @@ VMCS · VMCB · EPTP · GPA/HPA · VM-exit qualification · VPID · INVEPT · ne
 | [`65_decision_trees.md`](65_decision_trees.md) §9 | HV branch |
 | [`tools/Get-HvPostureBaseline.ps1`](../../tools/Get-HvPostureBaseline.ps1) | Baseline |
 | [`tools/Export-UnicodeStrings.ps1`](../../tools/Export-UnicodeStrings.ps1) | String harvest |
+| [`70_ring0_hypervisor_bridge.md`](70_ring0_hypervisor_bridge.md) | Ring 0 `.sys` vs ring -1 root |
 
 ---
 

@@ -2,7 +2,7 @@
 
 Implementation-oriented reference for hypervisors (Intel VT-x / AMD-V): virtualization concepts, the VMX/SVM lifecycle, EPT, and detection signals. `[ext]`/`[inf]` — general virtualization knowledge.
 
-**Tutorial track (rings, modules, EAC mapping):** [`69_ring_minus1_hypervisor_tutorial.md`](69_ring_minus1_hypervisor_tutorial.md) · **Lab snapshot:** [`Get-HvPostureBaseline.ps1`](../../tools/Get-HvPostureBaseline.ps1)
+**Tutorial track (rings, modules, EAC mapping):** [`69_ring_minus1_hypervisor_tutorial.md`](69_ring_minus1_hypervisor_tutorial.md) · **Ring 0 HV bridge:** [`70_ring0_hypervisor_bridge.md`](70_ring0_hypervisor_bridge.md) · **Lab snapshot:** [`Get-HvPostureBaseline.ps1`](../../tools/Get-HvPostureBaseline.ps1)
 
 ## 1. Hardware virtualization basics
 

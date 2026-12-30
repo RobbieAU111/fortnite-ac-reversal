@@ -27,7 +27,8 @@
 | **All file/registry traces** | [`29`](29_fortnite_epic_eac_trace_catalog.md) | [`09`](09_cleaner_ban_traces.md) | audit §25 in 29 |
 | **ErrRpt** registry | [`48`](48_errrpt_registry_reference.md) | [`60`](60_driver_load_traces_and_forensics.md) | registry script in 48 |
 | **pbrules** CDN | [`47`](47_pbrules_binary_layout.md) | [`38`](38_fmix_dispatch_and_pbrules.md) | diff `prod-fn` |
-| **Learn hypervisor (ring -1)** | [`69`](69_ring_minus1_hypervisor_tutorial.md) | [`20`](20_hypervisor_reference.md) · [`10`](10_cheat_architectures.md) Part 5 | `Get-HvPostureBaseline.ps1` |
+| **Learn hypervisor (ring -1)** | [`69`](69_ring_minus1_hypervisor_tutorial.md) | [`70`](70_ring0_hypervisor_bridge.md) · [`20`](20_hypervisor_reference.md) · [`10`](10_cheat_architectures.md) Part 5 | `Get-HvPostureBaseline.ps1` |
+| **Ring 0 HV driver vs root** | [`70`](70_ring0_hypervisor_bridge.md) | [`37`](37_ring0_callbacks_minifilter.md) · [`61`](61_driver_loading_techniques.md) | `driverquery` / audit script |
 | **VM / debug / launcher block** | [`51`](51_anti_debug_and_environment_catalog.md) | [`54`](54_launcher_game_error_compendium.md) | — |
 | **Server-side** (inference) | [`56`](56_server_side_detection_inference.md) | [`53`](53_telemetry_event_dictionary.md) | — |
 | **Game ↔ EOS SDK** | [`43`](43_eos_anticheat_client_bridge.md) | — | — |
@@ -117,7 +118,7 @@ Mnemonic from [`67_document_dependency_map.md`](67_document_dependency_map.md):
 | **30–39** | Feature detection, ioctl/service/agent reversal | [`34`](34_eac_reversal_master_playbook.md) |
 | **40–49** | Launcher, backlog, layouts, internal aim catalog | [`41`](41_reversal_research_backlog.md) |
 | **50–59** | Glossary, anti-debug, HWID/telemetry, driver lifecycle | [`50`](50_master_glossary_and_taxonomy.md) |
-| **60–69** | Load forensics, ex/in stacks, help/meta, **HV tutorial** | **you are here (`63`)** · HV: **`69`** |
+| **60–70** | Load forensics, help/meta, **HV `69`/`70`** | **you are here (`63`)** · ring -1: **`69`** · ring 0 HV: **`70`** |
 
 ---
 
@@ -198,7 +199,7 @@ When using **Cursor / Copilot** on this repo: point at [`58`](58_expanded_corpus
 | New IOCTL / flag name proven on pin | Update **one** canonical doc; tag `[byte]`; mention TestId |
 | Hypothesis disproven | Strike-through in source doc; do not delete history — note in [`64`](64_faq_and_reversal_pitfalls.md) if common trap |
 | Tool added under `tools/` | [`tools/README.md`](../../tools/README.md) + §3 table above |
-| README still says old doc range | Bump to current max (now **69**) |
+| README still says old doc range | Bump to current max (now **70**) |
 
 ---
 

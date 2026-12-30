@@ -122,6 +122,10 @@ Last **kernel VA** of mapped EAC driver — not HWID [`48`](48_errrpt_registry_r
 
 Only **surfaces and methodology** — pick the feature in [`31`](31_cheat_feature_detection_matrix.md), your stack in [`62`](62_driver_loading_for_external_internal_stacks.md), then run your own pinned tests. No vendor verdicts without evidence tags.
 
+### “Ring 0 hypervisor” — ring 0 or ring -1?
+
+The **driver `.sys`** is **ring 0**; **VMX root** on exits is **ring -1**. [`70_ring0_hypervisor_bridge.md`](70_ring0_hypervisor_bridge.md). EAC **`EasyAntiCheat_EOS.sys`** is ring 0 and **probes** other HV — it is not the platform hypervisor.
+
 ### “Ring 1 hypervisor” — which doc?
 
 **Ring -1** (VMX root), not legacy ring 1. Start [`69_ring_minus1_hypervisor_tutorial.md`](69_ring_minus1_hypervisor_tutorial.md) (modules M0–M12, CPUID/MSR tables, EAC layer map, lab L01–L12); code snippets in [`20`](20_hypervisor_reference.md).
