@@ -1,6 +1,6 @@
 # EAC-EOS research bundle — file index
 
-**Navigation:** [`00_START_HERE.md`](00_START_HERE.md) · [`58_expanded_corpus_index.md`](58_expanded_corpus_index.md) **(read all)** · [`50_master_glossary_and_taxonomy.md`](50_master_glossary_and_taxonomy.md) · [`36_reports_bans_and_enforcement.md`](36_reports_bans_and_enforcement.md) · [`34_eac_reversal_master_playbook.md`](34_eac_reversal_master_playbook.md)
+**Navigation:** [`63_help_hub_everything.md`](63_help_hub_everything.md) **(help with anything)** · [`00_START_HERE.md`](00_START_HERE.md) · [`58_expanded_corpus_index.md`](58_expanded_corpus_index.md) · [`50_master_glossary_and_taxonomy.md`](50_master_glossary_and_taxonomy.md)
 
 **Cheat guides:** [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) · [`33_external_cheat_research_guide.md`](33_external_cheat_research_guide.md)
 
@@ -38,6 +38,12 @@
 | [60_driver_load_traces_and_forensics.md](60_driver_load_traces_and_forensics.md) | Driver load/unload artifacts & audit |
 | [61_driver_loading_techniques.md](61_driver_loading_techniques.md) | Loading techniques L1–L3, A1–A5 + EAC detection |
 | [62_driver_loading_for_external_internal_stacks.md](62_driver_loading_for_external_internal_stacks.md) | Driver load × external/internal/hybrid stacks |
+| [63_help_hub_everything.md](63_help_hub_everything.md) | Master routing + personas + tools |
+| [64_faq_and_reversal_pitfalls.md](64_faq_and_reversal_pitfalls.md) | FAQ & common mistakes |
+| [65_decision_trees.md](65_decision_trees.md) | Branching navigation |
+| [66_lab_vm_checklist.md](66_lab_vm_checklist.md) | VM / Procmon / ladder |
+| [67_document_dependency_map.md](67_document_dependency_map.md) | Doc dependency graphs |
+| [68_evidence_and_notes_standards.md](68_evidence_and_notes_standards.md) | Evidence tags & notes |
 | [13_fortnite_eac_detections_digest.md](13_fortnite_eac_detections_digest.md) | End-to-end mental model, workers, flags, enforcement |
 | [16_eac_architecture_notes.md](16_eac_architecture_notes.md) | Public-knowledge EAC-EOS architecture |
 | [17_re_tooling_and_workflow.md](17_re_tooling_and_workflow.md) | RE tooling belt + workflow (→ playbook 34) |

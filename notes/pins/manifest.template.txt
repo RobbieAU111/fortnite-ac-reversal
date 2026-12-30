@@ -1,0 +1,19 @@
+# Copy to notes/pins/<YYYY-MM-DD>/manifest.txt — see docs/eac/68_evidence_and_notes_standards.md
+
+date:
+windows_build:
+
+fortnite_shipping_sha256:
+gameassembly_sha256:
+
+easyanticheat_sys_sha256:
+easyanticheat_exe_sha256:
+easyanticheat_dll_sha256:
+launcher_eac_eos_sha256:
+
+prod_fn_deployment_id:
+pbrules_sha256:
+
+# Optional lab context
+stack_id:                    # X1|X2|I1|I2|H1 from doc 62
+cheat_driver_technique:      # none|L1|A1|A2 from doc 61

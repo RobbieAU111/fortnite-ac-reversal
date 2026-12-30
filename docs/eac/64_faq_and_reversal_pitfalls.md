@@ -1,0 +1,134 @@
+# FAQ & reversal pitfalls
+
+Quick answers and **common mistakes** when using the Fortnite EAC-EOS corpus. Hub: [`63_help_hub_everything.md`](63_help_hub_everything.md).
+
+---
+
+## 1. General
+
+### Is there a local “banned” file?
+
+**No.** Ban state is server-side; locally you have telemetry caches, `ErrRpt_*`, and DFIR history [`36`](36_reports_bans_and_enforcement.md) §8 · [`13`](13_fortnite_eac_detections_digest.md) §7.5.
+
+### Does cleaning logs unban?
+
+**No** for account/HWID backend; may only affect local DFIR story [`09`](09_cleaner_ban_traces.md).
+
+### Launcher error vs in-game ban?
+
+Launcher **`launcher_error.*`** blocks start — not the same as deferred account ban [`54`](54_launcher_game_error_compendium.md) · [`36`](36_reports_bans_and_enforcement.md) §9.
+
+### Is internal safer than external?
+
+**Different** detection lanes — not strictly “safer” [`62`](62_driver_loading_for_external_internal_stacks.md) · [`28`](28_memory_aim_detection.md).
+
+---
+
+## 2. Pinning & RVAs
+
+### RVAs in `06` do not match my IDA
+
+**Expected** if SHA256 differs. Re-pin; use [`45`](45_vmprotect_ioctl_recovery_notes.md) dynamic log; never mix builds [`22`](22_source_cross_reference.md).
+
+### I have no Fortnite installed
+
+Use someone else’s vaulted PEs **only** with license/permission; static RE still works. Traces doc [`29`](29_fortnite_epic_eac_trace_catalog.md) needs a host with installs for live audit.
+
+### fmix count not ~1176
+
+Re-document on your `.sys`; driver rebuild changed layout [`38`](38_fmix_dispatch_and_pbrules.md) · `Count-FmixSites.ps1`.
+
+---
+
+## 3. Driver loading
+
+### Persistent `Services\EasyAntiCheat_EOSSys`?
+
+**Should be absent at rest** on current EOS Fortnite [`09`](09_cleaner_ban_traces.md). Hunt **`ErrRpt_LastInit*`** instead [`60`](60_driver_load_traces_and_forensics.md).
+
+### Two drivers = spoofer + cheat?
+
+**High risk** — double enumeration [`62`](62_driver_loading_for_external_internal_stacks.md) **H1**.
+
+### EAC driver vs cheat driver?
+
+Epic **L2** always loads in session; cheat driver is **optional** **A1** etc. [`61`](61_driver_loading_techniques.md).
+
+---
+
+## 4. IOCTL & VMProtect
+
+### Cannot find IOCTL constants in `.text`
+
+**By design** — VM bytecode [`06`](06_ioctl_handlers_full_walk.md) · [`45`](45_vmprotect_ioctl_recovery_notes.md).
+
+### Game process IOCTL to EAC device?
+
+**Should not happen** — service only [`03`](03_ioctl_surface.md) · [`42`](42_ioctl_to_agent_correlation.md).
+
+---
+
+## 5. Workers & flags
+
+### Which worker fires first?
+
+Depends on feature — scan ~2s, input continuous [`39`](39_agent_workers_reversal.md). Log with instrumented lab, not guesses.
+
+### Full list of `REPORT_FLAG` subcodes?
+
+**Not in repo** until pinned lab closes **R03** [`41`](41_reversal_research_backlog.md) · workbook [`57`](57_flag_family_workbook.md).
+
+---
+
+## 6. Aim / overlay
+
+### Memory aim avoids `0x1A`?
+
+**No** — desync path often **worse** [`28`](28_memory_aim_detection.md) §5 · [`27`](27_aim_input_integrity_and_detection.md).
+
+### HWND overlay without cheat driver?
+
+Possible **X1** — still `0x13` [`26`](26_eac_overlay_detection_surfaces.md).
+
+### `pbrules` `0x80` for internals?
+
+**HID / mouse drivers** — external class [`49`](49_internal_aim_methods_catalog.md) §1.
+
+---
+
+## 7. HWID / TPM
+
+### TPM clear = unban?
+
+**Unlikely alone**; may destroy BitLocker [`08`](08_hwid_fingerprinting.md) · [`09`](09_cleaner_ban_traces.md).
+
+### What does `ErrRpt_LastInitInfo1` mean?
+
+Last **kernel VA** of mapped EAC driver — not HWID [`48`](48_errrpt_registry_reference.md).
+
+---
+
+## 8. Pitfalls (do not)
+
+| Pitfall | Why |
+|---------|-----|
+| Mix S1 kernel base with S3 user bases | Wrong conclusions [`22`](22_source_cross_reference.md) |
+| Public main-account Fortnite testing | Deferred bans, HWID |
+| WinDbg attached during match | `0x17` / `error_debugger` [`51`](51_anti_debug_and_environment_catalog.md) |
+| Commit `prod-fn` / dumps to git | Policy + size |
+| Trust vendor “UD” without `31` row | Unproven |
+| Skip testing ladder step 1–4 | Noise in live rows [`ARCHITECTURE`](../ARCHITECTURE.md) §5 |
+| Duplicate long tables in new docs | Link [`58`](58_expanded_corpus_index.md) instead |
+
+---
+
+## 9. Still blocked?
+
+1. Name **goal** (driver / ban / external / …)  
+2. Open [`63`](63_help_hub_everything.md) §1 row  
+3. If RE blocked: check [`41`](41_reversal_research_backlog.md) — might be **open by design** until pin  
+4. Record blocker in `notes/` with SHA256 + symptom
+
+---
+
+*Add FAQ entries when the same question repeats in your lab.*

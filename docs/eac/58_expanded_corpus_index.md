@@ -2,7 +2,7 @@
 
 **Mega-navigation** for the Fortnite EAC-EOS reversal bundle. Use when you want **maximum coverage**, not a single feature track.
 
-**Start:** [`00_START_HERE.md`](00_START_HERE.md) · **Digest:** [`13_fortnite_eac_detections_digest.md`](13_fortnite_eac_detections_digest.md) · **Glossary:** [`50_master_glossary_and_taxonomy.md`](50_master_glossary_and_taxonomy.md)
+**Help anything:** [`63_help_hub_everything.md`](63_help_hub_everything.md) · **Start:** [`00_START_HERE.md`](00_START_HERE.md) · **Digest:** [`13`](13_fortnite_eac_detections_digest.md) · **Glossary:** [`50`](50_master_glossary_and_taxonomy.md)
 
 ---
 
@@ -67,6 +67,12 @@ Follow [`34`](34_eac_reversal_master_playbook.md) + [`41`](41_reversal_research_
 | 60 | driver_load_traces_and_forensics | Registry, EVTX, ErrRpt, DFIR |
 | 61 | driver_loading_techniques | L1/L2 EAC load vs BYOVD/manual map |
 | 62 | driver_loading_for_external_internal_stacks | Ex/in stacks X1–I2, H1, timelines |
+| 63 | help_hub_everything | **Start here for any question** |
+| 64 | faq_and_reversal_pitfalls | FAQ + mistakes |
+| 65 | decision_trees | Which doc next |
+| 66 | lab_vm_checklist | Disposable VM setup |
+| 67 | document_dependency_map | Mermaid prereqs |
+| 68 | evidence_and_notes_standards | Tags + TestId + git rules |
 
 ---
 

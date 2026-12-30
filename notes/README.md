@@ -2,7 +2,7 @@
 
 Raw findings live here. **Do not commit** dumps, keys, or full offset tables — SHA256 + build id only.
 
-**Corpus entry:** [`../docs/eac/00_START_HERE.md`](../docs/eac/00_START_HERE.md)
+**Corpus entry:** [`../docs/eac/63_help_hub_everything.md`](../docs/eac/63_help_hub_everything.md) · [`../docs/eac/00_START_HERE.md`](../docs/eac/00_START_HERE.md) · evidence [`../docs/eac/68_evidence_and_notes_standards.md`](../docs/eac/68_evidence_and_notes_standards.md)
 
 ---
 
@@ -17,6 +17,8 @@ Fortnite build:
 GameAssembly SHA256:
 EAC deployment id (prod-fn folder):
 Injection / tier:
+stack_id:                      (X1|X2|I1|I2|H1 — doc 62)
+cheat_driver_technique:        (none|L1|A1|A2 — doc 61)
 Layer under test (internal 1–5 or external read/overlay/input):
 Objective:
 Setup:
@@ -61,7 +63,7 @@ Guide: [`../docs/eac/33_external_cheat_research_guide.md`](../docs/eac/33_extern
 ## EAC reversal pin manifest
 
 ```text
-notes/pins/<YYYY-MM-DD>/manifest.txt   # SHA256 per PE + deployment-id
+notes/pins/<YYYY-MM-DD>/manifest.txt   # copy from notes/pins/manifest.template.txt
 ```
 
 Playbook: [`../docs/eac/34_eac_reversal_master_playbook.md`](../docs/eac/34_eac_reversal_master_playbook.md)
