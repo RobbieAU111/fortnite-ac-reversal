@@ -38,7 +38,7 @@ Evidence tags: `[byte]` · `[observed]` · `[inf]` · `[ext]`. Re-verify handler
 
 ## Tracks (kernel · features · spoofer)
 
-**EAC reversal:** [`34`](docs/eac/34_eac_reversal_master_playbook.md) · [`37`](docs/eac/37_ring0_callbacks_minifilter.md) · [`38`](docs/eac/38_fmix_dispatch_and_pbrules.md) · [`39`](docs/eac/39_agent_workers_reversal.md) · [`42`](docs/eac/42_ioctl_to_agent_correlation.md) · [`40`](docs/eac/40_launcher_preflight_reversal.md) · [`41`](docs/eac/41_reversal_research_backlog.md)
+**EAC reversal:** [`34`](docs/eac/34_eac_reversal_master_playbook.md) · [`13`](docs/eac/13_fortnite_eac_detections_digest.md) (digest) · [`37`–`48`](docs/eac/README.md) (specialized index) · [`41`](docs/eac/41_reversal_research_backlog.md) (backlog)
 
 **Kernel / driver:** [`01`](docs/eac/01_driver_load_and_init.md) → [`03`](docs/eac/03_ioctl_surface.md) → [`06`](docs/eac/06_ioctl_handlers_full_walk.md) → [`04`](docs/eac/04_kernel_module_integrity.md) → [`14`](docs/eac/14_kernel_refs_matrix.md)
 

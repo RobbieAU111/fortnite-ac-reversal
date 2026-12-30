@@ -18,6 +18,12 @@
 | [39_agent_workers_reversal.md](39_agent_workers_reversal.md) | Seven in-game workers — IDA / lab |
 | [41_reversal_research_backlog.md](41_reversal_research_backlog.md) | Open RE tasks R01–R14 |
 | [42_ioctl_to_agent_correlation.md](42_ioctl_to_agent_correlation.md) | IOCTL timeline vs pipe reports |
+| [43_eos_anticheat_client_bridge.md](43_eos_anticheat_client_bridge.md) | Shipping EXE / EOS SDK notifies |
+| [44_service_static_reversal.md](44_service_static_reversal.md) | `EasyAntiCheat_EOS.exe` deep dive |
+| [45_vmprotect_ioctl_recovery_notes.md](45_vmprotect_ioctl_recovery_notes.md) | VMP IOCTL recovery methodology |
+| [46_injection_detection_reversal_map.md](46_injection_detection_reversal_map.md) | 14 inject techniques × RE hooks |
+| [47_pbrules_binary_layout.md](47_pbrules_binary_layout.md) | Rules blob parser blueprint |
+| [48_errrpt_registry_reference.md](48_errrpt_registry_reference.md) | Registry keys catalog |
 | [13_fortnite_eac_detections_digest.md](13_fortnite_eac_detections_digest.md) | End-to-end mental model, workers, flags, enforcement |
 | [16_eac_architecture_notes.md](16_eac_architecture_notes.md) | Public-knowledge EAC-EOS architecture |
 | [17_re_tooling_and_workflow.md](17_re_tooling_and_workflow.md) | RE tooling belt + workflow (→ playbook 34) |

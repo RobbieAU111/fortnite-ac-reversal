@@ -5,7 +5,9 @@
 | Entry | Doc |
 |-------|-----|
 | First visit | [`00_START_HERE.md`](00_START_HERE.md) |
-| **Reverse EAC** | [`34`](34_eac_reversal_master_playbook.md) · [`37`](37_ring0_callbacks_minifilter.md) · [`38`](38_fmix_dispatch_and_pbrules.md) · [`39`](39_agent_workers_reversal.md) · [`42`](42_ioctl_to_agent_correlation.md) · [`40`](40_launcher_preflight_reversal.md) · [`41`](41_reversal_research_backlog.md) |
+| **Reverse EAC** | [`34`](34_eac_reversal_master_playbook.md) · [`37`–`48`](README.md) index · [`41`](41_reversal_research_backlog.md) |
+| **Inject / map detections** | [`46_injection_detection_reversal_map.md`](46_injection_detection_reversal_map.md) |
+| **ErrRpt / DFIR** | [`48_errrpt_registry_reference.md`](48_errrpt_registry_reference.md) · [`29`](29_fortnite_epic_eac_trace_catalog.md) |
 | Full EAC pipeline | [`13_fortnite_eac_detections_digest.md`](13_fortnite_eac_detections_digest.md) |
 | Feature → flags | [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md) |
 

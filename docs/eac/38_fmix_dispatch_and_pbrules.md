@@ -136,7 +136,7 @@ Keep outside git or in `tools/` with no secrets:
 2. `zstd_try_decompress.py` — on decrypted blob from lab capture.  
 3. `rules_section_lister.py` — parse decrypted layout once header format is pinned.
 
-Document results in `notes/pins/<date>/rules_sections.txt`.
+Document results in `notes/pins/<date>/rules_sections.txt`. Parser blueprint: [`47_pbrules_binary_layout.md`](47_pbrules_binary_layout.md).
 
 ---
 

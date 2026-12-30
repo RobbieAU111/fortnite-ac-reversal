@@ -30,7 +30,10 @@ Default pin referenced across docs: **Dec 2026** Fortnite EAC-EOS (`EasyAntiChea
 
 | You want to… | Read in order |
 |--------------|----------------|
-| **Reverse engineer EAC (full program)** | [`34`](34_eac_reversal_master_playbook.md) → [`37`](37_ring0_callbacks_minifilter.md) · [`38`](38_fmix_dispatch_and_pbrules.md) · [`40`](40_launcher_preflight_reversal.md) · backlog [`41`](41_reversal_research_backlog.md) |
+| **Reverse engineer EAC (full program)** | [`34`](34_eac_reversal_master_playbook.md) → kernel [`37`](37_ring0_callbacks_minifilter.md) · [`38`](38_fmix_dispatch_and_pbrules.md) · [`45`](45_vmprotect_ioctl_recovery_notes.md) · user [`39`](39_agent_workers_reversal.md) · [`44`](44_service_static_reversal.md) · [`42`](42_ioctl_to_agent_correlation.md) · [`40`](40_launcher_preflight_reversal.md) · game [`43`](43_eos_anticheat_client_bridge.md) · backlog [`41`](41_reversal_research_backlog.md) |
+| **Injection / manual map signals** | [`46_injection_detection_reversal_map.md`](46_injection_detection_reversal_map.md) |
+| **`pbrules` parser / CDN rules** | [`47_pbrules_binary_layout.md`](47_pbrules_binary_layout.md) |
+| **`ErrRpt_*` registry (DFIR)** | [`48_errrpt_registry_reference.md`](48_errrpt_registry_reference.md) |
 | **Understand the whole system once** | [`13_fortnite_eac_detections_digest.md`](13_fortnite_eac_detections_digest.md) → [`30_detection_and_traces_index.md`](30_detection_and_traces_index.md) |
 | **Map a cheat feature to EAC signal** | [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md) |
 | **Internal cheat (full guide)** | [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) |

@@ -35,7 +35,7 @@ Paths: [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_cata
 1. Confirm **single IAT import** `FltRegisterFilter` [`01`](01_driver_load_and_init.md).
 2. Locate **fmix** constant `0xFF51AFD7ED558CCD` — count sites (~1176) `[byte]`.
 3. Find `DriverEntry` → device string → major function table.
-4. Mark `IRP_MJ_DEVICE_CONTROL` — assume **VMProtect**, not a clean switch [`06`](06_ioctl_handlers_full_walk.md).
+4. Mark `IRP_MJ_DEVICE_CONTROL` — assume **VMProtect**, not a clean switch [`06`](06_ioctl_handlers_full_walk.md) · recovery [`45`](45_vmprotect_ioctl_recovery_notes.md).
 5. List callback registrations (Ob, Ps load/create, Cm, minifilter).
 6. Anchor **`0x22E047`** parser at `0x1400CC729` if RVAs match your hash; else re-search PE walk pattern.
 7. String scan: error messages, blacklist fragments, WMI paths.
@@ -44,7 +44,7 @@ Paths: [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_cata
 
 ## 4. Static analysis — service & agent
 
-**Service (`EasyAntiCheat_EOS.exe`):**
+**Service (`EasyAntiCheat_EOS.exe`):** full program [`44_service_static_reversal.md`](44_service_static_reversal.md) · registry [`48_errrpt_registry_reference.md`](48_errrpt_registry_reference.md)
 
 - Imports: TPM (`tbs`, `ncrypt`), crypto, RPC/pipe APIs.
 - Strings: telemetry keys, `ErrRpt_`, pipe name, `Global\EasyAntiCheat_EOSBin`.

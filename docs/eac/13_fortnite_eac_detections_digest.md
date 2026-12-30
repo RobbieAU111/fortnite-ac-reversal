@@ -3,7 +3,7 @@
 **basis:** Dec 2026 local pin  
 **evidence tags:** `[byte]` carved from shipped PEs · `[observed]` live capture · `[inf]` structure inference · `[ext]` public EOS/Epic contract
 
-**Navigation (this repo):** [`00_START_HERE.md`](00_START_HERE.md) · [`36_reports_bans_and_enforcement.md`](36_reports_bans_and_enforcement.md) · [`30_detection_and_traces_index.md`](30_detection_and_traces_index.md) · [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md) · internal [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) · traces [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md)
+**Navigation (this repo):** [`00_START_HERE.md`](00_START_HERE.md) · [`36_reports_bans_and_enforcement.md`](36_reports_bans_and_enforcement.md) · RE deep dives [`39`](39_agent_workers_reversal.md) [`44`](44_service_static_reversal.md) [`46`](46_injection_detection_reversal_map.md) [`48`](48_errrpt_registry_reference.md) · [`30_detection_and_traces_index.md`](30_detection_and_traces_index.md) · [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md)
 
 ---
 
@@ -196,6 +196,8 @@ Mapped to public CVEs (DBUtil CVE-2021-21551, RTCore CVE-2019-16098, etc.).
 ---
 
 ## 5. injection & manipulation detections (14) `[byte/inf]`
+
+Reversal map (APIs, flags, lab template): [`46_injection_detection_reversal_map.md`](46_injection_detection_reversal_map.md).
 
 | # | technique | signal |
 |---|-----------|--------|

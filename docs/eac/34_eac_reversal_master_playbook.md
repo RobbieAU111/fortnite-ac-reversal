@@ -265,10 +265,13 @@ Tracked in [`41_reversal_research_backlog.md`](41_reversal_research_backlog.md) 
 | Driver init | `01`, `04`, `05` |
 | Ring0 callbacks / minifilter | `37` |
 | fmix + pbrules | `38` |
-| IOCTL | `03`, `06`, `14` |
+| IOCTL / VMP | `03`, `06`, `14`, `45` |
 | Physical/DMA | `02` |
 | Launcher preflight | `40` |
-| User agent / IPC | `13` §2.4, `35`, `36`, `39`, `42` |
+| User agent / IPC | `13` §2.4, `35`, `36`, `39`, `42`, `43` |
+| Service EXE | `44`, `48` |
+| Rules CDN | `47`, `38` |
+| Injection RE | `46` |
 | HWID | `08`, `23`, `24` |
 | Backlog | `41` |
 | Traces / DFIR | `29`, `09` |

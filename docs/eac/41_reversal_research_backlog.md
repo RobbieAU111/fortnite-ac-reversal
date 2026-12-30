@@ -2,7 +2,7 @@
 
 Living checklist for **unresolved** reversal work on the Fortnite EAC-EOS pin. Move items to `notes/` when closed on a specific SHA256.
 
-**Playbooks:** [`34`](34_eac_reversal_master_playbook.md) · [`37`](37_ring0_callbacks_minifilter.md) · [`38`](38_fmix_dispatch_and_pbrules.md) · [`39`](39_agent_workers_reversal.md) · [`40`](40_launcher_preflight_reversal.md) · [`42`](42_ioctl_to_agent_correlation.md)
+**Playbooks:** [`34`](34_eac_reversal_master_playbook.md) · specialized **37–48** in [`README.md`](README.md)
 
 ---
 
