@@ -1,49 +1,75 @@
-# EAC-EOS research bundle
+# EAC-EOS research bundle — file index
 
-Pinned reference corpus for Fortnite's Easy Anti-Cheat EOS deployment. Read the digest first, then jump to the layer you are reversing.
+**Navigation:** [`00_START_HERE.md`](00_START_HERE.md) · [`30_detection_and_traces_index.md`](30_detection_and_traces_index.md) · [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md)
+
+**Cheat guides:** [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) · [`33_external_cheat_research_guide.md`](33_external_cheat_research_guide.md)
+
+---
+
+## Core
 
 | File | Topic |
 |------|-------|
-| [01_driver_load_and_init.md](01_driver_load_and_init.md) | Driver load, `DriverEntry`, service registration, device creation, callback order |
-| [02_physical_memory_paths.md](02_physical_memory_paths.md) | Physical/MMIO access routes and how EAC correlates them |
-| [03_ioctl_surface.md](03_ioctl_surface.md) | `\Device\EasyAntiCheat_EOS`, per-EPROCESS auth, `0x22E0xx` bank |
-| [04_kernel_module_integrity.md](04_kernel_module_integrity.md) | Load-image callback, image hashing, integrity rescan |
-| [05_historical_bypass_surface_kernel.md](05_historical_bypass_surface_kernel.md) | Historical kernel bypass categories and EAC counters |
-| [06_ioctl_handlers_full_walk.md](06_ioctl_handlers_full_walk.md) | Full handler-level IOCTL walk |
-| [07_ban_taxonomy.md](07_ban_taxonomy.md) | EOS action reasons, scopes, enforcement timing |
-| [08_hwid_fingerprinting.md](08_hwid_fingerprinting.md) | HWID collection machinery, composite model, spoofing surface |
-| [09_cleaner_ban_traces.md](09_cleaner_ban_traces.md) | On-disk, registry, service, and event-log traces |
-| [10_cheat_architectures.md](10_cheat_architectures.md) | Cheat tiers (kernel, HV, SMM, UEFI, DMA, kmbox, GPU) and detection surface |
-| [13_fortnite_eac_detections_digest.md](13_fortnite_eac_detections_digest.md) | Full reversal digest and mental model |
-| [14_kernel_refs_matrix.md](14_kernel_refs_matrix.md) | Research-to-driver compliance matrix |
-| [16_eac_architecture_notes.md](16_eac_architecture_notes.md) | General public-knowledge EAC-EOS architecture notes |
-| [17_re_tooling_and_workflow.md](17_re_tooling_and_workflow.md) | Research method and tooling workflow |
-| [18_kernel_driver_reference.md](18_kernel_driver_reference.md) | Windows kernel driver architecture, IOCTLs, callbacks, integrity |
-| [19_manual_mapper_reference.md](19_manual_mapper_reference.md) | Manual mapping concepts, steps, and detection artifacts |
-| [20_hypervisor_reference.md](20_hypervisor_reference.md) | VT-x/SVM hypervisor architecture, EPT, detection signals |
-| [21_external_aim_methods_reference.md](21_external_aim_methods_reference.md) | External aim-assist architecture, math, input paths, features |
-| [22_source_cross_reference.md](22_source_cross_reference.md) | Consolidated notes from two public EAC reversal write-ups (provenance + conflicts) |
-| [23_spoofer_layers_fortnite_eac.md](23_spoofer_layers_fortnite_eac.md) | HWID spoofer layers, anchors, Win11 26H2, WMI disk triage, env_worker drift |
-| [24_driver_stack_hwid_fortnite.md](24_driver_stack_hwid_fortnite.md) | HWID-only driver hook graph, BYOVD hygiene, hooks that cause kicks/BSOD |
-| [25_external_cheat_driver_matrix.md](25_external_cheat_driver_matrix.md) | External cheat tiers + driver surface vs EAC launcher/kick lanes |
-| [26_eac_overlay_detection_surfaces.md](26_eac_overlay_detection_surfaces.md) | HWND/overlay rules (`0x13`), DXGI/WGC capture (`0x1B`), research methodology |
-| [27_aim_input_integrity_and_detection.md](27_aim_input_integrity_and_detection.md) | `input_worker`, `0x1A` / rules `0x80`, why “UD aim” is a compound claim |
-| [28_memory_aim_detection.md](28_memory_aim_detection.md) | Internal/memory aim, silent aim class, `0x10`/`0x14`/integrity vs server |
-| [29_fortnite_epic_eac_trace_catalog.md](29_fortnite_epic_eac_trace_catalog.md) | Master Fortnite + Epic + EAC filesystem/registry/IPC/network/DFIR catalog |
-| [30_detection_and_traces_index.md](30_detection_and_traces_index.md) | Master index: aim + overlay + memory + traces reading order |
+| [13_fortnite_eac_detections_digest.md](13_fortnite_eac_detections_digest.md) | End-to-end mental model, workers, flags, enforcement |
+| [16_eac_architecture_notes.md](16_eac_architecture_notes.md) | Public-knowledge EAC-EOS architecture |
+| [17_re_tooling_and_workflow.md](17_re_tooling_and_workflow.md) | RE method and tooling |
+| [22_source_cross_reference.md](22_source_cross_reference.md) | External write-up provenance |
 
-## Evidence tags used in the corpus
+## Kernel & driver
 
-- `[byte]` — carved from shipped PEs / byte-verified in the pinned binaries
-- `[observed]` — live capture from a host running Fortnite/EAC
-- `[inf]` — structure inference
-- `[ext]` — public EOS/Epic contract or public documentation
+| File | Topic |
+|------|-------|
+| [01_driver_load_and_init.md](01_driver_load_and_init.md) | `DriverEntry`, callbacks, device |
+| [02_physical_memory_paths.md](02_physical_memory_paths.md) | Physical/MMIO, DMA correlation |
+| [03_ioctl_surface.md](03_ioctl_surface.md) | `0x22E0xx` IOCTL bank, per-EPROCESS auth |
+| [04_kernel_module_integrity.md](04_kernel_module_integrity.md) | Load-image integrity |
+| [05_historical_bypass_surface_kernel.md](05_historical_bypass_surface_kernel.md) | Historical kernel bypass categories |
+| [06_ioctl_handlers_full_walk.md](06_ioctl_handlers_full_walk.md) | Handler-level IOCTL walk |
+| [14_kernel_refs_matrix.md](14_kernel_refs_matrix.md) | Research ↔ driver compliance matrix |
+| [18_kernel_driver_reference.md](18_kernel_driver_reference.md) | Windows driver architecture primer |
+| [19_manual_mapper_reference.md](19_manual_mapper_reference.md) | Manual map + detection artifacts |
+| [20_hypervisor_reference.md](20_hypervisor_reference.md) | HV / EPT detection |
 
-## Provenance note
+## Enforcement, HWID, traces
 
-Some docs cite external source-corpus files by name (for example
-`ARCHITECTURAL_FACTS.md`, `EAC_MASTER_DOSSIER.md`, `CORRECTIONS.md`). Those
-files belong to the original research workspace and are not part of this
-repository; they are listed for provenance only. Treat per-doc facts as
-sourced from that workspace and re-verify against a pinned binary before
-relying on them.
+| File | Topic |
+|------|-------|
+| [07_ban_taxonomy.md](07_ban_taxonomy.md) | EOS reasons, scopes, ban timing |
+| [08_hwid_fingerprinting.md](08_hwid_fingerprinting.md) | HWID collectors, TPM, composite |
+| [09_cleaner_ban_traces.md](09_cleaner_ban_traces.md) | Cleaner inventory + community notes |
+| [29_fortnite_epic_eac_trace_catalog.md](29_fortnite_epic_eac_trace_catalog.md) | **Master** filesystem/registry/DFIR catalog |
+
+## Cheat tiers & detection
+
+| File | Topic |
+|------|-------|
+| [10_cheat_architectures.md](10_cheat_architectures.md) | DMA, GPU, kmbox, launcher errors, injection |
+| [21_external_aim_methods_reference.md](21_external_aim_methods_reference.md) | External aim math + input backends |
+| [25_external_cheat_driver_matrix.md](25_external_cheat_driver_matrix.md) | External broker vs EAC |
+| [26_eac_overlay_detection_surfaces.md](26_eac_overlay_detection_surfaces.md) | Overlay `0x13`, capture `0x1B` |
+| [27_aim_input_integrity_and_detection.md](27_aim_input_integrity_and_detection.md) | `input_worker`, `0x1A` |
+| [28_memory_aim_detection.md](28_memory_aim_detection.md) | Internal / memory aim |
+| [30_detection_and_traces_index.md](30_detection_and_traces_index.md) | Hub index |
+| [31_cheat_feature_detection_matrix.md](31_cheat_feature_detection_matrix.md) | Feature × detection matrix |
+| [32_internal_cheat_research_guide.md](32_internal_cheat_research_guide.md) | **Internal dev guide** |
+| [33_external_cheat_research_guide.md](33_external_cheat_research_guide.md) | **External dev guide** |
+
+## Spoofer (Fortnite)
+
+| File | Topic |
+|------|-------|
+| [23_spoofer_layers_fortnite_eac.md](23_spoofer_layers_fortnite_eac.md) | Layers, env_worker, Win11 26H2 |
+| [24_driver_stack_hwid_fortnite.md](24_driver_stack_hwid_fortnite.md) | HWID hook graph |
+
+## Evidence tags
+
+| Tag | Meaning |
+|-----|---------|
+| `[byte]` | Pinned PE / carved corpus |
+| `[observed]` | Live capture |
+| `[inf]` | Inference |
+| `[ext]` | Epic/EOS public contract |
+
+## Provenance
+
+Some docs cite `ARCHITECTURAL_FACTS.md`, `EAC_MASTER_DOSSIER.md`, etc. from the original research workspace (not in this repo). Re-verify on your pin before relying on RVAs or names.
