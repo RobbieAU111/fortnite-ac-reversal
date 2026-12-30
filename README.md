@@ -36,6 +36,8 @@ Evidence tags: `[byte]` · `[observed]` · `[inf]` · `[ext]`. Re-verify handler
 
 ## Tracks (kernel · features · spoofer)
 
+**EAC reversal:** [`34`](docs/eac/34_eac_reversal_master_playbook.md) · [`35`](docs/eac/35_service_agent_ipc_and_telemetry.md) · [`17`](docs/eac/17_re_tooling_and_workflow.md)
+
 **Kernel / driver:** [`01`](docs/eac/01_driver_load_and_init.md) → [`03`](docs/eac/03_ioctl_surface.md) → [`06`](docs/eac/06_ioctl_handlers_full_walk.md) → [`04`](docs/eac/04_kernel_module_integrity.md) → [`14`](docs/eac/14_kernel_refs_matrix.md)
 
 **Aim · overlay · memory:** [`21`](docs/eac/21_external_aim_methods_reference.md) · [`26`](docs/eac/26_eac_overlay_detection_surfaces.md) · [`27`](docs/eac/27_aim_input_integrity_and_detection.md) · [`28`](docs/eac/28_memory_aim_detection.md)

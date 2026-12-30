@@ -86,7 +86,8 @@ Launcher (preflight) ──blocks──► game start if kernel/driver/VM fail
 
 ## 4. Driver (`EasyAntiCheat_EOS.sys`) — static RE program
 
-Detail: [`01_driver_load_and_init.md`](01_driver_load_and_init.md) · [`04_kernel_module_integrity.md`](04_kernel_module_integrity.md)
+Detail: [`01_driver_load_and_init.md`](01_driver_load_and_init.md) · [`04_kernel_module_integrity.md`](04_kernel_module_integrity.md)  
+User-mode IPC/telemetry: [`35_service_agent_ipc_and_telemetry.md`](35_service_agent_ipc_and_telemetry.md)
 
 ### 4.1 `DriverEntry` checklist
 

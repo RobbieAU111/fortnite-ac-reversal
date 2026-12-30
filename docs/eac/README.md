@@ -11,6 +11,7 @@
 | File | Topic |
 |------|-------|
 | [34_eac_reversal_master_playbook.md](34_eac_reversal_master_playbook.md) | **Master EAC RE playbook** (pin → driver → IOCTL/VM → service → agent → lab) |
+| [35_service_agent_ipc_and_telemetry.md](35_service_agent_ipc_and_telemetry.md) | EACP pipe, shared section, REPORT_* opcodes, TPM, telemetry |
 | [13_fortnite_eac_detections_digest.md](13_fortnite_eac_detections_digest.md) | End-to-end mental model, workers, flags, enforcement |
 | [16_eac_architecture_notes.md](16_eac_architecture_notes.md) | Public-knowledge EAC-EOS architecture |
 | [17_re_tooling_and_workflow.md](17_re_tooling_and_workflow.md) | RE tooling belt + workflow (→ playbook 34) |
