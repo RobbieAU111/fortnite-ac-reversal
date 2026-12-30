@@ -1,6 +1,6 @@
 # Service ↔ agent IPC, attestation, and telemetry
 
-User-mode reversal companion to [`34_eac_reversal_master_playbook.md`](34_eac_reversal_master_playbook.md) §5–6. **How reports become bans:** [`36_reports_bans_and_enforcement.md`](36_reports_bans_and_enforcement.md). `[byte]` where cited from pinned corpus; re-verify strings on your DLL/EXE hash.
+User-mode reversal companion to [`34_eac_reversal_master_playbook.md`](34_eac_reversal_master_playbook.md) §5–6. Workers: [`39_agent_workers_reversal.md`](39_agent_workers_reversal.md). IOCTL timing: [`42_ioctl_to_agent_correlation.md`](42_ioctl_to_agent_correlation.md). **How reports become bans:** [`36_reports_bans_and_enforcement.md`](36_reports_bans_and_enforcement.md). `[byte]` where cited from pinned corpus; re-verify strings on your DLL/EXE hash.
 
 ---
 

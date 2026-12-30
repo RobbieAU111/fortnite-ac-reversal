@@ -35,6 +35,8 @@ Delivery: LoadLibrary | manual map | kernel map | ...
 Offsets table id (notes filename):
 Hook sites (if any):
 integrity_worker kick? Y/N
+
+See also [`../docs/eac/39_agent_workers_reversal.md`](../docs/eac/39_agent_workers_reversal.md) and IOCTL timeline [`../docs/eac/42_ioctl_to_agent_correlation.md`](../docs/eac/42_ioctl_to_agent_correlation.md).
 REPORT_* opcodes seen:
 ```
 

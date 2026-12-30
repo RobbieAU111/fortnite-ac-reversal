@@ -2,7 +2,7 @@
 
 Living checklist for **unresolved** reversal work on the Fortnite EAC-EOS pin. Move items to `notes/` when closed on a specific SHA256.
 
-**Playbooks:** [`34`](34_eac_reversal_master_playbook.md) · [`37`](37_ring0_callbacks_minifilter.md) · [`38`](38_fmix_dispatch_and_pbrules.md) · [`40`](40_launcher_preflight_reversal.md)
+**Playbooks:** [`34`](34_eac_reversal_master_playbook.md) · [`37`](37_ring0_callbacks_minifilter.md) · [`38`](38_fmix_dispatch_and_pbrules.md) · [`39`](39_agent_workers_reversal.md) · [`40`](40_launcher_preflight_reversal.md) · [`42`](42_ioctl_to_agent_correlation.md)
 
 ---
 
@@ -22,10 +22,10 @@ Living checklist for **unresolved** reversal work on the Fortnite EAC-EOS pin. M
 
 | ID | Task | Method | Status |
 |----|------|--------|--------|
-| R06 | Count fmix M1 sites on current `.sys` | Python scan / IDA | Open |
+| R06 | Count fmix M1 sites on current `.sys` | [`tools/Count-FmixSites.ps1`](../../tools/Count-FmixSites.ps1) / IDA | Open |
 | R07 | Decrypt + section-count `pbrules.bin` per deployment | Lab CDN folder | Open |
 | R08 | Export launcher `error_*` RVA table | IDA on wrapper | Open |
-| R09 | Diff seven worker thread prologues in agent DLL | IDA | Open |
+| R09 | Diff seven worker thread prologues in agent DLL | IDA — [`39`](39_agent_workers_reversal.md) | Open |
 | R10 | TPM quote path: NCrypt calls from service | API trace | Open |
 
 ---
@@ -34,7 +34,7 @@ Living checklist for **unresolved** reversal work on the Fortnite EAC-EOS pin. M
 
 | ID | Task | Method | Status |
 |----|------|--------|--------|
-| R11 | IOCTL sequence during match load (timeline) | Procmon + WinDbg | Open |
+| R11 | IOCTL sequence during match load (timeline) | [`42`](42_ioctl_to_agent_correlation.md) | Open |
 | R12 | Minifilter path prefixes | Flt object inspection | Open |
 | R13 | In-driver sig DB vs `pbrules` `0x50` overlap | Parse both | Open |
 | R14 | Server HWID weight model | Not in client PE — `[ext]` only | N/A |

@@ -5,7 +5,7 @@
 | Entry | Doc |
 |-------|-----|
 | First visit | [`00_START_HERE.md`](00_START_HERE.md) |
-| **Reverse EAC** | [`34_eac_reversal_master_playbook.md`](34_eac_reversal_master_playbook.md) · [`37`](37_ring0_callbacks_minifilter.md) · [`38`](38_fmix_dispatch_and_pbrules.md) · [`40`](40_launcher_preflight_reversal.md) · [`41`](41_reversal_research_backlog.md) · [`17`](17_re_tooling_and_workflow.md) |
+| **Reverse EAC** | [`34`](34_eac_reversal_master_playbook.md) · [`37`](37_ring0_callbacks_minifilter.md) · [`38`](38_fmix_dispatch_and_pbrules.md) · [`39`](39_agent_workers_reversal.md) · [`42`](42_ioctl_to_agent_correlation.md) · [`40`](40_launcher_preflight_reversal.md) · [`41`](41_reversal_research_backlog.md) |
 | Full EAC pipeline | [`13_fortnite_eac_detections_digest.md`](13_fortnite_eac_detections_digest.md) |
 | Feature → flags | [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md) |
 

@@ -159,7 +159,7 @@ User-mode IPC/telemetry: [`35_service_agent_ipc_and_telemetry.md`](35_service_ag
 
 ## 6. Agent (`EasyAntiCheat_EOS.dll`) — static RE program
 
-Digest §2.4 · [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md)
+Digest §2.4 · deep dive [`39_agent_workers_reversal.md`](39_agent_workers_reversal.md) · [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md)
 
 ### 6.1 Seven workers — locate by periodic patterns
 
@@ -268,7 +268,7 @@ Tracked in [`41_reversal_research_backlog.md`](41_reversal_research_backlog.md) 
 | IOCTL | `03`, `06`, `14` |
 | Physical/DMA | `02` |
 | Launcher preflight | `40` |
-| User agent / IPC | `13` §2.4, `35`, `36` |
+| User agent / IPC | `13` §2.4, `35`, `36`, `39`, `42` |
 | HWID | `08`, `23`, `24` |
 | Backlog | `41` |
 | Traces / DFIR | `29`, `09` |
