@@ -30,6 +30,7 @@ Pinned reference corpus for Fortnite's Easy Anti-Cheat EOS deployment. Read the 
 | [27_aim_input_integrity_and_detection.md](27_aim_input_integrity_and_detection.md) | `input_worker`, `0x1A` / rules `0x80`, why “UD aim” is a compound claim |
 | [28_memory_aim_detection.md](28_memory_aim_detection.md) | Internal/memory aim, silent aim class, `0x10`/`0x14`/integrity vs server |
 | [29_fortnite_epic_eac_trace_catalog.md](29_fortnite_epic_eac_trace_catalog.md) | Master Fortnite + Epic + EAC filesystem/registry/IPC/network/DFIR catalog |
+| [30_detection_and_traces_index.md](30_detection_and_traces_index.md) | Master index: aim + overlay + memory + traces reading order |
 
 ## Evidence tags used in the corpus
 

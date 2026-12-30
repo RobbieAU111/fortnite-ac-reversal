@@ -185,7 +185,80 @@ Store rows under `notes/` per [`notes/README.md`](../../notes/README.md).
 
 ---
 
-## 8. Common myths (research sanity)
+## 8. DXGI / D3D overlay implementation detail
+
+External ESP commonly uses:
+
+```
+RegisterClassEx → CreateWindowEx (layered/topmost)
+  → D3D11CreateDeviceAndSwapChain(hwnd)
+  → Render loop: ImGui_ImplDX11_NewFrame → draw lines/text → Present(1, 0)
+```
+
+**Detection-relevant choices:**
+
+| Choice | Observable |
+|--------|------------|
+| Borderless HWND = primary monitor size | `GetWindowRect` matches `FortniteClient` bounds; different PID |
+| `DXGI_SWAP_EFFECT_DISCARD` + vsync off | High Present rate; CPU-GPU load in cheat process |
+| Shared texture / duplication | Extra DXGI objects; rare for simple ESP |
+| Internal hook `Present` / `ResizeBuffers` | No foreign HWND — shifts to `0x14` / integrity in **game** process |
+
+**Fortnite** commonly runs **fullscreen exclusive** or **borderless**; overlays usually target **borderless desktop overlap**, not in-swapchain injection.
+
+---
+
+## 9. Internal overlay (in-process ImGui)
+
+Some internals hook:
+
+- `IDXGISwapChain::Present`  
+- `WNDPROC` on game HWND  
+- UE slate / viewport draw (`UCanvas` / custom render passes)
+
+**Trade:** no `0x13` foreign window — **instead** `integrity_worker` on hooked vtable sites, module scan finds ImGui `.rdata`, and `REPORT_VAD` on trampolines.
+
+Compare [`28_memory_aim_detection.md`](28_memory_aim_detection.md) §17 stacks.
+
+---
+
+## 10. `capture_worker` request paths
+
+Service may push **`REQUEST_SCREENSHOT`** or rules **`RULES_UPDATE`** with capture bit `[byte]` digest §2.4.
+
+Gating variables (research hypotheses `[inf]`):
+
+- Randomized interval  
+- Combat / elimination events  
+- Suspicious `0x13` soft flag threshold  
+- Backend-fed rule id from prior telemetry wave  
+
+When capture fires, local artifacts may include **thumbnail buffers** in process memory (dump risk) and **`REPORT_SCREENSHOT`** frame metadata on wire — not necessarily a user-visible file.
+
+---
+
+## 11. Whitelist economics
+
+Rules ship **signer whitelist** section `0x60` `[byte]`. Overlays signed by major vendors (GPU, OS components) behave differently from unknown ImGui host EXEs in `%TEMP%`.
+
+Document **Discord / NVIDIA / Xbox** state on every pin — false baseline ruins A/B.
+
+---
+
+## 12. Flag severity reference `[byte]` digest
+
+| Severity | Typical overlay/input outcome |
+|----------|-------------------------------|
+| 0 info | Telemetry only |
+| 1 soft | `REPORT_FLAG` batch |
+| 2 hard | Kick / match end |
+| 3 fatal | `HARD_KILL` / terminate |
+
+Map your captured `0x13xx` / `0x1Bxx` low bits to this table on each build.
+
+---
+
+## 13. Common myths (research sanity)
 
 | Claim | Reality for EAC research |
 |-------|---------------------------|
@@ -197,7 +270,7 @@ Store rows under `notes/` per [`notes/README.md`](../../notes/README.md).
 
 ---
 
-## 9. Cross-links
+## 14. Cross-links
 
 | Topic | Doc |
 |-------|-----|
@@ -205,7 +278,9 @@ Store rows under `notes/` per [`notes/README.md`](../../notes/README.md).
 | ImGui / pattern rules | [`10_cheat_architectures.md`](10_cheat_architectures.md) §12–13 |
 | External cheat diagram | [`ARCHITECTURE.md`](../ARCHITECTURE.md) §1 |
 | Aim without overlay (input ML) | [`27_aim_input_integrity_and_detection.md`](27_aim_input_integrity_and_detection.md) |
+| Memory aim (no HWND) | [`28_memory_aim_detection.md`](28_memory_aim_detection.md) |
 | Trace cleanup (overlay app logs) | [`09_cleaner_ban_traces.md`](09_cleaner_ban_traces.md) |
+| Master trace catalog | [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md) |
 
 ---
 

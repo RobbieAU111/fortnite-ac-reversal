@@ -156,7 +156,62 @@ Feature matrix for research planning:
 
 ---
 
-## 10. Checklist before trusting “UD aim” marketing
+## 10. `REPORT_INPUT_STATS` — what gets batched `[inf]`
+
+The agent runs **`input_worker`** continuously and periodically ships **`REPORT_INPUT_STATS`** over EACP `[byte]`. Treat these as **feature classes**, not public field names:
+
+| Feature class | Intent |
+|---------------|--------|
+| Event timing | Delta between pointer events vs. frame boundaries |
+| Magnitude distribution | Counts per tick, variance, max run length |
+| Device identity | Handle to mouse / keyboard / raw input device |
+| Injected vs. hardware ratio | When low-level path exposes `LLMHF_INJECTED` |
+| Macro periodicity | FFT-like repetition in recoil compensation |
+| Cross-session baseline | Drift from account’s historical human model `[inf]` |
+
+Backend may score **sessions** without immediate kick — aligns with **deferred ban waves** [`07_ban_taxonomy.md`](07_ban_taxonomy.md).
+
+---
+
+## 11. Sensitivity and DPI (why your math can betray you)
+
+Fortnite applies **mouse sensitivity**, **ADS multipliers**, and **raw input** settings. External aim that uses **wrong `counts_per_deg`** produces:
+
+- Overshoot / oscillation → high-frequency flip-flop in deltas  
+- Constant undershoot → sustained micro-corrections toward target  
+
+Both look **non-human** in `0x1A` stats even when `LLMHF_INJECTED` is absent (kernel mouse path).
+
+Record in test rows: in-game sens, targeting sens, raw input on/off, pointer precision off (Windows).
+
+---
+
+## 12. Controller / aim assist confusion
+
+Fortnite **controller aim assist** is legitimate game code. Cheats that emulate **XInput** or virtual gamepads compete with:
+
+- rules `0x80` driver list  
+- device arrival timing (post-boot plug)  
+- statistical assist radius vs. human stick noise  
+
+Separate research track from mouse memory aim — [`28_memory_aim_detection.md`](28_memory_aim_detection.md) §10 trigger row.
+
+---
+
+## 13. Three aim architectures — one table
+
+| | External mouse | Memory angle write | Silent / trace |
+|---|----------------|-------------------|----------------|
+| Read path | Broker/DMA | In-process or broker | Same |
+| Write path | `SendInput` / HID / mouclass | `ControlRotation` etc. | Weapon trace |
+| `input_worker` | Primary | Desync primary | Secondary |
+| `integrity_worker` | Low | High | High |
+| Server | Yes | Yes | **Highest** |
+| Overlay | Optional HWND | Optional | Rare |
+
+---
+
+## 14. Checklist before trusting “UD aim” marketing
 
 | Question | If “no”, treat claim as unproven |
 |----------|----------------------------------|
@@ -169,7 +224,7 @@ Feature matrix for research planning:
 
 ---
 
-## 11. Cross-links
+## 15. Cross-links
 
 | Topic | Doc |
 |-------|-----|

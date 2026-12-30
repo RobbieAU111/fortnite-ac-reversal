@@ -18,7 +18,8 @@ The corpus is pinned mostly to the **Dec 2026 Fortnite EAC-EOS build** (`EasyAnt
 6e. [`docs/eac/26_eac_overlay_detection_surfaces.md`](docs/eac/26_eac_overlay_detection_surfaces.md) — overlay HWND + frame capture detection.
 6f. [`docs/eac/27_aim_input_integrity_and_detection.md`](docs/eac/27_aim_input_integrity_and_detection.md) — aim input integrity vs EAC (`input_worker`, `0x1A`).
 6g. [`docs/eac/28_memory_aim_detection.md`](docs/eac/28_memory_aim_detection.md) — memory / internal aim and EAC detection.
-7. [`docs/eac/29_fortnite_epic_eac_trace_catalog.md`](docs/eac/29_fortnite_epic_eac_trace_catalog.md) — full local trace catalog (Fortnite + Epic + EAC).
+7. [`docs/eac/30_detection_and_traces_index.md`](docs/eac/30_detection_and_traces_index.md) — **index** for aim, overlay, memory aim, and traces.
+7a. [`docs/eac/29_fortnite_epic_eac_trace_catalog.md`](docs/eac/29_fortnite_epic_eac_trace_catalog.md) — full local trace catalog (Fortnite + Epic + EAC).
 7b. [`docs/eac/09_cleaner_ban_traces.md`](docs/eac/09_cleaner_ban_traces.md) — on-disk, registry, service, and event-log traces (expanded notes).
 8. [`docs/eac/16_eac_architecture_notes.md`](docs/eac/16_eac_architecture_notes.md) — general public-knowledge architecture notes.
 

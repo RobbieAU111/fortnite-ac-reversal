@@ -6,6 +6,10 @@ byte-verified analysis of any specific EAC build and not a ready-to-run title
 bypass. Pair with `ARCHITECTURE.md` (external cheat model) and
 `10_cheat_architectures.md` (detection surface per tier).
 
+**Internal / memory aim** (writes to `ControlRotation` or weapon trace inside
+the game process): see [`28_memory_aim_detection.md`](28_memory_aim_detection.md).
+**Master index** for aim + overlay + traces: [`30_detection_and_traces_index.md`](30_detection_and_traces_index.md).
+
 ## 1. What "external" means
 
 An external system keeps all logic **outside** the game process. It never
