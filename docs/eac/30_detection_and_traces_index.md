@@ -28,7 +28,8 @@
 |-----|----------|
 | [`21_external_aim_methods_reference.md`](21_external_aim_methods_reference.md) | W2S, smoothing, input backends |
 | [`27_aim_input_integrity_and_detection.md`](27_aim_input_integrity_and_detection.md) | `input_worker`, `0x1A` |
-| [`28_memory_aim_detection.md`](28_memory_aim_detection.md) | Internal / silent aim |
+| [`49_internal_aim_methods_catalog.md`](49_internal_aim_methods_catalog.md) | **Internal aim methods (M1–M10) quick catalog** |
+| [`28_memory_aim_detection.md`](28_memory_aim_detection.md) | Internal / silent aim — detection deep dive |
 
 ---
 

@@ -63,7 +63,8 @@
 | [25_external_cheat_driver_matrix.md](25_external_cheat_driver_matrix.md) | External broker vs EAC |
 | [26_eac_overlay_detection_surfaces.md](26_eac_overlay_detection_surfaces.md) | Overlay `0x13`, capture `0x1B` |
 | [27_aim_input_integrity_and_detection.md](27_aim_input_integrity_and_detection.md) | `input_worker`, `0x1A` |
-| [28_memory_aim_detection.md](28_memory_aim_detection.md) | Internal / memory aim |
+| [49_internal_aim_methods_catalog.md](49_internal_aim_methods_catalog.md) | Internal aim methods M1–M10 (catalog) |
+| [28_memory_aim_detection.md](28_memory_aim_detection.md) | Internal / memory aim — detection |
 | [30_detection_and_traces_index.md](30_detection_and_traces_index.md) | Hub index |
 | [31_cheat_feature_detection_matrix.md](31_cheat_feature_detection_matrix.md) | Feature × detection matrix |
 | [32_internal_cheat_research_guide.md](32_internal_cheat_research_guide.md) | **Internal dev guide** |

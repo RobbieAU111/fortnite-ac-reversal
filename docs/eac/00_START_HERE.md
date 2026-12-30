@@ -40,7 +40,7 @@ Default pin referenced across docs: **Dec 2026** Fortnite EAC-EOS (`EasyAntiChea
 | **External cheat (full guide)** | [`33_external_cheat_research_guide.md`](33_external_cheat_research_guide.md) |
 | **Reverse the driver** | [`01_driver_load_and_init.md`](01_driver_load_and_init.md) → [`03_ioctl_surface.md`](03_ioctl_surface.md) → [`06_ioctl_handlers_full_walk.md`](06_ioctl_handlers_full_walk.md) → [`14_kernel_refs_matrix.md`](14_kernel_refs_matrix.md) |
 | **External cheat** | [`33_external_cheat_research_guide.md`](33_external_cheat_research_guide.md) |
-| **Internal cheat / memory aim** | [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) → [`28_memory_aim_detection.md`](28_memory_aim_detection.md) |
+| **Internal cheat / memory aim** | [`49_internal_aim_methods_catalog.md`](49_internal_aim_methods_catalog.md) (methods) → [`28_memory_aim_detection.md`](28_memory_aim_detection.md) (EAC) · [`32_internal_cheat_research_guide.md`](32_internal_cheat_research_guide.md) |
 | **Overlay / ESP HWND vs capture** | [`26_eac_overlay_detection_surfaces.md`](26_eac_overlay_detection_surfaces.md) |
 | **Every local file/registry trace** | [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md) |
 | **Reports, kicks, bans, HWID, waves** | [`36_reports_bans_and_enforcement.md`](36_reports_bans_and_enforcement.md) · [`07_ban_taxonomy.md`](07_ban_taxonomy.md) |
