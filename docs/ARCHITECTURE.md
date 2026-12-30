@@ -22,8 +22,8 @@ Key pieces:
 - **Module base:** PEB `Ldr` walk or kernel module list; prefer read-only queries against target.
 - **Memory broker:** bounded reads/writes; validate sizes and addresses; fail closed on invalid handles/pointers. Prefer `METHOD_BUFFERED` IOCTLs, custom code range, first-opener binding (see `03_ioctl_surface.md` and `14_kernel_refs_matrix.md`).
 - **Schema/offsets:** versioned table keyed by game build. Never mix offsets across builds.
-- **Overlay:** topmost layered window, DWM composition, stream-proof where needed; avoid hooks inside the game process.
-- **Input:** relative movement with per-tick smoothing; kernel mouse path writes `MOUSE_INPUT_DATA` into the mouclass path rather than injecting into the game.
+- **Overlay:** topmost layered window, DWM composition, stream-proof where needed; avoid hooks inside the game process. EAC surfaces: [`eac/26_eac_overlay_detection_surfaces.md`](eac/26_eac_overlay_detection_surfaces.md) (`scan_worker` / `0x13`, `capture_worker` / `0x1B`, rules `0x20`–`0x21`).
+- **Input:** relative movement with per-tick smoothing; kernel mouse path writes `MOUSE_INPUT_DATA` into the mouclass path rather than injecting into the game. Integrity lens: [`eac/27_aim_input_integrity_and_detection.md`](eac/27_aim_input_integrity_and_detection.md); math/backends: [`eac/21_external_aim_methods_reference.md`](eac/21_external_aim_methods_reference.md).
 - **Detection surface:** process handle access attempts, suspicious tool process names, unsigned kernel broker, manual-map artifacts, physical-memory IOCTLs, injected input flags.
 
 ## 2. Internal cheat

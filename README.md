@@ -15,6 +15,8 @@ The corpus is pinned mostly to the **Dec 2026 Fortnite EAC-EOS build** (`EasyAnt
 6b. [`docs/eac/23_spoofer_layers_fortnite_eac.md`](docs/eac/23_spoofer_layers_fortnite_eac.md) — Fortnite spoofer layer model, anchors, 26H2 notes.
 6c. [`docs/eac/24_driver_stack_hwid_fortnite.md`](docs/eac/24_driver_stack_hwid_fortnite.md) — HWID driver hooks vs tool kicks.
 6d. [`docs/eac/25_external_cheat_driver_matrix.md`](docs/eac/25_external_cheat_driver_matrix.md) — external cheat + driver research matrix.
+6e. [`docs/eac/26_eac_overlay_detection_surfaces.md`](docs/eac/26_eac_overlay_detection_surfaces.md) — overlay HWND + frame capture detection.
+6f. [`docs/eac/27_aim_input_integrity_and_detection.md`](docs/eac/27_aim_input_integrity_and_detection.md) — aim input integrity vs EAC (`input_worker`, `0x1A`).
 7. [`docs/eac/09_cleaner_ban_traces.md`](docs/eac/09_cleaner_ban_traces.md) — on-disk, registry, service, and event-log traces.
 8. [`docs/eac/16_eac_architecture_notes.md`](docs/eac/16_eac_architecture_notes.md) — general public-knowledge architecture notes.
 

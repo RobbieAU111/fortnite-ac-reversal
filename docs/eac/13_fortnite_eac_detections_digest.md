@@ -329,7 +329,8 @@ ban state = **server-side** on account + HWID fusion. local = telemetry cache + 
 | arch | detection pressure |
 |------|-------------------|
 | external read (DMA) | PCIe/DMA fingerprint, bus master, no MSI-X NVMe tells |
-| external overlay | window class/title rules, DXGI capture compare, `0x13xx`/`0x1Bxx` |
+| external aim / input synth | `input_worker`, `REPORT_INPUT_STATS`, `0x1Axx`, rules `0x80` HID drivers — see [`27_aim_input_integrity_and_detection.md`](27_aim_input_integrity_and_detection.md) + [`21_external_aim_methods_reference.md`](21_external_aim_methods_reference.md) |
+| external overlay | window class/title rules, DXGI capture compare, `0x13xx`/`0x1Bxx` — see [`26_eac_overlay_detection_surfaces.md`](26_eac_overlay_detection_surfaces.md) |
 | internal inject | VAD/module list, hooks, integrity_worker hashes |
 | kernel driver cheat | driver blacklist, CI, callback dump IOCTL, signing |
 | hypervisor / HV cheat | TSC/MSR/vmcall, nested virt, HVCI coexistence checks |

@@ -26,6 +26,8 @@ Pinned reference corpus for Fortnite's Easy Anti-Cheat EOS deployment. Read the 
 | [23_spoofer_layers_fortnite_eac.md](23_spoofer_layers_fortnite_eac.md) | HWID spoofer layers, anchors, Win11 26H2, WMI disk triage, env_worker drift |
 | [24_driver_stack_hwid_fortnite.md](24_driver_stack_hwid_fortnite.md) | HWID-only driver hook graph, BYOVD hygiene, hooks that cause kicks/BSOD |
 | [25_external_cheat_driver_matrix.md](25_external_cheat_driver_matrix.md) | External cheat tiers + driver surface vs EAC launcher/kick lanes |
+| [26_eac_overlay_detection_surfaces.md](26_eac_overlay_detection_surfaces.md) | HWND/overlay rules (`0x13`), DXGI/WGC capture (`0x1B`), research methodology |
+| [27_aim_input_integrity_and_detection.md](27_aim_input_integrity_and_detection.md) | `input_worker`, `0x1A` / rules `0x80`, why “UD aim” is a compound claim |
 
 ## Evidence tags used in the corpus
 

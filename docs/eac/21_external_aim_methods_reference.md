@@ -335,6 +335,9 @@ bone positions.
 
 - Read path + kernel broker: `ARCHITECTURE.md` §1, `18_kernel_driver_reference.md`.
 - Detection surface per tier: `10_cheat_architectures.md`.
+- **EAC input integrity & “UD” claims:** `27_aim_input_integrity_and_detection.md`
+  (`input_worker`, `0x1A`, rules `0x80`, research ladder).
+- **Overlay + capture (pairs with ESP):** `26_eac_overlay_detection_surfaces.md`.
 - Emulation and analysis targets: `ARCHITECTURE.md` §3, `20_hypervisor_reference.md`.
 - Per-build offsets/bones are not stored here; always derive them from a pinned
   binary and record the build identifier/hash in `notes/`.
