@@ -1,0 +1,108 @@
+# Start here — Fortnite EAC-EOS reversal bundle
+
+**What this repo is:** A pinned, cross-linked research corpus for **Easy Anti-Cheat EOS on Fortnite** — kernel IOCTLs, user-mode agent workers, rules CDN, enforcement timing, cheat-tier detection surfaces, and local trace catalogs. It is for **reversal, DFIR, and controlled lab work**, not operational bypass instructions.
+
+**Pin before you trust:** Handler RVAs, IOCTL semantics, `pbrules` contents, and Fortnite game offsets **rotate**. Every serious claim should name a **binary SHA256** or CDN deployment id. Tags:
+
+| Tag | Meaning |
+|-----|---------|
+| `[byte]` | Carved / verified on pinned PEs in the source workspace |
+| `[observed]` | Live host capture |
+| `[inf]` | Structural inference |
+| `[ext]` | Public Epic/EOS contract or policy |
+
+Default pin referenced across docs: **Dec 2026** Fortnite EAC-EOS (`EasyAntiCheat_EOS.sys` ~46 MiB, 15 IOCTLs `0x22E007`–`0x22E06B`).
+
+---
+
+## 1. Pick your track (5 minutes → right doc)
+
+```
+                    ┌─────────────────────────────────────┐
+                    │ 13 — full digest (mental model)      │
+                    └──────────────────┬──────────────────┘
+         ┌───────────────┬───────────┼───────────┬───────────────┐
+         ▼               ▼           ▼           ▼               ▼
+    Kernel ring0    User agent   Cheat feats   DFIR/traces    HWID/spoof
+    01→03→06→04     16, 13§2.4   30 → 31      29 → 09        08, 23, 24
+    14 matrix       17 tooling   21–28       07 bans        SPOOFING.md
+```
+
+| You want to… | Read in order |
+|--------------|----------------|
+| **Understand the whole system once** | [`13_fortnite_eac_detections_digest.md`](13_fortnite_eac_detections_digest.md) → [`30_detection_and_traces_index.md`](30_detection_and_traces_index.md) |
+| **Map a cheat feature to EAC signal** | [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md) |
+| **Reverse the driver** | [`01_driver_load_and_init.md`](01_driver_load_and_init.md) → [`03_ioctl_surface.md`](03_ioctl_surface.md) → [`06_ioctl_handlers_full_walk.md`](06_ioctl_handlers_full_walk.md) → [`14_kernel_refs_matrix.md`](14_kernel_refs_matrix.md) |
+| **External cheat (read broker + overlay + aim)** | [`../ARCHITECTURE.md`](../ARCHITECTURE.md) §1 → [`25_external_cheat_driver_matrix.md`](25_external_cheat_driver_matrix.md) → [`26_*`](26_eac_overlay_detection_surfaces.md) + [`27_*`](27_aim_input_integrity_and_detection.md) + [`21_*`](21_external_aim_methods_reference.md) |
+| **Internal / memory aim** | [`../ARCHITECTURE.md`](../ARCHITECTURE.md) §2 → [`28_memory_aim_detection.md`](28_memory_aim_detection.md) → [`19_manual_mapper_reference.md`](19_manual_mapper_reference.md) |
+| **Overlay / ESP HWND vs capture** | [`26_eac_overlay_detection_surfaces.md`](26_eac_overlay_detection_surfaces.md) |
+| **Every local file/registry trace** | [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md) |
+| **HWID ban vs cleaning logs** | [`08_hwid_fingerprinting.md`](08_hwid_fingerprinting.md) + [`09_cleaner_ban_traces.md`](09_cleaner_ban_traces.md) Part 7 |
+| **Spoofer layer design (Fortnite)** | [`23_spoofer_layers_fortnite_eac.md`](23_spoofer_layers_fortnite_eac.md) + [`24_driver_stack_hwid_fortnite.md`](24_driver_stack_hwid_fortnite.md) |
+
+---
+
+## 2. Binary roster (what to put in IDA)
+
+| Artifact | Role | First xref targets |
+|----------|------|-------------------|
+| `EasyAntiCheat_EOS.sys` | Kernel: Ob/minifilter, IOCTL bank, HW collection | `DriverEntry`, `0x22E0xx` dispatch, hash resolve ~fmix |
+| `EasyAntiCheat_EOS.exe` | Service: pipe, TPM, telemetry, `ErrRpt_*` | `tbs.dll` / `ncrypt.dll`, AES-GCM framing |
+| `EasyAntiCheat_EOS.dll` | In-game agent: 7 workers, `REPORT_*` | Worker loops, `pbrules` parser |
+| Launcher / `a.dll` | Preflight 62× `launcher_error.*` | CDN fetch, Authenticode |
+| `FortniteClient-Win64-Shipping.exe` | EOSSDK `EOS_AntiCheatClient_*` | SDK vtable notify hooks |
+| `pbrules.bin` (in `prod-fn` cache) | Live blacklist | Section types `0x01`–`0x80` |
+
+Paths on a typical install: [`29_fortnite_epic_eac_trace_catalog.md`](29_fortnite_epic_eac_trace_catalog.md) §2–3.
+
+---
+
+## 3. Runtime data flow (one paragraph)
+
+Epic Launcher starts **user-mode** `EasyAntiCheat_EOS` and the **EAC launcher** validates the host (kernel debug, drivers, VM, file hashes). The launcher loads **kernel** `EasyAntiCheat_EOS.sys` transiently and maps the **agent** into the game process. The agent runs **workers** (scan, integrity, env, input, capture, pipe, telemetry) and sends **AES-GCM** frames on **EACP** to the service. The service posts **AntiCheat.\*** telemetry and persists **`ErrRpt_*`** registry on crash/init. **Permanent bans** are backend-correlated; local kicks are often immediate (`ClientViolation`).
+
+---
+
+## 4. New-pin checklist (copy into `notes/`)
+
+```text
+[ ] Fortnite client EXE SHA256 + signer date
+[ ] EasyAntiCheat_EOS.sys / .exe / .dll SHA256
+[ ] %AppData%\Roaming\EasyAntiCheat\prod-fn\<deployment>\ blob hashes
+[ ] pbrules.bin SHA256 after decrypt/decompress
+[ ] Diff launcher_error.* strings vs 10_cheat_architectures Part 1.6
+[ ] Re-verify IOCTL handler RVAs (03 + 06)
+[ ] Re-extract rules 0x20/0x21 window lists for overlay research
+[ ] Record env_worker anchors from 08 / 23
+```
+
+Tooling workflow: [`17_re_tooling_and_workflow.md`](17_re_tooling_and_workflow.md).
+
+---
+
+## 5. Corpus map (all docs)
+
+Full file list: [`README.md`](README.md) in this folder.
+
+**Feature & trace hub:** [`30_detection_and_traces_index.md`](30_detection_and_traces_index.md) · [`31_cheat_feature_detection_matrix.md`](31_cheat_feature_detection_matrix.md)
+
+**Architecture sketches:** [`../ARCHITECTURE.md`](../ARCHITECTURE.md) · [`10_cheat_architectures.md`](10_cheat_architectures.md)
+
+---
+
+## 6. Testing ladder (do not skip)
+
+From [`../ARCHITECTURE.md`](../ARCHITECTURE.md) §5 — condensed:
+
+1. Static PE analysis only  
+2. User-mode observation (no game)  
+3. Kernel VM with disposable snapshot  
+4. Broker/read path without Fortnite  
+5. Offline / private island with full EAC  
+6. Public playlists only after documented rows in `notes/`
+
+Live Fortnite + cheat development is **high risk** of account/HWID enforcement; the corpus describes **surfaces**, not survival guarantees.
+
+---
+
+*Entry doc — always pair with [`13_fortnite_eac_detections_digest.md`](13_fortnite_eac_detections_digest.md) for byte-level depth.*
