@@ -1,0 +1,2331 @@
+{
+ "battle_model_ti": {
+  "status": "special",
+  "desc": ".data TypeInfo(Game.Battle.BattleModel)",
+  "old": 136714424
+ },
+ "battle_entities": {
+  "status": "ok",
+  "value": 384,
+  "static": false,
+  "cls": "Game.Battle.BattleModel",
+  "field": "<BattleEntitiesModel>k__BackingField",
+  "old": 144
+ },
+ "battle_camera": {
+  "status": "ok",
+  "value": 856,
+  "static": false,
+  "cls": "Game.Battle.BattleModel",
+  "field": "<BattleCameraModel>k__BackingField",
+  "old": 856
+ },
+ "battle_input": {
+  "status": "ok",
+  "value": 80,
+  "static": false,
+  "cls": "Game.Battle.BattleModel",
+  "field": "<BattleInputModel>k__BackingField",
+  "old": 80
+ },
+ "battle_party": {
+  "status": "ok",
+  "value": 192,
+  "static": false,
+  "cls": "Game.Battle.BattleModel",
+  "field": "<PartyMemberAccessModel>k__BackingField",
+  "old": 1096
+ },
+ "battle_loc": {
+  "status": "ok",
+  "value": 1200,
+  "static": false,
+  "cls": "Game.Battle.BattleModel",
+  "field": "<LocationDescriptionEntitiesModel>k__BackingField",
+  "old": 1288
+ },
+ "loc_desc": {
+  "status": "ok",
+  "value": 72,
+  "static": false,
+  "cls": "Game.Battle.EntityModel.LocationDescriptionEntitiesModel",
+  "field": "_locationDescription",
+  "old": 16
+ },
+ "loc_sector": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Game.Battle.EntityModel.LocationDescriptionEntitiesModel",
+  "field": "_sectorDescription",
+  "old": 24
+ },
+ "party_list": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.IPartyMemberAccessModel.PartyMemberAccessModel",
+  "field": "_parties",
+  "old": 24
+ },
+ "party_by_ent": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.Parties.Parties",
+  "field": "_partiesByEntity",
+  "old": 24
+ },
+ "party_members": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.Party.PartyModel",
+  "field": "_memberPublicIds",
+  "old": 24
+ },
+ "global_party": {
+  "status": "ok",
+  "value": 640,
+  "static": false,
+  "cls": "Game.Global.GlobalModel",
+  "field": "<PartyModel>k__BackingField",
+  "old": 200
+ },
+ "ui_party_members": {
+  "status": "ok",
+  "value": 128,
+  "static": false,
+  "cls": "Game.Global.Party.PartyModel",
+  "field": "_actualPartyMemberModels",
+  "old": 56
+ },
+ "battle_slots": {
+  "status": "ok",
+  "value": 584,
+  "static": false,
+  "cls": "Game.Battle.BattleModel",
+  "field": "<CharacterSlotsModel>k__BackingField",
+  "old": 584
+ },
+ "slot_by_ent": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "ClientCore.CharacterSlotsModel.ClientCharacterSlotsModel",
+  "field": "_slotByEntityId",
+  "old": 24
+ },
+ "char_private": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.BattleCharacter.BattleCharacterModel",
+  "field": "<PrivateModel>k__BackingField",
+  "old": 16
+ },
+ "priv_ctrl": {
+  "status": "ok",
+  "value": 728,
+  "static": false,
+  "cls": "Models.Models.BattleCharacterPrivate.BattleCharacterPrivateModel",
+  "field": "<CharacterController>k__BackingField",
+  "old": 728
+ },
+ "private_random": {
+  "status": "ok",
+  "value": 536,
+  "static": false,
+  "cls": "Models.Models.BattleCharacterPrivate.BattleCharacterPrivateModel",
+  "field": "<Random>k__BackingField",
+  "old": 536
+ },
+ "private_spread": {
+  "status": "ok",
+  "value": 544,
+  "static": false,
+  "cls": "Models.Models.BattleCharacterPrivate.BattleCharacterPrivateModel",
+  "field": "<WeaponSpreadArgsModel>k__BackingField",
+  "old": 544
+ },
+ "random_seed": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.Random.RandomModel",
+  "field": "_seed",
+  "old": 16
+ },
+ "spread_radius": {
+  "status": "ok",
+  "value": 20,
+  "static": false,
+  "cls": "Models.Models.WeaponSpreadArgs.WeaponSpreadArgsModel",
+  "field": "<Spread>k__BackingField",
+  "old": 20
+ },
+ "spread_off_x": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.Models.WeaponSpreadArgs.WeaponSpreadArgsModel",
+  "field": "<ShotSpreadOffsetX>k__BackingField",
+  "old": 32
+ },
+ "spread_off_y": {
+  "status": "ok",
+  "value": 36,
+  "static": false,
+  "cls": "Models.Models.WeaponSpreadArgs.WeaponSpreadArgsModel",
+  "field": "<ShotSpreadOffsetY>k__BackingField",
+  "old": 36
+ },
+ "spread_state": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.WeaponSpreadArgs.WeaponSpreadArgsModel",
+  "field": "<StateSpread>k__BackingField",
+  "old": 24
+ },
+ "state_min": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.References.Weapon.WeaponStateSpread",
+  "field": "<Min>k__BackingField",
+  "old": 16
+ },
+ "state_max": {
+  "status": "ok",
+  "value": 20,
+  "static": false,
+  "cls": "Models.References.Weapon.WeaponStateSpread",
+  "field": "<Max>k__BackingField",
+  "old": 20
+ },
+ "item_weapon_fn": {
+  "status": "ok",
+  "value": 80,
+  "static": false,
+  "cls": "Models.References.Inventory.InventoryItemDescription",
+  "field": "<WeaponFunc>k__BackingField",
+  "old": 80
+ },
+ "weapon_spread_fn": {
+  "status": "ok",
+  "value": 112,
+  "static": false,
+  "cls": "Models.References.Weapon.WeaponDescription",
+  "field": "<SpreadFunc>k__BackingField",
+  "old": 112
+ },
+ "spread_value": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.References.Weapon.WeaponSpreadDescription",
+  "field": "<Value>k__BackingField",
+  "old": 32
+ },
+ "shot_inc": {
+  "status": "ok",
+  "value": 64,
+  "static": false,
+  "cls": "Models.References.Weapon.WeaponSpread",
+  "field": "<ShotInc>k__BackingField",
+  "old": 64
+ },
+ "tick_dec": {
+  "status": "ok",
+  "value": 68,
+  "static": false,
+  "cls": "Models.References.Weapon.WeaponSpread",
+  "field": "<TickDec>k__BackingField",
+  "old": 68
+ },
+ "char_shot_args": {
+  "status": "ok",
+  "value": 248,
+  "static": false,
+  "cls": "Models.Models.BattleCharacter.BattleCharacterModel",
+  "field": "<ShotArgsModel>k__BackingField",
+  "old": 248
+ },
+ "shot_args_pos": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.ShotArgs.ShotArgsModel",
+  "field": "_position",
+  "old": 16
+ },
+ "shot_args_dir": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.ShotArgs.ShotArgsModel",
+  "field": "_direction",
+  "old": 24
+ },
+ "char_shot_interp": {
+  "status": "ok",
+  "value": 264,
+  "static": false,
+  "cls": "Models.Models.BattleCharacter.BattleCharacterModel",
+  "field": "<ShotInterpolationModel>k__BackingField",
+  "old": 264
+ },
+ "interp_pos": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.ShotInterpolation.ShotInterpolationModel",
+  "field": "_transform",
+  "old": 16
+ },
+ "interp_look": {
+  "status": "ok",
+  "value": 28,
+  "static": false,
+  "cls": "Models.Models.ShotInterpolation.ShotInterpolationModel",
+  "field": "_lookDirection",
+  "old": 28
+ },
+ "weapon_descs_ti": {
+  "status": "special",
+  "desc": ".data TypeInfo(Models.ReferencesProject.Descriptions.Weapon.WeaponDescriptions)",
+  "old": 136548384
+ },
+ "weapon_shot_cd": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.References.Weapon.WeaponDescription",
+  "field": "<ShotCooldown>k__BackingField",
+  "old": 32
+ },
+ "battle_shot_auto": {
+  "status": "ok",
+  "value": 504,
+  "static": false,
+  "cls": "Game.Battle.BattleModel",
+  "field": "<AutomaticShotParamsModel>k__BackingField",
+  "old": 504
+ },
+ "battle_shot_single": {
+  "status": "ok",
+  "value": 512,
+  "static": false,
+  "cls": "Game.Battle.BattleModel",
+  "field": "<SingleShotParamsModel>k__BackingField",
+  "old": 512
+ },
+ "shot_look": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Game.Battle.Inputs.ShotParamsModel",
+  "field": "<LookDirection>k__BackingField",
+  "old": 32
+ },
+ "input_look": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Prediction.BattleInput.BattleInputModel",
+  "field": "_lookDirection",
+  "old": 24
+ },
+ "input_look_changed": {
+  "status": "ok",
+  "value": 50,
+  "static": false,
+  "cls": "Models.Prediction.BattleInput.BattleInputModel",
+  "field": "<IsLookDirectionChanged>k__BackingField",
+  "old": 50
+ },
+ "input_shot_look": {
+  "status": "ok",
+  "value": 56,
+  "static": false,
+  "cls": "Models.Prediction.BattleInput.BattleInputModel",
+  "field": "<ShotLookOffset>k__BackingField",
+  "old": 56
+ },
+ "look_skip": {
+  "status": "special",
+  "desc": "Pattern(LookInputUpdater::Update)",
+  "old": 11142790
+ },
+ "shot_store_manual": {
+  "status": "special",
+  "desc": "Pattern(ManualShotInputUpdater::SetInput)",
+  "old": 11143149
+ },
+ "shot_store_auto": {
+  "status": "special",
+  "desc": "Pattern(AutomaticShotInputUpdater::SetInput)",
+  "old": 11082423
+ },
+ "shot_cur_xy_manual": {
+  "status": "special",
+  "desc": "Pattern(ManualShotInputUpdater::SetInput)",
+  "old": 11143088
+ },
+ "shot_cur_z_manual": {
+  "status": "special",
+  "desc": "Pattern(ManualShotInputUpdater::SetInput)",
+  "old": 11143097
+ },
+ "shot_prev_xy_manual": {
+  "status": "special",
+  "desc": "Pattern(ManualShotInputUpdater::SetInput)",
+  "old": 11143106
+ },
+ "shot_prev_z_manual": {
+  "status": "special",
+  "desc": "Pattern(ManualShotInputUpdater::SetInput)",
+  "old": 11143115
+ },
+ "shot_cur_xy_auto": {
+  "status": "special",
+  "desc": "Pattern(AutomaticShotInputUpdater::SetInput)",
+  "old": 11082353
+ },
+ "shot_cur_z_auto": {
+  "status": "special",
+  "desc": "Pattern(AutomaticShotInputUpdater::SetInput)",
+  "old": 11082362
+ },
+ "shot_prev_xy_auto": {
+  "status": "special",
+  "desc": "Pattern(AutomaticShotInputUpdater::SetInput)",
+  "old": 11082371
+ },
+ "shot_prev_z_auto": {
+  "status": "special",
+  "desc": "Pattern(AutomaticShotInputUpdater::SetInput)",
+  "old": 11082380
+ },
+ "spread_fn": {
+  "status": "special",
+  "desc": "Method(ShotArgsSystem::ApplySpreadToShotDirection)",
+  "old": 70698128
+ },
+ "spread_mul_x": {
+  "status": "special",
+  "desc": "Pattern(ApplySpreadToShotDirection#1)",
+  "old": 70698532
+ },
+ "spread_mul_y": {
+  "status": "special",
+  "desc": "Pattern(ApplySpreadToShotDirection#2)",
+  "old": 70698578
+ },
+ "recoil_upd": {
+  "status": "special",
+  "desc": "Method(Game.Battle.Entities.Player.Recoil.SpriteRecoilModelUpdater::Update)",
+  "old": 11728560
+ },
+ "cam_pos": {
+  "status": "ok",
+  "value": 36,
+  "static": false,
+  "cls": "Game.Battle.Entities.Player.Camera.BattleCameraModel",
+  "field": "<Position>k__BackingField",
+  "old": 16
+ },
+ "cam_fwd": {
+  "status": "ok",
+  "value": 60,
+  "static": false,
+  "cls": "Game.Battle.Entities.Player.Camera.BattleCameraModel",
+  "field": "<Forward>k__BackingField",
+  "old": 60
+ },
+ "cam_right": {
+  "status": "ok",
+  "value": 72,
+  "static": false,
+  "cls": "Game.Battle.Entities.Player.Camera.BattleCameraModel",
+  "field": "<Right>k__BackingField",
+  "old": 72
+ },
+ "cam_up": {
+  "status": "ok",
+  "value": 84,
+  "static": false,
+  "cls": "Game.Battle.Entities.Player.Camera.BattleCameraModel",
+  "field": "<Up>k__BackingField",
+  "old": 84
+ },
+ "world_entities": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Game.Battle.BattleEntitiesModel",
+  "field": "_worldEntitiesModel",
+  "old": 96
+ },
+ "player": {
+  "status": "ok",
+  "value": 160,
+  "static": false,
+  "cls": "Game.Battle.BattleEntitiesModel",
+  "field": "<Player>k__BackingField",
+  "old": 208
+ },
+ "battle_characters": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_battleCharacters",
+  "old": 24
+ },
+ "player_server": {
+  "status": "ok",
+  "value": 56,
+  "static": false,
+  "cls": "Game.Battle.EntityModel.Player.PlayerEntityModel",
+  "field": "<ServerModel>k__BackingField",
+  "old": 32
+ },
+ "dict_entries": {
+  "status": "special",
+  "desc": "Disasm(Dictionary::FindEntry)",
+  "old": 24
+ },
+ "entry_key": {
+  "status": "special",
+  "desc": "Disasm(Dictionary::FindEntry)",
+  "old": 8
+ },
+ "entry_value": {
+  "status": "special",
+  "desc": "Disasm(Dictionary::TryGetValue)",
+  "old": 16
+ },
+ "entry_size": {
+  "status": "special",
+  "desc": "Disasm(Dictionary::FindEntry)",
+  "old": 24
+ },
+ "arr_data": {
+  "status": "class_missing",
+  "cls": "System.Array+RawData",
+  "field": "Data",
+  "old": 32
+ },
+ "char_id": {
+  "status": "ok",
+  "value": 56,
+  "static": false,
+  "cls": "Models.Models.BattleCharacter.BattleCharacterModel",
+  "field": "<Id>k__BackingField",
+  "old": 56
+ },
+ "char_data": {
+  "status": "ok",
+  "value": 64,
+  "static": false,
+  "cls": "Models.Models.BattleCharacter.BattleCharacterModel",
+  "field": "<Data>k__BackingField",
+  "old": 64
+ },
+ "char_cfg": {
+  "status": "ok",
+  "value": 72,
+  "static": false,
+  "cls": "Models.Models.BattleCharacter.BattleCharacterModel",
+  "field": "<Config>k__BackingField",
+  "old": 72
+ },
+ "data_common": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.Data.BattleCharacterData",
+  "field": "<CommonData>k__BackingField",
+  "old": 32
+ },
+ "common_role": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.Data.BattleCharacterCommonData",
+  "field": "<Role>k__BackingField",
+  "old": 32
+ },
+ "cfg_physics": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.References.Character.BattleCharacterConfig",
+  "field": "<PhysicsCharacter>k__BackingField",
+  "old": 24
+ },
+ "stand_len": {
+  "status": "ok",
+  "value": 28,
+  "static": false,
+  "cls": "Models.References.Character.PhysicsCharacterConfig",
+  "field": "<StandLength>k__BackingField",
+  "old": 28
+ },
+ "replicated": {
+  "status": "ok",
+  "value": 96,
+  "static": false,
+  "cls": "Models.Models.BattleCharacter.BattleCharacterModel",
+  "field": "<ReplicatedTransform>k__BackingField",
+  "old": 96
+ },
+ "repl_pos": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.CharacterReplicatedTransform.CharacterReplicatedTransformModel",
+  "field": "_position",
+  "old": 16
+ },
+ "prim_value": {
+  "status": "special",
+  "desc": "GenericLayout(BasePrimitiveData`1._value)",
+  "old": 24
+ },
+ "updater_ti": {
+  "status": "special",
+  "desc": ".data TypeInfo(Game.Battle.BattleEntitiesUpdater)",
+  "old": 136699872
+ },
+ "updater_battle": {
+  "status": "ok",
+  "value": 344,
+  "static": false,
+  "cls": "Game.Battle.BattleEntitiesUpdater",
+  "field": "_battleModel",
+  "old": 112
+ },
+ "updater_global": {
+  "status": "ok",
+  "value": 200,
+  "static": false,
+  "cls": "Game.Battle.BattleEntitiesUpdater",
+  "field": "_globalModel",
+  "old": 120
+ },
+ "view_updaters": {
+  "status": "field_missing",
+  "cls": "Game.Battle.BattleEntitiesUpdater",
+  "field": "_entitiesViewsUpdaters",
+  "old": 56
+ },
+ "view_content": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Game.Battle.EntityModel.BattleCharacter.BattleCharacterSexEntityViewUpdater",
+  "field": "_viewContent",
+  "old": 168
+ },
+ "content_value": {
+  "status": "special",
+  "desc": "GenericLayout(DisposableContent`1.<Value>)",
+  "old": 24
+ },
+ "cached_ptr": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "UnityEngine.Object",
+  "field": "m_CachedPtr",
+  "old": 16
+ },
+ "slots": {
+  "status": "ok",
+  "value": 584,
+  "static": false,
+  "cls": "Game.Battle.BattleModel",
+  "field": "<CharacterSlotsModel>k__BackingField",
+  "old": 584
+ },
+ "slot_ents": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "ClientCore.CharacterSlotsModel.ClientCharacterSlotsModel",
+  "field": "_slotByEntityId",
+  "old": 24
+ },
+ "slot_data": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.BattleCharacterSlots.BattleCharacterSlotModel",
+  "field": "_data",
+  "old": 16
+ },
+ "slot_nick": {
+  "status": "field_missing",
+  "cls": "BattleCharacterSlotModel",
+  "field": "<Nickname>",
+  "old": 32
+ },
+ "str_len": {
+  "status": "class_missing",
+  "cls": "System.String",
+  "field": "_stringLength",
+  "old": 16
+ },
+ "str_chars": {
+  "status": "class_missing",
+  "cls": "System.String",
+  "field": "_firstChar",
+  "old": 20
+ },
+ "gc_nsects": {
+  "status": "special",
+  "desc": "ExportChain(il2cpp_gc_foreach_heap)",
+  "old": 141267544
+ },
+ "gc_sects": {
+  "status": "special",
+  "desc": "ExportChain(il2cpp_gc_foreach_heap)",
+  "old": 141827616
+ },
+ "gc_max_sects": {
+  "status": "special",
+  "desc": "Xref(gc_nsects bounds cmp)",
+  "old": 81920
+ },
+ "peb_ldr": {
+  "status": "special",
+  "desc": "Win64 OS ABI (PEB::Ldr)",
+  "old": 24
+ },
+ "ldr_list": {
+  "status": "special",
+  "desc": "Win64 OS ABI (PEB_LDR_DATA::InMemoryOrderModuleList)",
+  "old": 32
+ },
+ "mod_base": {
+  "status": "special",
+  "desc": "Win64 OS ABI (LDR_DATA_TABLE_ENTRY InMemoryOrder+0x20 DllBase)",
+  "old": 32
+ },
+ "mod_size": {
+  "status": "special",
+  "desc": "Win64 OS ABI (LDR_DATA_TABLE_ENTRY InMemoryOrder+0x30 SizeOfImage)",
+  "old": 48
+ },
+ "mod_name_len": {
+  "status": "special",
+  "desc": "Win64 OS ABI (LDR_DATA_TABLE_ENTRY InMemoryOrder+0x48 BaseDllName.Length)",
+  "old": 72
+ },
+ "mod_name": {
+  "status": "special",
+  "desc": "Win64 OS ABI (LDR_DATA_TABLE_ENTRY InMemoryOrder+0x50 BaseDllName.Buffer)",
+  "old": 80
+ },
+ "ents_models": {
+  "status": "ok",
+  "value": 80,
+  "static": false,
+  "cls": "Game.Battle.BattleEntitiesModel",
+  "field": "_models",
+  "old": 80
+ },
+ "entity_client": {
+  "status": "ok",
+  "value": 64,
+  "static": false,
+  "cls": "Game.Battle.EntityModel.BattleCharacter.BattleCharacterEntityModel",
+  "field": "<ClientModel>k__BackingField",
+  "old": 32
+ },
+ "client_set_move": {
+  "status": "ok",
+  "value": 48,
+  "static": false,
+  "cls": "Game.Battle.EntityModel.BattleCharacter.CharacterClientModel",
+  "field": "<SetMovement>k__BackingField",
+  "old": 48
+ },
+ "set_move_x": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Game.Battle.EntityModel.BattleCharacter.Movement.SetMovementModel",
+  "field": "<X>k__BackingField",
+  "old": 16
+ },
+ "cmcore_ti": {
+  "status": "special",
+  "desc": ".data TypeInfo(Cinemachine.CinemachineCore)",
+  "old": 136233272
+ },
+ "il2_statics": {
+  "status": "special",
+  "desc": "Export(il2cpp_class_get_static_field_data)",
+  "old": 184
+ },
+ "cmcore_inst": {
+  "status": "field_missing",
+  "cls": "Cinemachine.CinemachineCore",
+  "field": "sInstance",
+  "old": 8
+ },
+ "cmcore_brains": {
+  "status": "field_missing",
+  "cls": "Cinemachine.CinemachineCore",
+  "field": "mActiveBrains",
+  "old": 16
+ },
+ "list_items": {
+  "status": "special",
+  "desc": "Disasm(CinemachineCore::GetActiveBrain -> List::get_Item)",
+  "old": 16
+ },
+ "list_size": {
+  "status": "special",
+  "desc": "Disasm(CinemachineCore::get_BrainCount)",
+  "old": 24
+ },
+ "brain_cam": {
+  "status": "ok",
+  "value": 96,
+  "static": false,
+  "cls": "Unity.Cinemachine.CinemachineBrain",
+  "field": "m_OutputCamera",
+  "old": 80
+ },
+ "cam_fov": {
+  "status": "special",
+  "desc": "UnityPlayer.dll(Camera::get_fieldOfView_Injected)",
+  "old": 368
+ },
+ "item_desc_ti": {
+  "status": "special",
+  "desc": ".data TypeInfo(Models.ReferencesProject.Descriptions.Inventory.InventoryItemDescriptions)",
+  "old": 136888104
+ },
+ "slot_ti": {
+  "status": "special",
+  "desc": ".data TypeInfo(Models.Models.InventorySlot.InventorySlot)",
+  "old": 136904008
+ },
+ "desc_type": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.References.Inventory.InventoryItemDescription",
+  "field": "<Type>k__BackingField",
+  "old": 32
+ },
+ "desc_rarity": {
+  "status": "ok",
+  "value": 48,
+  "static": false,
+  "cls": "Models.References.Inventory.InventoryItemDescription",
+  "field": "<Rarity>k__BackingField",
+  "old": 48
+ },
+ "desc_ammo_fn": {
+  "status": "ok",
+  "value": 104,
+  "static": false,
+  "cls": "Models.References.Inventory.InventoryItemDescription",
+  "field": "<AmmoFunc>k__BackingField",
+  "old": 104
+ },
+ "desc_price_fn": {
+  "status": "ok",
+  "value": 120,
+  "static": false,
+  "cls": "Models.References.Inventory.InventoryItemDescription",
+  "field": "<BasePriceFunc>k__BackingField",
+  "old": 120
+ },
+ "desc_sell_fn": {
+  "status": "ok",
+  "value": 128,
+  "static": false,
+  "cls": "Models.References.Inventory.InventoryItemDescription",
+  "field": "<SellPriceModifierFunc>k__BackingField",
+  "old": 128
+ },
+ "delegate_target": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "System.Delegate",
+  "field": "m_target",
+  "old": 32
+ },
+ "enum_list": {
+  "status": "special",
+  "desc": "GenericLayout(ReadOnlyEnum`1._items)",
+  "old": 16
+ },
+ "w_containers": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_containers",
+  "old": 32
+ },
+ "w_vehicles": {
+  "status": "ok",
+  "value": 88,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_vehicles",
+  "old": 88
+ },
+ "w_cars": {
+  "status": "ok",
+  "value": 96,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_cars",
+  "old": 96
+ },
+ "car_desc": {
+  "status": "ok",
+  "value": 120,
+  "static": false,
+  "cls": "Models.Models.Car.CarModel",
+  "field": "<Description>k__BackingField",
+  "old": 120
+ },
+ "w_static_loot": {
+  "status": "ok",
+  "value": 152,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_staticLootObjects",
+  "old": 152
+ },
+ "w_random_loot": {
+  "status": "ok",
+  "value": 160,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_randomLootObjects",
+  "old": 160
+ },
+ "w_cargos": {
+  "status": "ok",
+  "value": 200,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_cargos",
+  "old": 200
+ },
+ "w_safes": {
+  "status": "ok",
+  "value": 272,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_safeDoors",
+  "old": 272
+ },
+ "w_container_inv": {
+  "status": "ok",
+  "value": 360,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_containerInventories",
+  "old": 360
+ },
+ "w_grenades": {
+  "status": "ok",
+  "value": 416,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_grenades",
+  "old": 416
+ },
+ "w_events": {
+  "status": "ok",
+  "value": 608,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_locationEventCargoSpawnPoints",
+  "old": 608
+ },
+ "w_cash": {
+  "status": "ok",
+  "value": 616,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_cashLootNodes",
+  "old": 616
+ },
+ "c_desc": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.Container.ContainerModel",
+  "field": "<Description>k__BackingField",
+  "old": 24
+ },
+ "c_pos": {
+  "status": "ok",
+  "value": 40,
+  "static": false,
+  "cls": "Models.Models.Container.ContainerModel",
+  "field": "<PositionModel>k__BackingField",
+  "old": 40
+ },
+ "c_unlock": {
+  "status": "ok",
+  "value": 48,
+  "static": false,
+  "cls": "Models.Models.Container.ContainerModel",
+  "field": "<UnlockState>k__BackingField",
+  "old": 48
+ },
+ "c_empty": {
+  "status": "ok",
+  "value": 56,
+  "static": false,
+  "cls": "Models.Models.Container.ContainerModel",
+  "field": "<IsEmpty>k__BackingField",
+  "old": 56
+ },
+ "c_drill": {
+  "status": "ok",
+  "value": 64,
+  "static": false,
+  "cls": "Models.Models.Container.ContainerModel",
+  "field": "<DrillEndTs>k__BackingField",
+  "old": 64
+ },
+ "c_inv_id": {
+  "status": "ok",
+  "value": 36,
+  "static": false,
+  "cls": "Models.References.Container.LocationContainerDescription",
+  "field": "<InventoryEntityId>k__BackingField",
+  "old": 36
+ },
+ "cinv_inventory": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.ContainerEntityInventory.ContainerEntityInventoryModel",
+  "field": "<Inventory>k__BackingField",
+  "old": 24
+ },
+ "veh_transform": {
+  "status": "ok",
+  "value": 40,
+  "static": false,
+  "cls": "Models.Models.Vehicle.VehicleModel",
+  "field": "<Transform>k__BackingField",
+  "old": 40
+ },
+ "veh_owner": {
+  "status": "ok",
+  "value": 64,
+  "static": false,
+  "cls": "Models.Models.Vehicle.VehicleModel",
+  "field": "<CharacterOwner>k__BackingField",
+  "old": 64
+ },
+ "veh_role": {
+  "status": "ok",
+  "value": 80,
+  "static": false,
+  "cls": "Models.Models.Vehicle.VehicleModel",
+  "field": "<OwnerRole>k__BackingField",
+  "old": 80
+ },
+ "veh_cargo": {
+  "status": "ok",
+  "value": 232,
+  "static": false,
+  "cls": "Models.Models.Vehicle.VehicleModel",
+  "field": "<HasCargo>k__BackingField",
+  "old": 232
+ },
+ "veh_trunk": {
+  "status": "ok",
+  "value": 272,
+  "static": false,
+  "cls": "Models.Models.Vehicle.VehicleModel",
+  "field": "<TrunkOpenedModel>k__BackingField",
+  "old": 272
+ },
+ "veh_type": {
+  "status": "ok",
+  "value": 280,
+  "static": false,
+  "cls": "Models.Models.Vehicle.VehicleModel",
+  "field": "<VehicleType>k__BackingField",
+  "old": 280
+ },
+ "veh_unowned": {
+  "status": "ok",
+  "value": 144,
+  "static": false,
+  "cls": "Models.Models.Vehicle.VehicleModel",
+  "field": "<IsUnowned>k__BackingField",
+  "old": 144
+ },
+ "veh_rented": {
+  "status": "ok",
+  "value": 288,
+  "static": false,
+  "cls": "Models.Models.Vehicle.VehicleModel",
+  "field": "<IsRented>k__BackingField",
+  "old": 288
+ },
+ "owner_pub": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.VehicleOwner.VehicleOwnerModel",
+  "field": "_ownerPublicId",
+  "old": 16
+ },
+ "slot_pub": {
+  "status": "ok",
+  "value": 40,
+  "static": false,
+  "cls": "Models.Data.BattleCharacterSlotData",
+  "field": "<PublicId>k__BackingField",
+  "old": 40
+ },
+ "item_in_hands": {
+  "status": "ok",
+  "value": 368,
+  "static": false,
+  "cls": "Models.Models.BattleCharacter.BattleCharacterModel",
+  "field": "<ItemInHandsModel>k__BackingField",
+  "old": 368
+ },
+ "bc_sprint": {
+  "status": "ok",
+  "value": 328,
+  "static": false,
+  "cls": "Models.Models.BattleCharacter.BattleCharacterModel",
+  "field": "<IsSprintingModel>k__BackingField",
+  "old": 328
+ },
+ "bc_click": {
+  "status": "ok",
+  "value": 456,
+  "static": false,
+  "cls": "Models.Models.BattleCharacter.BattleCharacterModel",
+  "field": "<WeaponClickTickIndex>k__BackingField",
+  "old": 456
+ },
+ "bc_reload": {
+  "status": "ok",
+  "value": 344,
+  "static": false,
+  "cls": "Models.Models.BattleCharacter.BattleCharacterModel",
+  "field": "<WeaponReload>k__BackingField",
+  "old": 344
+ },
+ "bc_crouch": {
+  "status": "ok",
+  "value": 352,
+  "static": false,
+  "cls": "Models.Models.BattleCharacter.BattleCharacterModel",
+  "field": "<CrouchModel>k__BackingField",
+  "old": 352
+ },
+ "bc_armor": {
+  "status": "ok",
+  "value": 440,
+  "static": false,
+  "cls": "Models.Models.BattleCharacter.BattleCharacterModel",
+  "field": "<HasArmor>k__BackingField",
+  "old": 440
+ },
+ "bc_vehicle": {
+  "status": "ok",
+  "value": 464,
+  "static": false,
+  "cls": "Models.Models.BattleCharacter.BattleCharacterModel",
+  "field": "<InVehicleModel>k__BackingField",
+  "old": 464
+ },
+ "bc_arrest": {
+  "status": "ok",
+  "value": 600,
+  "static": false,
+  "cls": "Models.Models.BattleCharacter.BattleCharacterModel",
+  "field": "<ArrestTargetModel>k__BackingField",
+  "old": 600
+ },
+ "bc_melee": {
+  "status": "ok",
+  "value": 656,
+  "static": false,
+  "cls": "Models.Models.BattleCharacter.BattleCharacterModel",
+  "field": "<MeleeAttackModel>k__BackingField",
+  "old": 656
+ },
+ "bc_knock": {
+  "status": "ok",
+  "value": 672,
+  "static": false,
+  "cls": "Models.Models.BattleCharacter.BattleCharacterModel",
+  "field": "<KnockoutModel>k__BackingField",
+  "old": 672
+ },
+ "ko_phase": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.Knockout.KnockoutModel",
+  "field": "_knockoutPhase",
+  "old": 24
+ },
+ "ko_end": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.Knockout.KnockoutModel",
+  "field": "_endTs",
+  "old": 16
+ },
+ "ko_surrender": {
+  "status": "ok",
+  "value": 112,
+  "static": false,
+  "cls": "Models.Models.Knockout.KnockoutModel",
+  "field": "<IsSurrendered>k__BackingField",
+  "old": 112
+ },
+ "cr_down": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.Crouch.CrouchModel",
+  "field": "_isCrouching",
+  "old": 16
+ },
+ "wr_state": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.WeaponReload.WeaponReloadModel",
+  "field": "_state",
+  "old": 16
+ },
+ "mel_hit": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.MeleeAttack.MeleeAttackModel",
+  "field": "_hitTs",
+  "old": 16
+ },
+ "inv_ent": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.InVehicle.InVehicleModel",
+  "field": "_entityId",
+  "old": 16
+ },
+ "arr_state": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.ArrestTarget.ArrestTargetModel",
+  "field": "_arrestState",
+  "old": 16
+ },
+ "item_wrap": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.InventoryItemModel.InventorySlotItemModel",
+  "field": "_data",
+  "old": 16
+ },
+ "item_data": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.InventoryItemModel.InventorySlotItemModel",
+  "field": "_data",
+  "old": 16
+ },
+ "ident_id": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Framework.Core.Identified.Identified",
+  "field": "<Id>k__BackingField",
+  "old": 16
+ },
+ "rdm_models": {
+  "status": "special",
+  "desc": "GenericLayout(ReadOnlyDictionaryModel`2._models)",
+  "old": 16
+ },
+ "dm_value": {
+  "status": "special",
+  "desc": "GenericLayout(DescriptionModel`1.<Value>)",
+  "old": 16
+ },
+ "pm_data": {
+  "status": "special",
+  "desc": "GenericLayout(PrimitiveModel`1._data)",
+  "old": 16
+ },
+ "w_loots": {
+  "status": "ok",
+  "value": 56,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_loots",
+  "old": 56
+ },
+ "w_vloots": {
+  "status": "ok",
+  "value": 64,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_vehicleLoots",
+  "old": 64
+ },
+ "w_vtrunks": {
+  "status": "ok",
+  "value": 192,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_vehicleTrunks",
+  "old": 192
+ },
+ "w_storage_by_inv": {
+  "status": "ok",
+  "value": 952,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_storageByInventory",
+  "old": 936
+ },
+ "w_storage_inv": {
+  "status": "ok",
+  "value": 304,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_storageInventories",
+  "old": 304
+ },
+ "w_plot_by_inv": {
+  "status": "ok",
+  "value": 960,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_plotContainerByInventory",
+  "old": 944
+ },
+ "w_plot_inv": {
+  "status": "ok",
+  "value": 312,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_plotContainerInventories",
+  "old": 312
+ },
+ "w_shelvings": {
+  "status": "ok",
+  "value": 328,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_shelvings",
+  "old": 328
+ },
+ "w_loot_inv": {
+  "status": "ok",
+  "value": 352,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_lootInventories",
+  "old": 352
+ },
+ "w_vloot_inv": {
+  "status": "ok",
+  "value": 368,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_vehicleLootInventories",
+  "old": 368
+ },
+ "w_furn": {
+  "status": "ok",
+  "value": 544,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_furnitureLoots",
+  "old": 544
+ },
+ "w_furn_inv": {
+  "status": "ok",
+  "value": 552,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_furnitureLootEntityInventories",
+  "old": 552
+ },
+ "w_bloot": {
+  "status": "ok",
+  "value": 568,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_buildingLoots",
+  "old": 568
+ },
+ "w_bloot_inv": {
+  "status": "ok",
+  "value": 576,
+  "static": false,
+  "cls": "Models.Models.WorldEntities.WorldEntitiesModel",
+  "field": "_builderLootEntityInventories",
+  "old": 576
+ },
+ "im_slots": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.InventoryModel.InventoryModel",
+  "field": "<Slots>k__BackingField",
+  "old": 24
+ },
+ "ism_item": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.InventorySlotModel.InventorySlotModel",
+  "field": "<ItemModel>k__BackingField",
+  "old": 24
+ },
+ "isi_data": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.InventoryItemModel.InventorySlotItemModel",
+  "field": "_data",
+  "old": 16
+ },
+ "desc_stack": {
+  "status": "ok",
+  "value": 52,
+  "static": false,
+  "cls": "Models.References.Inventory.InventoryItemDescription",
+  "field": "<IsStackable>k__BackingField",
+  "old": 52
+ },
+ "desc_dur": {
+  "status": "ok",
+  "value": 144,
+  "static": false,
+  "cls": "Models.References.Inventory.InventoryItemDescription",
+  "field": "<Durability>k__BackingField",
+  "old": 144
+ },
+ "desc_has_dur": {
+  "status": "ok",
+  "value": 148,
+  "static": false,
+  "cls": "Models.References.Inventory.InventoryItemDescription",
+  "field": "<HasDurability>k__BackingField",
+  "old": 148
+ },
+ "ammo_base": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.References.Inventory.AmmoDescription",
+  "field": "<BasePrice>k__BackingField",
+  "old": 32
+ },
+ "ammo_mod_fn": {
+  "status": "ok",
+  "value": 40,
+  "static": false,
+  "cls": "Models.References.Inventory.AmmoDescription",
+  "field": "<SellPriceModifierFunc>k__BackingField",
+  "old": 40
+ },
+ "isp_mod": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.References.Inventory.InventoryItemSellPriceModifier",
+  "field": "<Modifier>k__BackingField",
+  "old": 32
+ },
+ "dc_mod": {
+  "status": "class_missing",
+  "cls": "Models.ReferencesProject.Descriptions.Inventory.InventoryItemDescriptions+<>c__DisplayClass3_0",
+  "field": "sellPriceModifier",
+  "old": 16
+ },
+ "dc_ammo": {
+  "status": "class_missing",
+  "cls": "Models.ReferencesProject.Descriptions.Inventory.InventoryItemDescriptions+<>c__DisplayClass3_0",
+  "field": "ammo",
+  "old": 56
+ },
+ "lo_taken": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.LootObjectModel.LootObjectModel",
+  "field": "_isTaken",
+  "old": 16
+ },
+ "slo_desc": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.LootObjectModel.Static.StaticLootObjectModel",
+  "field": "<Description>k__BackingField",
+  "old": 24
+ },
+ "rlo_item": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.LootObjectModel.Random.RandomLootObjectModel",
+  "field": "_item",
+  "old": 24
+ },
+ "rlo_desc": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.Models.LootObjectModel.Random.RandomLootObjectModel",
+  "field": "<Description>k__BackingField",
+  "old": 32
+ },
+ "slod_fn": {
+  "status": "ok",
+  "value": 40,
+  "static": false,
+  "cls": "Models.References.LootObject.StaticLootObjectDescription",
+  "field": "<LootObjectItemDescriptionFunc>k__BackingField",
+  "old": 40
+ },
+ "slod_pos": {
+  "status": "ok",
+  "value": 48,
+  "static": false,
+  "cls": "Models.References.LootObject.StaticLootObjectDescription",
+  "field": "<Position>k__BackingField",
+  "old": 48
+ },
+ "rlod_pos": {
+  "status": "ok",
+  "value": 36,
+  "static": false,
+  "cls": "Models.References.LootObject.RandomLootObjectDescription",
+  "field": "<Position>k__BackingField",
+  "old": 36
+ },
+ "loid_item_fn": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.References.LootObject.LootObjectItemDescription",
+  "field": "<ItemDescriptionFunc>k__BackingField",
+  "old": 32
+ },
+ "loid_count": {
+  "status": "ok",
+  "value": 40,
+  "static": false,
+  "cls": "Models.References.LootObject.LootObjectItemDescription",
+  "field": "<Count>k__BackingField",
+  "old": 40
+ },
+ "loid_dur": {
+  "status": "ok",
+  "value": 44,
+  "static": false,
+  "cls": "Models.References.LootObject.LootObjectItemDescription",
+  "field": "<Durability>k__BackingField",
+  "old": 44
+ },
+ "loot_tr": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.Models.LootModel.LootModel",
+  "field": "<Transform>k__BackingField",
+  "old": 32
+ },
+ "loot_role": {
+  "status": "ok",
+  "value": 56,
+  "static": false,
+  "cls": "Models.Models.LootModel.LootModel",
+  "field": "<Role>k__BackingField",
+  "old": 56
+ },
+ "tr_x": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.TransformModel.TransformModel",
+  "field": "_x",
+  "old": 16
+ },
+ "tr_y": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.TransformModel.TransformModel",
+  "field": "_y",
+  "old": 24
+ },
+ "tr_z": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.Models.TransformModel.TransformModel",
+  "field": "_z",
+  "old": 32
+ },
+ "li_name": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.LootEntityInventory.LootEntityInventoryModel",
+  "field": "<Name>k__BackingField",
+  "old": 24
+ },
+ "li_inv": {
+  "status": "ok",
+  "value": 48,
+  "static": false,
+  "cls": "Models.Models.LootEntityInventory.LootEntityInventoryModel",
+  "field": "<Inventory>k__BackingField",
+  "old": 48
+ },
+ "vl_tr": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.Models.VehicleLootModel.VehicleLootModel",
+  "field": "<Transform>k__BackingField",
+  "old": 32
+ },
+ "vli_inv": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.VehicleLootEntityInventory.VehicleLootEntityInventoryModel",
+  "field": "<Inventory>k__BackingField",
+  "old": 24
+ },
+ "vli_nick": {
+  "status": "ok",
+  "value": 48,
+  "static": false,
+  "cls": "Models.Models.VehicleLootEntityInventory.VehicleLootEntityInventoryModel",
+  "field": "<OwnerNickname>k__BackingField",
+  "old": 48
+ },
+ "vt_inv": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.Models.VehicleTrunk.VehicleTrunkModel",
+  "field": "<Inventory>k__BackingField",
+  "old": 32
+ },
+ "vt_nick": {
+  "status": "ok",
+  "value": 64,
+  "static": false,
+  "cls": "Models.Models.VehicleTrunk.VehicleTrunkModel",
+  "field": "<OwnerNickname>k__BackingField",
+  "old": 64
+ },
+ "lcd_cd_fn": {
+  "status": "ok",
+  "value": 40,
+  "static": false,
+  "cls": "Models.References.Container.LocationContainerDescription",
+  "field": "<ContainerDescriptionFunc>k__BackingField",
+  "old": 40
+ },
+ "lcd_pos": {
+  "status": "ok",
+  "value": 48,
+  "static": false,
+  "cls": "Models.References.Container.LocationContainerDescription",
+  "field": "<Position>k__BackingField",
+  "old": 48
+ },
+ "sb_desc": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.Models.StorageBox.StorageBoxModel",
+  "field": "<DescriptionModel>k__BackingField",
+  "old": 32
+ },
+ "sb_empty": {
+  "status": "ok",
+  "value": 56,
+  "static": false,
+  "cls": "Models.Models.StorageBox.StorageBoxModel",
+  "field": "<IsEmpty>k__BackingField",
+  "old": 56
+ },
+ "sbi_inv": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.StorageBoxInventory.StorageBoxInventoryModel",
+  "field": "<InventoryModel>k__BackingField",
+  "old": 24
+ },
+ "lsd_pos": {
+  "status": "ok",
+  "value": 52,
+  "static": false,
+  "cls": "Models.References.Storage.LocationStorageDescription",
+  "field": "<Position>k__BackingField",
+  "old": 52
+ },
+ "lsd_desc": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.References.Storage.LocationStorageDescription",
+  "field": "<Description>k__BackingField",
+  "old": 24
+ },
+ "pc_pos": {
+  "status": "ok",
+  "value": 56,
+  "static": false,
+  "cls": "Models.Models.PlotContainer.PlotContainerModel",
+  "field": "<InteractPositionModel>k__BackingField",
+  "old": 56
+ },
+ "pc_empty": {
+  "status": "ok",
+  "value": 64,
+  "static": false,
+  "cls": "Models.Models.PlotContainer.PlotContainerModel",
+  "field": "<IsEmpty>k__BackingField",
+  "old": 64
+ },
+ "pci_inv": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.PlotContainerInventory.PlotContainerInventoryModel",
+  "field": "<InventoryModel>k__BackingField",
+  "old": 24
+ },
+ "sh_desc": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.Shelving.ShelvingModel",
+  "field": "<DescriptionModel>k__BackingField",
+  "old": 24
+ },
+ "sh_cargo": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.Models.Shelving.ShelvingModel",
+  "field": "<CargoInventoryModel>k__BackingField",
+  "old": 32
+ },
+ "lshd_pos": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.References.Shelving.LocationShelvingDescription",
+  "field": "<Position>k__BackingField",
+  "old": 32
+ },
+ "lshd_desc": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.References.Shelving.LocationShelvingDescription",
+  "field": "<Description>k__BackingField",
+  "old": 24
+ },
+ "cim_slots": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.CargoInventory.CargoInventoryModel",
+  "field": "_slots",
+  "old": 16
+ },
+ "cis_cargo": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.CargoInventorySlot.CargoInventorySlotModel",
+  "field": "_cargo",
+  "old": 16
+ },
+ "cd_desc": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.Data.CargoData",
+  "field": "<Description>k__BackingField",
+  "old": 32
+ },
+ "cdsc_rare": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.References.Cargo.CargoDescription",
+  "field": "<Rare>k__BackingField",
+  "old": 32
+ },
+ "fl_pos": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.FurnitureLoot.FurnitureLootModel",
+  "field": "<PositionModel>k__BackingField",
+  "old": 24
+ },
+ "fl_fid": {
+  "status": "ok",
+  "value": 80,
+  "static": false,
+  "cls": "Models.Models.FurnitureLoot.FurnitureLootModel",
+  "field": "<FurnitureId>k__BackingField",
+  "old": 80
+ },
+ "sp_x": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.SetPosition.SetPositionModel",
+  "field": "_x",
+  "old": 16
+ },
+ "sp_y": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.SetPosition.SetPositionModel",
+  "field": "_y",
+  "old": 24
+ },
+ "sp_z": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.Models.SetPosition.SetPositionModel",
+  "field": "_z",
+  "old": 32
+ },
+ "fli_name": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.FurnitureLootEntityInventory.FurnitureLootEntityInventoryModel",
+  "field": "<Name>k__BackingField",
+  "old": 24
+ },
+ "fli_pages": {
+  "status": "ok",
+  "value": 40,
+  "static": false,
+  "cls": "Models.Models.FurnitureLootEntityInventory.FurnitureLootEntityInventoryModel",
+  "field": "<InventoryPagesModel>k__BackingField",
+  "old": 40
+ },
+ "ipm_inv": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.Models.InventoryPages.InventoryPagesModel",
+  "field": "_inventories",
+  "old": 32
+ },
+ "bl_desc": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.Models.BuildingLoot.BuildingLootModel",
+  "field": "<Description>k__BackingField",
+  "old": 16
+ },
+ "blod_ids": {
+  "status": "ok",
+  "value": 16,
+  "static": false,
+  "cls": "Models.References.BuildingLoot.LocationBuildingLootDescription",
+  "field": "<EntityIds>k__BackingField",
+  "old": 16
+ },
+ "blod_pos": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.References.BuildingLoot.LocationBuildingLootDescription",
+  "field": "<Position>k__BackingField",
+  "old": 24
+ },
+ "blei_inv": {
+  "status": "ok",
+  "value": 20,
+  "static": false,
+  "cls": "Models.References.BuildingLoot.BuildingLootEntityIds",
+  "field": "<InventoryEntityId>k__BackingField",
+  "old": 20
+ },
+ "bli_pages": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Models.Models.BuildingLootEntityInventory.BuilderLootEntityInventoryModel",
+  "field": "<InventoryPagesModel>k__BackingField",
+  "old": 32
+ },
+ "bli_nick": {
+  "status": "ok",
+  "value": 56,
+  "static": false,
+  "cls": "Models.Models.BuildingLootEntityInventory.BuilderLootEntityInventoryModel",
+  "field": "<OwnerNickname>k__BackingField",
+  "old": 56
+ },
+ "bli_desc": {
+  "status": "ok",
+  "value": 24,
+  "static": false,
+  "cls": "Models.Models.BuildingLootEntityInventory.BuilderLootEntityInventoryModel",
+  "field": "<Description>k__BackingField",
+  "old": 24
+ },
+ "view_custom": {
+  "status": "ok",
+  "value": 184,
+  "static": false,
+  "cls": "Game.Battle.EntityModel.BattleCharacter.Views.BattleCharacterEntityView",
+  "field": "<CustomizationView>k__BackingField",
+  "old": 184
+ },
+ "cust_lods": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView",
+  "field": "_lods",
+  "old": 32
+ },
+ "lod_beard": {
+  "status": "class_missing",
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView+LodCharacterView",
+  "field": "_beardSkinned",
+  "old": 32
+ },
+ "lod_brows": {
+  "status": "class_missing",
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView+LodCharacterView",
+  "field": "_brows",
+  "old": 40
+ },
+ "lod_lashes": {
+  "status": "class_missing",
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView+LodCharacterView",
+  "field": "_eyelashes",
+  "old": 48
+ },
+ "lod_body": {
+  "status": "class_missing",
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView+LodCharacterView",
+  "field": "<Body>k__BackingField",
+  "old": 56
+ },
+ "lod_hair": {
+  "status": "class_missing",
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView+LodCharacterView",
+  "field": "<Hair>k__BackingField",
+  "old": 64
+ },
+ "lod_bald": {
+  "status": "class_missing",
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView+LodCharacterView",
+  "field": "<Bald>k__BackingField",
+  "old": 80
+ },
+ "lod_bristle": {
+  "status": "class_missing",
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView+LodCharacterView",
+  "field": "<Bristle>k__BackingField",
+  "old": 104
+ },
+ "lod_head": {
+  "status": "class_missing",
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView+LodCharacterView",
+  "field": "<Head>k__BackingField",
+  "old": 128
+ },
+ "lod_strap": {
+  "status": "class_missing",
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView+LodCharacterView",
+  "field": "<BagStrap>k__BackingField",
+  "old": 136
+ },
+ "lod_bag": {
+  "status": "class_missing",
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView+LodCharacterView",
+  "field": "<Bag>k__BackingField",
+  "old": 144
+ },
+ "lod_mask": {
+  "status": "class_missing",
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView+LodCharacterView",
+  "field": "<Mask>k__BackingField",
+  "old": 160
+ },
+ "cust_body_mats": {
+  "status": "ok",
+  "value": 136,
+  "static": false,
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView",
+  "field": "_bodyMaterialInstances",
+  "old": 136
+ },
+ "cust_head_mat": {
+  "status": "ok",
+  "value": 168,
+  "static": false,
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView",
+  "field": "_headMaterialInstance",
+  "old": 168
+ },
+ "cust_hair_mats": {
+  "status": "ok",
+  "value": 144,
+  "static": false,
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView",
+  "field": "_hairMaterialInstances",
+  "old": 144
+ },
+ "cust_bald_mat": {
+  "status": "ok",
+  "value": 152,
+  "static": false,
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView",
+  "field": "_baldMaterialInstance",
+  "old": 152
+ },
+ "cust_bristle_mat": {
+  "status": "ok",
+  "value": 160,
+  "static": false,
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView",
+  "field": "_bristleMaterialInstance",
+  "old": 160
+ },
+ "cust_brows_mat": {
+  "status": "ok",
+  "value": 120,
+  "static": false,
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView",
+  "field": "_browsMaterialInstance",
+  "old": 120
+ },
+ "rend_get_mats": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Renderer::GetMaterialArray)",
+  "old": 103284336
+ },
+ "rend_set_mats": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Renderer::set_materials)",
+  "old": 103294112
+ },
+ "rend_set_shared": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Renderer::set_sharedMaterial)",
+  "old": 103287920
+ },
+ "mat_set_color": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Material::set_color)",
+  "old": 103423248
+ },
+ "mat_set_shader": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Material::set_shader)",
+  "old": 103425616
+ },
+ "shader_find": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Shader::Find)",
+  "old": 103305936
+ },
+ "mat_get_shader": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Material::get_shader)",
+  "old": 103423056
+ },
+ "mat_set_int": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Material::SetInteger)",
+  "old": 103410704
+ },
+ "mat_set_color_name": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Material::SetColor)",
+  "old": 103406832
+ },
+ "rend_bounds": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Renderer::get_bounds)",
+  "old": 103289376
+ },
+ "rend_enabled": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Renderer::get_enabled)",
+  "old": 103289600
+ },
+ "skin_bake": {
+  "status": "special",
+  "desc": "Method(UnityEngine.SkinnedMeshRenderer::BakeMesh)",
+  "old": 103514976
+ },
+ "skin_root": {
+  "status": "special",
+  "desc": "Method(UnityEngine.SkinnedMeshRenderer::get_rootBone)",
+  "old": 103518144
+ },
+ "mesh_ctor": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Mesh::.ctor)",
+  "old": 103506368
+ },
+ "mesh_readable": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Mesh::get_isReadable)",
+  "old": 103508416
+ },
+ "mesh_vcount": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Mesh::get_vertexCount)",
+  "old": 103510048
+ },
+ "mesh_vstride": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Mesh::GetVertexBufferStride)",
+  "old": 103468880
+ },
+ "mesh_vptr": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Mesh::GetNativeVertexBufferPtr)",
+  "old": 103458928
+ },
+ "mesh_iptr": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Mesh::GetNativeIndexBufferPtr)",
+  "old": 103458736
+ },
+ "mesh_iformat": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Mesh::get_indexFormat)",
+  "old": 103508096
+ },
+ "mesh_icount": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Mesh::GetIndexCount)",
+  "old": 103451440
+ },
+ "comp_transform": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Component::get_transform)",
+  "old": 103728016
+ },
+ "trs_matrix": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Transform::get_localToWorldMatrix)",
+  "old": 104067392
+ },
+ "head_pos": {
+  "status": "ok",
+  "value": 232,
+  "static": false,
+  "cls": "Game.Battle.EntityModel.BattleCharacter.Views.BattleCharacterEntityView",
+  "field": "<HeadPosition>k__BackingField",
+  "old": 232
+ },
+ "movement_view": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Game.Battle.EntityModel.BattleCharacter.Views.BattleCharacterEntityView",
+  "field": "<MovementView>k__BackingField",
+  "old": 32
+ },
+ "move_transform": {
+  "status": "ok",
+  "value": 32,
+  "static": false,
+  "cls": "Game.Battle.EntityModel.BattleCharacter.CharacterMovementView",
+  "field": "_transform",
+  "old": 32
+ },
+ "tr_hier": {
+  "status": "special",
+  "desc": "UnityPlayer.dll(Transform::GetRoot_Injected)",
+  "old": 40
+ },
+ "bone_idx": {
+  "status": "special",
+  "desc": "UnityPlayer.dll(Transform::get_position_Injected)",
+  "old": 48
+ },
+ "hier_list": {
+  "status": "special",
+  "desc": "UnityPlayer.dll(Transform math helper)",
+  "old": 24
+ },
+ "hier_par": {
+  "status": "special",
+  "desc": "UnityPlayer.dll(Transform math helper)",
+  "old": 32
+ },
+ "trs_size": {
+  "status": "special",
+  "desc": "UnityPlayer.dll(Transform math helper)",
+  "old": 48
+ },
+ "hier_ptrs": {
+  "status": "special",
+  "desc": "UnityPlayer.dll(Transform::GetRoot_Injected)",
+  "old": 48
+ },
+ "hier_cnt": {
+  "status": "special",
+  "desc": "UnityPlayer.dll(Transform::internal_getHierarchyCount_Injected)",
+  "old": 40
+ },
+ "arr_len": {
+  "status": "class_missing",
+  "cls": "System.Array+RawData",
+  "field": "Count",
+  "old": 24
+ },
+ "dict_buckets": {
+  "status": "special",
+  "desc": "Disasm(Dictionary::FindEntry)",
+  "old": 16
+ },
+ "cham_ti": {
+  "status": "special",
+  "desc": ".data TypeInfo(UnityEngine.MeshRenderer)",
+  "old": 136303584
+ },
+ "cham_mat": {
+  "status": "ok",
+  "value": 136,
+  "static": false,
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView",
+  "field": "_bodyMaterialInstances",
+  "old": 136
+ },
+ "cham_ctor": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Material::.ctor)",
+  "old": 103419696
+ },
+ "cham_shared": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Renderer::set_sharedMaterial)",
+  "old": 103287920
+ },
+ "cham_beard": {
+  "status": "class_missing",
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView+LodCharacterView",
+  "field": "_beard",
+  "old": 16
+ },
+ "cham_bald_r": {
+  "status": "class_missing",
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView+LodCharacterView",
+  "field": "<BaldRenderer>k__BackingField",
+  "old": 88
+ },
+ "cham_bristle_r": {
+  "status": "class_missing",
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView+LodCharacterView",
+  "field": "<BristleRenderer>k__BackingField",
+  "old": 112
+ },
+ "cham_upd": {
+  "status": "special",
+  "desc": "Method(Game.Battle.BattleEntitiesUpdater::CreateBattleCharacter)",
+  "old": 9660176
+ },
+ "cham_custom": {
+  "status": "special",
+  "desc": "Method(Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView::Customize)",
+  "old": 57097680
+ },
+ "cham_model": {
+  "status": "ok",
+  "value": 216,
+  "static": false,
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView",
+  "field": "_model",
+  "old": 216
+ },
+ "cham_color": {
+  "status": "ok",
+  "value": 208,
+  "static": false,
+  "cls": "Game.Global.SkinCenter.Customization.Views.CharacterCustomizationView",
+  "field": "_customizationColorModel",
+  "old": 208
+ },
+ "cham_queue": {
+  "status": "special",
+  "desc": "Method(UnityEngine.Material::set_renderQueue)",
+  "old": 103425360
+ },
+ "cham_mat_ti": {
+  "status": "special",
+  "desc": ".data TypeInfo(UnityEngine.Material)",
+  "old": 136268568
+ },
+ "cham_skin_ti": {
+  "status": "special",
+  "desc": ".data TypeInfo(UnityEngine.SkinnedMeshRenderer)",
+  "old": 136758272
+ },
+ "cham_mesh_ti": {
+  "status": "special",
+  "desc": ".data TypeInfo(UnityEngine.Mesh)",
+  "old": 136297408
+ },
+ "cham_res_ti": {
+  "status": "special",
+  "desc": ".data TypeInfo(UnityEngine.ResourcesAPI)",
+  "old": 136365080
+ }
+}

@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+
+# build outputs and debug artifacts
+*.obj
+*.pdb
+*.log
+*.tmp
+*.dump
+*.dmp
+build/
+dist/
+out/
+
+# local dumps / caches
+dumps/
+cache/
+preview_tmp/
+node_modules/
