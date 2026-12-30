@@ -290,24 +290,350 @@ No local file stores “you are banned”; refusal manifests as launcher errors,
 
 ## 9. Launcher refusal keys (pre-trace)
 
-62+ `launcher_error.error_*` strings block start before match telemetry — kernel debug, forbidden driver, virtual machine, patched EAC binaries, etc. [`13_fortnite_eac_detections_digest.md`](13_fortnite_eac_detections_digest.md) §3.
+These block **before** in-match telemetry. They are **not** the same as a backend ban, but they prove EAC examined the host and often leave **log lines** anyway.
+
+### 9.1 `launcher_error.*` (packed launcher strings, Dec 2026 pin) `[byte]`
+
+```
+error_already_running              error_patched
+error_another_launcher             error_patched_boot_loader
+error_bad_exe_format               error_process_crash
+error_bitset_64                    error_safe_mode
+error_case_sensitive_game_path     error_service_update_timeout
+error_certificate_validation       error_set_environment_variables
+error_configuration_validation     error_start
+error_debugger                     error_uncpath_forbidden
+error_deleted_driver               error_unknown_game
+error_disk_space                   error_unknown_process
+error_dotlocal                     error_unrecognized_blacklisted_driver
+error_driver_handle                error_unsigned_driver
+error_driver_verifier_enabled      error_unsupported_arm64
+error_dtrace_enabled               error_win10_22h2_required
+error_failed_path_query            success_loaded
+error_failed_to_execute
+error_forbidden_driver
+error_forbidden_tool
+error_game_running
+error_game_security_violation
+error_generic / error_generic_ex
+error_incompatible_driver_version
+error_incompatible_service
+error_instance_count_limit
+error_kernel_debug
+error_kernel_dse
+error_kernel_modified
+error_memory / error_memory_ex
+```
+
+### 9.2 `setup_error.*`
+
+```
+error_encrypted    — EFS-encrypted install folder
+error_not_installed
+error_rights       — elevation required
+error_service_ex
+```
+
+### 9.3 `game_error.*`
+
+```
+error_missing_secure_core_feature
+error_tool_forbidden
+error_virtual
+```
+
+### 9.4 In-game / integrity `game_error` family (agent) `[byte/inf]`
+
+From digest — local kick strings, not exhaustive:
+
+`corrupted_memory` · `module_forbidden` · `tool_forbidden` · `violation` · `virtual` · `file_version` · `certificate_revoked` · `system_configuration` · `system_version` · `executable_not_hashed`
+
+### 9.5 User-visible driver prose (launcher)
+
+```
+"The driver {0} is loaded but its file is missing..."
+"The driver {0} is loaded without valid signature..."
+```
+
+Maps to **manual-map / kdmapper-class** drivers still resident in kernel memory.
+
+See [`10_cheat_architectures.md`](10_cheat_architectures.md) Part 1.6 for trigger notes (`error_dotlocal`, `error_dtrace_enabled`, etc.).
 
 ---
 
-## 10. Quick audit (read-only PowerShell)
+## 10. Session launch timeline — what gets touched when
+
+Use this for **temporal** DFIR (“what existed only while the game was running”).
+
+| Phase | Process | Artifacts created or updated |
+|-------|---------|------------------------------|
+| 1 | `EpicGamesLauncher.exe` | Launcher logs, download cache, may start EAC service |
+| 2 | `FortniteClient-Win64-Shipping_EAC_EOS.exe` | Prefetch, launcher_error checks, CDN module fetch |
+| 3 | `EasyAntiCheat_EOS.exe` (service) | Pipe server, shared section, `ErrRpt_*` on init/crash paths |
+| 4 | `NtLoadDriver` → `EasyAntiCheat_EOS.sys` | **Transient** kernel load; `ErrRpt_LastInitInfo1/2` updated `[byte]` |
+| 5 | Game + `EasyAntiCheat_EOS.dll` agent | EACP traffic, `REPORT_*`, local logs, input stats |
+| 6 | Exit / crash | `ErrRpt_GameCrash*`, WER queue, minidump under `Saved\Crashes` |
+
+**At rest after exit:** kernel driver **gone** from SCM; **ErrRpt** + Shimcache + Prefetch + Amcache **remain**.
+
+---
+
+## 11. `Settings.json` (per-install EAC config)
+
+Path:
+
+```
+<Fortnite>\FortniteGame\Binaries\Win64\EasyAntiCheat\Settings.json
+```
+
+Corpus pin: **352 bytes**, **10 flat string-typed keys** (4 boolean-as-string) `[byte]` in [`09_cleaner_ban_traces.md`](09_cleaner_ban_traces.md). Treat as **install fingerprint** — survives some repairs; re-validate key names on each binary pin.
+
+---
+
+## 12. Log formats and filenames
+
+### 12.1 `anticheatlauncher.log` grammar `[byte]`
+
+```
+[HH:MM:SS:mmm] [Platform] [Component] [Level] <message>
+```
+
+Documented as **HWID/PII-free** on reference host (no MachineGuid, disk serial, MAC, EpicAccountId in that file) `[byte]`.
+
+Known codes cited in corpus: success **301** (`Easy Anti-Cheat successfully loaded in-game`); blacklist examples **206** with opaque tokens / `WinPmem`-class strings.
+
+### 12.2 Epic EAC program logs
+
+```
+C:\ProgramData\Epic\EasyAntiCheat\Logs\
+```
+
+Session/component structured lines; correlate with launcher `Data\Logs\`.
+
+### 12.3 Fortnite client logs
+
+```
+%LOCALAPPDATA%\FortniteGame\Saved\Logs\FortniteLog*.log
+```
+
+UE logging — build version, session, errors; Epic can correlate with backend `SessionId` / `BuildId` `[ext]`.
+
+### 12.4 Service account log
+
+```
+C:\Windows\SysWOW64\config\systemprofile\AppData\Roaming\EasyAntiCheat\service.log
+```
+
+Written from **service context** (different principal than your user logs).
+
+---
+
+## 13. `prod-fn` CDN deployment cache (Roaming)
+
+```
+%APPDATA%\Roaming\EasyAntiCheat\prod-fn\<deployment-id>\
+```
+
+Holds **CDN-pinned** EAC modules (`easyanticheat_x64.eac`, packed agent, `pbrules.bin` drops) `[byte]` digest §7. **`deployment-id`** and blob hashes change when Epic ships anti-cheat updates **without** a Fortnite content patch.
+
+Research row should record:
+
+- deployment folder name  
+- file names + SHA256 per pin  
+- last-write time (USN / `$MFT` if disputing tampering)
+
+---
+
+## 14. `pbrules.bin` — live rules artifact
+
+Shipped inside packed module; decrypted with AES-GCM + RSA + Zstd (`0x28B52FFD` magic) `[byte]`.
+
+| Section type | Enforces against |
+|--------------|------------------|
+| `0x01` / `0x02` | Process name / path |
+| `0x03` / `0x04` | Module SHA256 / PE signature |
+| `0x20` / `0x21` | Window class / title |
+| `0x30`–`0x32` | Driver pattern / name / signer |
+| `0x40` / `0x50` | Strings / byte patterns (ImGui, mappers) |
+| `0x60` | Signer whitelist |
+| `0x70` / `0x71` | SMBIOS/BIOS |
+| `0x80` | Aimbot HID drivers |
+
+On-disk copy under `prod-fn` is a **trace** that this machine received rule set revision *N*.
+
+---
+
+## 15. Agent ↔ service protocol (trace in memory & dumps)
+
+| Element | Detail |
+|---------|--------|
+| Pipe | `\\.\pipe\EACP` (verify exact name on pin) |
+| Section | `Global\EasyAntiCheat_EOSBin` (~64 KiB) |
+| Framing | AES-GCM + RSA session signing `[byte]` |
+| Agent → service | `HEARTBEAT`, `REPORT_FLAG`, `REPORT_MODULE_LIST`, `REPORT_VAD`, `REPORT_DRIVERS`, `REPORT_CALLBACKS`, `REPORT_SCREENSHOT`, `REPORT_INPUT_STATS`, `REPORT_ENV_DRIFT`, `PIPE_LOG`, `BAIL` |
+| Service → agent | `RULES_UPDATE`, `REQUEST_SCAN`, `REQUEST_SCREENSHOT`, `KICK`, `HARD_KILL`, `REMOTE_MODULE_LOAD` |
+
+Paged to **pagefile/hiberfil** `[inf]`; recoverable in WER/minidumps of service or game.
+
+---
+
+## 16. `env_worker` drift — what “clean logs” does not reset
+
+Every **~30s** the agent compares live machine state to prior sessions `[byte]`:
+
+| Signal class | Examples |
+|--------------|----------|
+| SMBIOS / firmware | UUID, board serial drift vs. last telemetry |
+| Network | Permanent MAC, ARP history |
+| Disk | Volume serial, SMART-class ids |
+| Registry | `MachineGuid`, install markers |
+| GPU / display | DXGI LUID, EDID cache |
+
+**Deleting logs** does not rewind live collectors — next launch still sees current HW unless spoofed ([`23_spoofer_layers_fortnite_eac.md`](23_spoofer_layers_fortnite_eac.md)).
+
+---
+
+## 17. Fortnite `Saved\` — high-value user files
+
+| Path | Typical contents |
+|------|------------------|
+| `Config\WindowsClient\GameUserSettings.ini` | Resolution, DXGI fullscreen mode, HUD |
+| `Config\WindowsClient\Input.ini` | Binds |
+| `Config\WindowsClient\Game.ini` | Engine toggles |
+| `Cloud\` | Cloud-save blobs tied to account |
+| `Crashes\` | `*.dmp`, `*.runtime-xml` with module list |
+| `Demos\` | Replay headers (build version) |
+| `PersistentDownloadDir\` | Manifests, staged patches |
+| `Logs\` | Session timeline |
+| `LMS\` | Learning manager caches |
+| `webcache\` | Embedded browser storage |
+
+`Intermediate\` (outside `Saved\`) — **DDC shaders**, derived data; can reveal GPU + build pairing.
+
+---
+
+## 18. Epic launcher — additional paths
+
+```
+%LOCALAPPDATA%\EpicGamesLauncher\Saved\webcache_*\Default\Cookies
+%LOCALAPPDATA%\EpicGamesLauncher\Saved\webcache_*\Default\Local Storage\
+%LOCALAPPDATA%\EpicGamesLauncher\Saved\Config\Windows\GameUserSettings.ini
+C:\ProgramData\Epic\EpicGamesLauncher\Data\Manifests\
+C:\Program Files (x86)\Epic Games\Launcher\Portal\Logs\
+C:\Program Files (x86)\Epic Games\Launcher\Portal\Config\
+```
+
+`DeviceIdCache` — binary cache Epic uses for **device identity** on auth `[ext]`; treat as sensitive in appeals.
+
+---
+
+## 19. Kernel / driver forensic residues
+
+Even without persistent `Services\EasyAntiCheat_EOSSys`:
+
+| Surface | Why it matters |
+|---------|----------------|
+| Code Integrity log | Transient driver load events |
+| `ErrRpt_LastInitInfo1` | Last known **kernel VA** of mapped driver image |
+| Pool / crash dumps | Driver code fragment if bugchecked during session |
+| DriverStore | If an INF ever staged EAC-related packages |
+
+---
+
+## 20. Telemetry field glossary (client half) `[byte]`
+
+Common JSON-ish keys in AntiCheat / DataRouter payloads:
+
+`entId` · `SessionId` · `BuildId` · `OSName` · `OSVer` · EOS sandbox/deployment GUIDs · product user ids `[ext]`
+
+Endpoints (representative):
+
+```
+https://api.epicgames.dev/telemetry/data/datarouter/api/v1/public/data?AppID=EOSSDK.AntiCheatExt.Service&...
+https://datarouter.ol.epicgames.com/...AppID=easyanticheat...
+```
+
+Backend joins sessions → accounts → HWID hashes → ban list **[inf]** [`13`](13_fortnite_eac_detections_digest.md) §8.
+
+---
+
+## 21. Correlation matrix (who reads what)
+
+| Artifact | Launcher | Service | Agent | Driver | Epic backend |
+|----------|:--------:|:-------:|:-----:|:------:|:------------:|
+| Prefetch / Amcache | — | — | — | — | — (DFIR only) |
+| `ErrRpt_*` | read | write |间接 | write | inf |
+| `prod-fn` blobs | write | read | read | — | version pin |
+| `MachineGuid` | read | read | read | read | yes |
+| Shimcache | read | read | read | — | inf |
+| Fortnite `Saved\Logs` | — | — | — | — | yes |
+| TPM quote status | read | attest | — | — | yes |
+| SRUM network | — | — | — | — | inf |
+
+---
+
+## 22. Alternate install roots
+
+Epic allows non-default library paths. Also hunt:
+
+```
+D:\Epic Games\Fortnite\
+E:\Games\Fortnite\
+\\server\share\Fortnite\          — blocked by error_uncpath_forbidden when used for game binaries
+```
+
+Shimcache / MUICache store **actual paths executed**, not only default `C:\Program Files\Epic Games\`.
+
+---
+
+## 23. Uninstall vs. ban — what uninstall removes
+
+| Removed by Epic uninstall | Typically **not** removed |
+|---------------------------|---------------------------|
+| Game binaries under Epic library | `ErrRpt_*` registry |
+| Some `FortniteGame\Saved` if user opts out | Shimcache / Prefetch / Amcache |
+| EAC user-mode service registration (varies) | `prod-fn` Roaming cache (often) |
+| | TPM `EacQuoteKey` platform slot |
+| | BAM / UserAssist history |
+| | Account/HWID ban server-side |
+
+[`09_cleaner_ban_traces.md`](09_cleaner_ban_traces.md) Part 7.
+
+---
+
+## 24. Extended DFIR artifact notes
+
+| Artifact | Extra Fortnite tie-in |
+|----------|----------------------|
+| **Compatibility Assistant** | `CompatFlags` registry for failed launches |
+| **WER** `ReportArchive` | Archived crash metadata with exe path |
+| **CustomDestinations** | Jump list to `.exe` under Fortnite folder |
+| **IconCache** | Thumbnail of `FortniteClient` icon in folder view |
+| **PCIe / USB logs** | DMA-card or cheat dongle insert during session |
+| **Defender** `DetectionHistory` | If cheat quarantined mid-session |
+| **WER kernel** `LiveKernelReports` | Bugchecks involving `EasyAntiCheat_EOS.sys` |
+
+Full narrative: [`09_cleaner_ban_traces.md`](09_cleaner_ban_traces.md) Parts 2–3.
+
+---
+
+## 25. Quick audit (read-only PowerShell)
 
 Run on a research host to see **what is present now** (does not delete):
 
 ```powershell
 $candidates = @(
   "$env:ProgramData\EasyAntiCheat_EOS",
-  "$env:ProgramData\Epic",
-  "$env:LOCALAPPDATA\FortniteGame",
-  "$env:LOCALAPPDATA\EpicGamesLauncher",
+  "$env:ProgramData\Epic\EasyAntiCheat\Logs",
+  "$env:ProgramData\Epic\EpicGamesLauncher\Data\Logs",
+  "$env:LOCALAPPDATA\FortniteGame\Saved\Logs",
+  "$env:LOCALAPPDATA\FortniteGame\Saved\Crashes",
+  "$env:LOCALAPPDATA\FortniteGame\Saved\Config",
+  "$env:LOCALAPPDATA\EpicGamesLauncher\Saved\Logs",
   "$env:LOCALAPPDATA\EasyAntiCheat_EOS",
-  "$env:APPDATA\Roaming\EasyAntiCheat",
+  "$env:APPDATA\Roaming\EasyAntiCheat\prod-fn",
   "${env:ProgramFiles(x86)}\EasyAntiCheat_EOS",
-  "$env:ProgramFiles\Epic Games\Fortnite",
+  "$env:ProgramFiles\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EasyAntiCheat\Settings.json",
   'HKLM:\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS',
   'HKLM:\SYSTEM\CurrentControlSet\Services\EasyAntiCheat_EOS'
 )
@@ -315,17 +641,24 @@ foreach ($c in $candidates) {
   if ($c -like 'HK*') {
     if (Test-Path $c) { Write-Host "OK  $c" } else { Write-Host "MISS $c" }
   } elseif (Test-Path -LiteralPath $c) {
-    $n = (Get-ChildItem -LiteralPath $c -Recurse -Force -ErrorAction SilentlyContinue | Measure-Object).Count
-    Write-Host "OK  $c  ($n items)"
+    if ((Get-Item -LiteralPath $c).PSIsContainer) {
+      $n = (Get-ChildItem -LiteralPath $c -Recurse -Force -ErrorAction SilentlyContinue | Measure-Object).Count
+      Write-Host "OK  $c  ($n items)"
+    } else {
+      $h = (Get-FileHash -LiteralPath $c -Algorithm SHA256).Hash
+      Write-Host "OK  $c  SHA256=$h"
+    }
   } else {
     Write-Host "MISS $c"
   }
 }
+Get-ChildItem "$env:WINDIR\Prefetch\*FORTNITE*","$env:WINDIR\Prefetch\*EASYANTICHEAT*","$env:WINDIR\Prefetch\*EPICGAMES*" -ErrorAction SilentlyContinue |
+  Select-Object Name, LastWriteTime
 ```
 
 ---
 
-## 11. Document map
+## 26. Document map
 
 | Depth | File |
 |-------|------|
