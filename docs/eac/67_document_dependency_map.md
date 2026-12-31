@@ -93,6 +93,8 @@ flowchart LR
 | Doc | Depends on nothing |
 |-----|-------------------|
 | [`63`](63_help_hub_everything.md) | — |
+| [`74`](74_universal_topic_atlas.md) | optional 13 |
+| [`73`](73_eac_binary_surface_encyclopedia.md) | 16 |
 | [`64`](64_faq_and_reversal_pitfalls.md) | optional 13 |
 | [`65_decision_trees.md`](65_decision_trees.md) | 63 |
 | [`68_evidence_and_notes_standards.md`](68_evidence_and_notes_standards.md) | notes README |
@@ -116,6 +118,7 @@ flowchart LR
 | 69 | Ring -1 hypervisor tutorial |
 | 70 | Ring 0 HV bridge |
 | 71–72 | HV master + EAC reversal |
+| 73–75 | Binary encyclopedia, topic atlas, ladder |
 
 ---
 

@@ -2,7 +2,7 @@
 
 Public-knowledge **structure** plus **pointers** into byte-level docs. Layer tags: `[ext]` Epic/vendor · `[inf]` inference · pinned Fortnite claims link to `[byte]` docs.
 
-**Read everything:** [`58_expanded_corpus_index.md`](58_expanded_corpus_index.md) · **Glossary:** [`50_master_glossary_and_taxonomy.md`](50_master_glossary_and_taxonomy.md)
+**Read everything:** [`58_expanded_corpus_index.md`](58_expanded_corpus_index.md) · **Per-binary:** [`73_eac_binary_surface_encyclopedia.md`](73_eac_binary_surface_encyclopedia.md) · **All topics:** [`74_universal_topic_atlas.md`](74_universal_topic_atlas.md) · **Glossary:** [`50_master_glossary_and_taxonomy.md`](50_master_glossary_and_taxonomy.md)
 
 ---
 

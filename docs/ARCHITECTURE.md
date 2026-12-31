@@ -7,7 +7,7 @@ Short sketches only. **Full linear guides:**
 | **Internal** (inject, IL2CPP, hooks, memory aim) | [`eac/32_internal_cheat_research_guide.md`](eac/32_internal_cheat_research_guide.md) |
 | **External** (broker, overlay, input) | [`eac/33_external_cheat_research_guide.md`](eac/33_external_cheat_research_guide.md) |
 | **Feature → EAC flags** | [`eac/31_cheat_feature_detection_matrix.md`](eac/31_cheat_feature_detection_matrix.md) |
-| **Navigation** | [`eac/00_START_HERE.md`](eac/00_START_HERE.md) |
+| **Navigation** | [`eac/00_START_HERE.md`](eac/00_START_HERE.md) · [`eac/74_universal_topic_atlas.md`](eac/74_universal_topic_atlas.md) |
 
 ---
 
@@ -46,6 +46,8 @@ Offsets: [`OFFSETS.md`](OFFSETS.md) (pipeline only; no values in repo).
 ---
 
 ## 5. Testing ladder
+
+Full playbook (L1–L6, Procmon, session ritual): [`eac/75_observation_ladder_and_session_playbook.md`](eac/75_observation_ladder_and_session_playbook.md).
 
 1. Static PE map (driver, service, agent)  
 2. User-mode only (no game)  

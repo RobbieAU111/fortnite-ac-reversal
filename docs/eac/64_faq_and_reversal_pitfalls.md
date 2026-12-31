@@ -154,12 +154,57 @@ The **driver `.sys`** is **ring 0**; **VMX root** on exits is **ring -1**. [`70_
 
 ---
 
-## 9. Still blocked?
+## 9. Navigation & “everything”
+
+### Too many markdown files — where is the master list?
+
+[`74_universal_topic_atlas.md`](74_universal_topic_atlas.md) (topics) · [`73_eac_binary_surface_encyclopedia.md`](73_eac_binary_surface_encyclopedia.md) (each PE) · [`58_expanded_corpus_index.md`](58_expanded_corpus_index.md) (numbers 00–75).
+
+### Which binary do I open in IDA first?
+
+Depends on goal — [`73`](73_eac_binary_surface_encyclopedia.md) §10 order: usually **manifest all** → strings on **service + agent** → **driver** disasm → **launcher** errors.
+
+### How do I run a live test without wasting accounts?
+
+[`75_observation_ladder_and_session_playbook.md`](75_observation_ladder_and_session_playbook.md) — stay L1–L4 until `notes/` row exists; L5+ throwaway only.
+
+### What's the difference between 63 and 74?
+
+**63** = routes one question to one doc. **74** = dense tables for every lane with backlog/tools columns.
+
+### IOCTL vs worker vs flag?
+
+**Driver IOCTL** [`06`] feeds **service** [`35`] feeds **agent workers** [`39`] emit **flags** [`57`] and kicks — timeline [`42`].
+
+### pbrules vs in-driver rules?
+
+Both matter: CDN **`pbrules.bin`** [`47`] + driver fmix compare [`38`]; overlap backlog **R13**.
+
+### Is DMA the same doc cluster as hypervisor?
+
+**No.** DMA [`02`, `25`] vs HV [`71`–`72`]. Digest separates rows [`13`].
+
+### Manual map vs signed driver load?
+
+[`19`](19_manual_mapper_reference.md) + launcher `error_deleted_driver` [`54`]. EAC L2 still loads separately [`61`].
+
+### Where are all 62 launcher errors?
+
+[`54`](54_launcher_game_error_compendium.md) §1 — re-export strings each pin **R08**.
+
+### env_worker vs launcher HWID?
+
+Launcher gates at start; **env_worker** drifts during match [`52`] → `0x1C`.
+
+---
+
+## 10. Still blocked?
 
 1. Name **goal** (driver / ban / external / …)  
 2. Open [`63`](63_help_hub_everything.md) §1 or §4 symptom row  
 3. If RE blocked: check [`41`](41_reversal_research_backlog.md) — might be **open by design** until pin  
-4. Record blocker in `notes/` with SHA256 + symptom
+4. Record blocker in `notes/` with SHA256 + symptom  
+5. Scan [`74`](74_universal_topic_atlas.md) § for your lane
 
 ---
 

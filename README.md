@@ -10,7 +10,9 @@ Evidence tags: `[byte]` · `[observed]` · `[inf]` · `[ext]`. Re-verify handler
 
 | Doc | Role |
 |-----|------|
-| **[`docs/eac/63_help_hub_everything.md`](docs/eac/63_help_hub_everything.md)** | **Route any goal** (reversal, external/internal, DFIR, bans, driver load) |
+| **[`docs/eac/74_universal_topic_atlas.md`](docs/eac/74_universal_topic_atlas.md)** | **Deep index every topic** (driver, aim, HV, bans, traces, …) |
+| **[`docs/eac/63_help_hub_everything.md`](docs/eac/63_help_hub_everything.md)** | **Route one question** (symptom tables, personas) |
+| **[`docs/eac/73_eac_binary_surface_encyclopedia.md`](docs/eac/73_eac_binary_surface_encyclopedia.md)** | **Per-PE** RE map (.sys / .exe / .dll / launcher) |
 | **[`docs/eac/00_START_HERE.md`](docs/eac/00_START_HERE.md)** | Entry point, tracks, binary roster, pin checklist |
 | **[`docs/eac/34_eac_reversal_master_playbook.md`](docs/eac/34_eac_reversal_master_playbook.md)** | **EAC reversal program** (driver, service, agent, IOCTL, dynamic lab) |
 | [`docs/eac/13_fortnite_eac_detections_digest.md`](docs/eac/13_fortnite_eac_detections_digest.md) | Full pipeline digest |
@@ -39,7 +41,7 @@ Evidence tags: `[byte]` · `[observed]` · `[inf]` · `[ext]`. Re-verify handler
 
 ## Tracks (kernel · features · spoofer)
 
-**EAC reversal:** [`58` read-all index](docs/eac/58_expanded_corpus_index.md) · [`13` digest](docs/eac/13_fortnite_eac_detections_digest.md) · [`50` glossary](docs/eac/50_master_glossary_and_taxonomy.md) · [`34` playbook](docs/eac/34_eac_reversal_master_playbook.md) · docs **00–72** in [`docs/eac/README.md`](docs/eac/README.md) (HV master [`71`](docs/eac/71_hypervisor_master_compendium.md) · EAC HV RE [`72`](docs/eac/72_eac_hv_vm_detection_reversal.md))
+**EAC reversal:** [`58` read-all index](docs/eac/58_expanded_corpus_index.md) · [`13` digest](docs/eac/13_fortnite_eac_detections_digest.md) · [`50` glossary](docs/eac/50_master_glossary_and_taxonomy.md) · [`34` playbook](docs/eac/34_eac_reversal_master_playbook.md) · docs **00–75** in [`docs/eac/README.md`](docs/eac/README.md) (**everything:** [`74` atlas](docs/eac/74_universal_topic_atlas.md) · [`73` binaries](docs/eac/73_eac_binary_surface_encyclopedia.md) · hub [`63`](docs/eac/63_help_hub_everything.md))
 
 **Kernel / driver:** [`01`](docs/eac/01_driver_load_and_init.md) → [`03`](docs/eac/03_ioctl_surface.md) → [`06`](docs/eac/06_ioctl_handlers_full_walk.md) → [`04`](docs/eac/04_kernel_module_integrity.md) → [`14`](docs/eac/14_kernel_refs_matrix.md)
 

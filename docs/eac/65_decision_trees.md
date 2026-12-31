@@ -13,7 +13,8 @@ What are you doing?
 ├─ DFIR / traces on a PC ─────────────► §4
 ├─ Understand ban / kick ─────────────► §5
 ├─ Driver load / external vs internal ► §6
-└─ Learn / reverse hypervisor (ring -1) ► §9
+├─ Learn / reverse hypervisor (ring -1) ► §9
+└─ Lost / need full map of corpus ► §10
 ```
 
 ---
@@ -119,7 +120,22 @@ Building lab HV on FN machine? → STOP — offline hardware only (69 §17)
 
 ---
 
-## 8. Evidence quality fork
+## 8. Corpus navigation (“everything”)
+
+```text
+Need?
+├─ Route one goal → 63 §1 or §4 symptom table
+├─ Every topic lane (tables) → 74
+├─ Per-PE strings/IOCTL/backlog → 73
+├─ Live test steps L1–L6 → 75
+├─ Numbered list 00–75 → 58 §2
+├─ FAQ / pitfalls → 64
+└─ Graph prereqs → 67
+```
+
+---
+
+## 9. Evidence quality fork
 
 ```text
 Claim source?
@@ -133,7 +149,7 @@ Publishing? → 68_evidence_and_notes_standards.md
 
 ---
 
-## 9. Cross-links
+## 10. Cross-links
 
 | Topic | Doc |
 |-------|-----|

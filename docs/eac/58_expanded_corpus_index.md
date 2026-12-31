@@ -10,7 +10,7 @@
 
 ### 2 hours — executive model
 
-0. [`63`](63_help_hub_everything.md) — bookmark for routing  
+0. [`63`](63_help_hub_everything.md) — bookmark for routing · [`74`](74_universal_topic_atlas.md) — all topics  
 1. [`13`](13_fortnite_eac_detections_digest.md) §0–2  
 2. [`36`](36_reports_bans_and_enforcement.md) §1–3  
 3. [`50`](50_master_glossary_and_taxonomy.md)  
@@ -39,7 +39,7 @@ Follow [`34`](34_eac_reversal_master_playbook.md) + [`41`](41_reversal_research_
 
 ---
 
-## 2. Doc roster by number (00–68)
+## 2. Doc roster by number (00–75)
 
 | # | File | Topic |
 |---|------|--------|
@@ -79,6 +79,9 @@ Follow [`34`](34_eac_reversal_master_playbook.md) + [`41`](41_reversal_research_
 | 70 | ring0_hypervisor_bridge | **Ring 0 HV** `.sys` vs ring -1, EAC vs cheat |
 | 71 | hypervisor_master_compendium | **Mega HV/VM reference** + appendices |
 | 72 | eac_hv_vm_detection_reversal | EAC HV reversal sprint + R15–R24 |
+| 73 | eac_binary_surface_encyclopedia | Per-PE RE map + IOCTL/strings |
+| 74 | universal_topic_atlas | Deep index every topic lane |
+| 75 | observation_ladder_and_session_playbook | L1–L6 + session ritual |
 
 ---
 
@@ -114,7 +117,7 @@ No amount of markdown replaces **SHA256-pinned** IDA/WinDbg rows.
 
 ## 6. Maintenance
 
-When adding doc **73+**:
+When adding doc **76+**:
 
 1. Add row to this file §2 and [`63`](63_help_hub_everything.md) §1 if user-facing.  
 2. Link from [`README.md`](README.md) + [`50`](50_master_glossary_and_taxonomy.md) if new term.  

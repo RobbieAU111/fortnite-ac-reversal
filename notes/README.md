@@ -2,7 +2,7 @@
 
 Raw findings live here. **Do not commit** dumps, keys, or full offset tables — SHA256 + build id only.
 
-**Corpus entry:** [`../docs/eac/63_help_hub_everything.md`](../docs/eac/63_help_hub_everything.md) · [`../docs/eac/00_START_HERE.md`](../docs/eac/00_START_HERE.md) · evidence [`../docs/eac/68_evidence_and_notes_standards.md`](../docs/eac/68_evidence_and_notes_standards.md)
+**Corpus entry:** [`../docs/eac/63_help_hub_everything.md`](../docs/eac/63_help_hub_everything.md) · [`../docs/eac/74_universal_topic_atlas.md`](../docs/eac/74_universal_topic_atlas.md) · ladder [`../docs/eac/75_observation_ladder_and_session_playbook.md`](../docs/eac/75_observation_ladder_and_session_playbook.md) · evidence [`../docs/eac/68_evidence_and_notes_standards.md`](../docs/eac/68_evidence_and_notes_standards.md)
 
 ---
 

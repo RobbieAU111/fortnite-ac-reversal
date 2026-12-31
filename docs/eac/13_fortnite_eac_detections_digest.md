@@ -368,6 +368,7 @@ Short list:
 | Topic | File in `fortnite-ac-reversal` |
 |-------|--------------------------------|
 | **Help / route any topic** | [`63_help_hub_everything.md`](63_help_hub_everything.md) |
+| **Topic atlas + binaries** | [`74`](74_universal_topic_atlas.md) · [`73`](73_eac_binary_surface_encyclopedia.md) |
 | **Hypervisor tutorial (ring -1)** | [`69_ring_minus1_hypervisor_tutorial.md`](69_ring_minus1_hypervisor_tutorial.md) |
 | **Ring 0 HV / VMX drivers** | [`70_ring0_hypervisor_bridge.md`](70_ring0_hypervisor_bridge.md) |
 | **HV master + EAC reversal** | [`71`](71_hypervisor_master_compendium.md) · [`72`](72_eac_hv_vm_detection_reversal.md) |

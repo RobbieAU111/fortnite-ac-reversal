@@ -67,6 +67,9 @@
 | [70_ring0_hypervisor_bridge.md](70_ring0_hypervisor_bridge.md) | Ring 0 HV drivers, VMXON, EAC `.sys` |
 | [71_hypervisor_master_compendium.md](71_hypervisor_master_compendium.md) | **Master** HV/VM reference (TLFS, exits, EAC) |
 | [72_eac_hv_vm_detection_reversal.md](72_eac_hv_vm_detection_reversal.md) | Reverse EAC HV/VM detection (R15–R24) |
+| [73_eac_binary_surface_encyclopedia.md](73_eac_binary_surface_encyclopedia.md) | Per-PE surfaces, strings, backlog |
+| [74_universal_topic_atlas.md](74_universal_topic_atlas.md) | **Deep index all topics** |
+| [75_observation_ladder_and_session_playbook.md](75_observation_ladder_and_session_playbook.md) | L1–L6 testing + session ritual |
 
 ## Enforcement, HWID, traces
 
