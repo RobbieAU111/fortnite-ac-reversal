@@ -65,6 +65,8 @@
 | [20_hypervisor_reference.md](20_hypervisor_reference.md) | HV / EPT implementation reference |
 | [69_ring_minus1_hypervisor_tutorial.md](69_ring_minus1_hypervisor_tutorial.md) | Ring -1 tutorial + EAC observables |
 | [70_ring0_hypervisor_bridge.md](70_ring0_hypervisor_bridge.md) | Ring 0 HV drivers, VMXON, EAC `.sys` |
+| [71_hypervisor_master_compendium.md](71_hypervisor_master_compendium.md) | **Master** HV/VM reference (TLFS, exits, EAC) |
+| [72_eac_hv_vm_detection_reversal.md](72_eac_hv_vm_detection_reversal.md) | Reverse EAC HV/VM detection (R15–R24) |
 
 ## Enforcement, HWID, traces
 

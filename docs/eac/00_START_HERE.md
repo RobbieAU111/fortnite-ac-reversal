@@ -1,6 +1,6 @@
 # Start here — Fortnite EAC-EOS reversal bundle
 
-**Need anything?** [`63_help_hub_everything.md`](63_help_hub_everything.md) (routing table) · FAQ [`64`](64_faq_and_reversal_pitfalls.md) · [`65`](65_decision_trees.md) trees · lab [`66`](66_lab_vm_checklist.md).
+**Need anything?** [`63_help_hub_everything.md`](63_help_hub_everything.md) · **HV/VM deep dive:** [`71`](71_hypervisor_master_compendium.md) + [`72`](72_eac_hv_vm_detection_reversal.md) · FAQ [`64`](64_faq_and_reversal_pitfalls.md) · lab [`66`](66_lab_vm_checklist.md).
 
 **What this repo is:** A pinned, cross-linked research corpus for **Easy Anti-Cheat EOS on Fortnite** — kernel IOCTLs, user-mode agent workers, rules CDN, enforcement timing, cheat-tier detection surfaces, and local trace catalogs. It is for **reversal, DFIR, and controlled lab work**, not operational bypass instructions.
 

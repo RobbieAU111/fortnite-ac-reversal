@@ -33,6 +33,7 @@ Follow [`34`](34_eac_reversal_master_playbook.md) + [`41`](41_reversal_research_
 |-------|------|
 | External | [`33`](33_external_cheat_research_guide.md) · [`21`](21_external_aim_methods_reference.md) · [`25`](25_external_cheat_driver_matrix.md) |
 | Internal | [`32`](32_internal_cheat_research_guide.md) · [`49`](49_internal_aim_methods_catalog.md) · [`28`](28_memory_aim_detection.md) · [`46`](46_injection_detection_reversal_map.md) |
+| Hypervisor / VM | [`71`](71_hypervisor_master_compendium.md) · [`72`](72_eac_hv_vm_detection_reversal.md) · [`69`](69_ring_minus1_hypervisor_tutorial.md) · [`70`](70_ring0_hypervisor_bridge.md) |
 | Overlay / input | [`26`](26_eac_overlay_detection_surfaces.md) · [`27`](27_aim_input_integrity_and_detection.md) |
 | HWID / spoof | [`08`](08_hwid_fingerprinting.md) · [`52`](52_hwid_collection_layer_map.md) · [`23`](23_spoofer_layers_fortnite_eac.md) |
 
@@ -76,6 +77,8 @@ Follow [`34`](34_eac_reversal_master_playbook.md) + [`41`](41_reversal_research_
 | 68 | evidence_and_notes_standards | Tags + TestId + git rules |
 | 69 | ring_minus1_hypervisor_tutorial | **HV tutorial** M0–M12, CPUID/MSR |
 | 70 | ring0_hypervisor_bridge | **Ring 0 HV** `.sys` vs ring -1, EAC vs cheat |
+| 71 | hypervisor_master_compendium | **Mega HV/VM reference** + appendices |
+| 72 | eac_hv_vm_detection_reversal | EAC HV reversal sprint + R15–R24 |
 
 ---
 
@@ -111,7 +114,7 @@ No amount of markdown replaces **SHA256-pinned** IDA/WinDbg rows.
 
 ## 6. Maintenance
 
-When adding doc **71+**:
+When adding doc **73+**:
 
 1. Add row to this file §2 and [`63`](63_help_hub_everything.md) §1 if user-facing.  
 2. Link from [`README.md`](README.md) + [`50`](50_master_glossary_and_taxonomy.md) if new term.  

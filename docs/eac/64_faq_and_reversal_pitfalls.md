@@ -122,6 +122,10 @@ Last **kernel VA** of mapped EAC driver — not HWID [`48`](48_errrpt_registry_r
 
 Only **surfaces and methodology** — pick the feature in [`31`](31_cheat_feature_detection_matrix.md), your stack in [`62`](62_driver_loading_for_external_internal_stacks.md), then run your own pinned tests. No vendor verdicts without evidence tags.
 
+### Where is the full HV/VM write-up?
+
+**[`71_hypervisor_master_compendium.md`](71_hypervisor_master_compendium.md)** (TLFS, VM-exits, EAC pipeline, appendices). EAC-specific reversal sprint: **[`72`](72_eac_hv_vm_detection_reversal.md)** + backlog **R15–R24** in [`41`](41_reversal_research_backlog.md).
+
 ### “Ring 0 hypervisor” — ring 0 or ring -1?
 
 The **driver `.sys`** is **ring 0**; **VMX root** on exits is **ring -1**. [`70_ring0_hypervisor_bridge.md`](70_ring0_hypervisor_bridge.md). EAC **`EasyAntiCheat_EOS.sys`** is ring 0 and **probes** other HV — it is not the platform hypervisor.

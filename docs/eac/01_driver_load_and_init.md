@@ -61,6 +61,8 @@ label when discussing legacy builds.
    debugger attached (`KdDebuggerEnabled`, `KdDebuggerNotPresent`), Secure
    Boot via `ExGetFirmwareEnvironmentVariable` on the UEFI secure-boot
    variable, and available CPU features (CPUID leaves 7, 0x40000000..3).
+   **HV reversal:** [`72_eac_hv_vm_detection_reversal.md`](72_eac_hv_vm_detection_reversal.md) R15 ·
+   **context:** [`71_hypervisor_master_compendium.md`](71_hypervisor_master_compendium.md) §11.
 4. Create the device object: `\Device\EasyAntiCheat_EOS` with a
    matching symlink `\DosDevices\EasyAntiCheat_EOS`. Access gating is
    per-`EPROCESS` at the IOCTL prologue, not per-handle at open; the

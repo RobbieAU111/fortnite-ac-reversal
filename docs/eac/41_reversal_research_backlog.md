@@ -30,6 +30,17 @@ Living checklist for **unresolved** reversal work on the Fortnite EAC-EOS pin. M
 
 ---
 
+## P1.5 — HV / VM (hypervisor corpus)
+
+| ID | Task | Method | Status |
+|----|------|--------|--------|
+| R15 | Map `DriverEntry` CPUID leaf 7 + `0x40000000..3` | IDA on pinned `.sys` + [`01`](01_driver_load_and_init.md) | Open |
+| R16 | Enumerate `vmcall` / VMX insn sites in `.sys` | Disasm search | Open |
+| R17 | `error_virtual` → probe RVA table | Launcher strings [`72`](72_eac_hv_vm_detection_reversal.md) | Open |
+| R18 | Agent `virtual` → `REPORT_FLAG` opcode | [`39`](39_agent_workers_reversal.md) | Open |
+| R19 | VM MAC OUI table location | Launcher/agent xref | Open |
+| R20 | HV checks: init-only vs periodic IOCTL path | Procmon + [`42`](42_ioctl_to_agent_correlation.md) | Open |
+
 ## P2 — correlation
 
 | ID | Task | Method | Status |
@@ -38,6 +49,10 @@ Living checklist for **unresolved** reversal work on the Fortnite EAC-EOS pin. M
 | R12 | Minifilter path prefixes | Flt object inspection | Open |
 | R13 | In-driver sig DB vs `pbrules` `0x50` overlap | Parse both | Open |
 | R14 | Server HWID weight model | Not in client PE — `[ext]` only | N/A |
+| R21 | Nested virt CPUID leaf consumer (if any) | [`71`](71_hypervisor_master_compendium.md) §6 | Open |
+| R22 | HV flag vs DMA/PCIe flag disambiguation | Lab repro [`72`](72_eac_hv_vm_detection_reversal.md) D08 vs DMA | Open |
+| R23 | `pbrules` / process deny for VM tools | `47`, `38` | Open |
+| R24 | Telemetry/API names for `virtual` kicks | `53` strings | Open |
 
 ---
 

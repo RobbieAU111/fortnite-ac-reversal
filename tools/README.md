@@ -32,6 +32,15 @@ Read-only **driver load / unload** audit: `.sys` on disk, `driverquery`, SCM, `E
 
 Reference: [`../docs/eac/60_driver_load_traces_and_forensics.md`](../docs/eac/60_driver_load_traces_and_forensics.md).
 
+## `Export-HypervisorDiscovery.ps1`
+
+WMI **`Get-ComputerInfo`** Hyper-V/VBS fields, selected **DeviceGuard** registry keys, optional **driver name** filter (`hv`, `vid`, `vmbus`). Pairs with CPUID notes in [`../docs/eac/71_hypervisor_master_compendium.md`](../docs/eac/71_hypervisor_master_compendium.md).
+
+```powershell
+.\tools\Export-HypervisorDiscovery.ps1 -IncludeDriverNames
+.\tools\Export-HypervisorDiscovery.ps1 -OutFile notes\pins\2026-12-31\hv_discovery.txt
+```
+
 ## `Get-HvPostureBaseline.ps1`
 
 Read-only **Hyper-V / VBS / firmware virt** snapshot for lab diffs (before/after toggling features). No CPUID from kernel — pairs with manual SDM exercises in [`../docs/eac/69_ring_minus1_hypervisor_tutorial.md`](../docs/eac/69_ring_minus1_hypervisor_tutorial.md).

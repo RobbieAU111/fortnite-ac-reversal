@@ -103,6 +103,8 @@ EAC L2 always loads for FN — separate from cheat driver (61 §2)
 
 ```text
 Goal?
+├─ HV encyclopedia (TLFS, exits, EAC pipeline) → 71
+├─ Reverse EAC HV/VM on a pin → 72 + 41 R15–R24
 ├─ Learn VMX/SVM + EPT concepts → 69 §3–§9 → 20 code shapes
 ├─ “Ring 0 hypervisor” / HV .sys vs root → 70 → 37 + 61
 ├─ Map EAC launcher block (VMware) → 54 error_virtual → 51 §4 → 66 lab VM

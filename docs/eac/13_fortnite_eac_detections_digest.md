@@ -370,6 +370,7 @@ Short list:
 | **Help / route any topic** | [`63_help_hub_everything.md`](63_help_hub_everything.md) |
 | **Hypervisor tutorial (ring -1)** | [`69_ring_minus1_hypervisor_tutorial.md`](69_ring_minus1_hypervisor_tutorial.md) |
 | **Ring 0 HV / VMX drivers** | [`70_ring0_hypervisor_bridge.md`](70_ring0_hypervisor_bridge.md) |
+| **HV master + EAC reversal** | [`71`](71_hypervisor_master_compendium.md) · [`72`](72_eac_hv_vm_detection_reversal.md) |
 | **Read everything** | [`58_expanded_corpus_index.md`](58_expanded_corpus_index.md) |
 | Glossary / taxonomy | [`50_master_glossary_and_taxonomy.md`](50_master_glossary_and_taxonomy.md) |
 | Errors (all keys) | [`54_launcher_game_error_compendium.md`](54_launcher_game_error_compendium.md) |

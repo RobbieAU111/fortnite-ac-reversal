@@ -1,6 +1,6 @@
 # Ring 0 and the hypervisor — bridge layer
 
-How **kernel-mode (ring 0)** code relates to **VMX root / SVM host (ring -1)** on Windows, why forums say **“ring 0 hypervisor”**, and how **`EasyAntiCheat_EOS.sys`** (ring 0) probes **unauthorized HV** while **Microsoft Hyper-V** uses its own ring-0 + ring-1 stack. Companion: [`69_ring_minus1_hypervisor_tutorial.md`](69_ring_minus1_hypervisor_tutorial.md) · [`20_hypervisor_reference.md`](20_hypervisor_reference.md).
+How **kernel-mode (ring 0)** code relates to **VMX root / SVM host (ring -1)** on Windows, why forums say **“ring 0 hypervisor”**, and how **`EasyAntiCheat_EOS.sys`** (ring 0) probes **unauthorized HV** while **Microsoft Hyper-V** uses its own ring-0 + ring-1 stack. Companion: [`71_hypervisor_master_compendium.md`](71_hypervisor_master_compendium.md) · [`72_eac_hv_vm_detection_reversal.md`](72_eac_hv_vm_detection_reversal.md) · [`69_ring_minus1_hypervisor_tutorial.md`](69_ring_minus1_hypervisor_tutorial.md) · [`20_hypervisor_reference.md`](20_hypervisor_reference.md).
 
 **Hub:** [`63_help_hub_everything.md`](63_help_hub_everything.md) · **EAC ring 0 callbacks:** [`37_ring0_callbacks_minifilter.md`](37_ring0_callbacks_minifilter.md) · **Cheat driver load:** [`61_driver_loading_techniques.md`](61_driver_loading_techniques.md)
 

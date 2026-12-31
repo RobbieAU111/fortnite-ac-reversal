@@ -2,7 +2,7 @@
 
 Pedagogical path for **x86 virtualization** in the Fortnite EAC-EOS context: privilege rings, how Windows already uses a hypervisor, what **`error_virtual`** / flag **`0x18`** measure, and how to study HV without confusing **lab VMs** with **cheat hypervisors**. Implementation snippets: [`20_hypervisor_reference.md`](20_hypervisor_reference.md). Cheat-tier economics (EPT page-split, ML): [`10_cheat_architectures.md`](10_cheat_architectures.md) Part 5.
 
-**Hub:** [`63_help_hub_everything.md`](63_help_hub_everything.md) · **Ring 0 HV bridge:** [`70_ring0_hypervisor_bridge.md`](70_ring0_hypervisor_bridge.md) · **Environment:** [`51`](51_anti_debug_and_environment_catalog.md) · **Matrix:** [`31`](31_cheat_feature_detection_matrix.md) **E4** / **VM/HV lab** · **Launcher keys:** [`54`](54_launcher_game_error_compendium.md) · **Digest HV row:** [`13`](13_fortnite_eac_detections_digest.md) §2.1
+**Hub:** [`63_help_hub_everything.md`](63_help_hub_everything.md) · **Master compendium:** [`71_hypervisor_master_compendium.md`](71_hypervisor_master_compendium.md) · **EAC HV RE:** [`72_eac_hv_vm_detection_reversal.md`](72_eac_hv_vm_detection_reversal.md) · **Ring 0 HV bridge:** [`70_ring0_hypervisor_bridge.md`](70_ring0_hypervisor_bridge.md) · **Environment:** [`51`](51_anti_debug_and_environment_catalog.md) · **Matrix:** [`31`](31_cheat_feature_detection_matrix.md) **E4** / **VM/HV lab** · **Launcher keys:** [`54`](54_launcher_game_error_compendium.md) · **Digest HV row:** [`13`](13_fortnite_eac_detections_digest.md) §2.1
 
 ---
 

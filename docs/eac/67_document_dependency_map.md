@@ -61,6 +61,8 @@ flowchart TB
 
 ```mermaid
 flowchart LR
+  D71[71 master compendium] --> D72[72 EAC HV RE]
+  D71 --> D69[69 tutorial]
   D69[69 tutorial M0-M12] --> D20[20 VMCS EPT ref]
   D69 --> D70[70 ring0 HV bridge]
   D70 --> D37[37 EAC ring0 callbacks]
@@ -113,6 +115,7 @@ flowchart LR
 | 63–68 | **Help**, FAQ, trees, lab, map, evidence |
 | 69 | Ring -1 hypervisor tutorial |
 | 70 | Ring 0 HV bridge |
+| 71–72 | HV master + EAC reversal |
 
 ---
 
